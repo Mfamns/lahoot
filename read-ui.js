@@ -381,11 +381,17 @@
         var sh = parseInt(document.documentElement.style.getPropertyValue('--sheet-h'), 10) || 0;
         if (!sh) return;
         var lim = window.innerHeight - sh;
-        var el = document.elementFromPoint(Math.round(window.innerWidth / 2), lim - 2);
-        var w = el && el.closest ? el.closest('.w') : null;
-        if (!w) return;
-        var r = w.getBoundingClientRect();
-        if (r.bottom > lim) document.body.scrollTop += Math.ceil(r.bottom - lim + 2);
+        var ps = document.querySelectorAll('.say p, .textwrap p, .fatherbox p, .verse p');
+        for (var i = 0; i < ps.length; i++) {
+          var pr = ps[i].getBoundingClientRect();
+          if (pr.top >= lim || pr.bottom <= lim) continue;
+          var ws = ps[i].querySelectorAll('.w'), hit = null;
+          for (var j = 0; j < ws.length; j++) {
+            var r = ws[j].getBoundingClientRect();
+            if (r.height > 0 && r.top < lim && r.bottom > lim) { hit = r; break; }
+          }
+          if (hit) { document.body.scrollTop += Math.ceil(hit.bottom - lim + 2); return; }
+        }
       } catch (e) {}
     }
     new MutationObserver(function () {
