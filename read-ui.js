@@ -58,7 +58,7 @@
   + '.lg-fab .lg-more{display:none;flex-direction:column;gap:9px}'
   + '.lg-fab.open .lg-more{display:flex}'
   + '.lg-fab.open #lgSet{background:#D8A63A;color:#14112B;border-color:#D8A63A}'
-  + '@media (max-width:900px){html.lg-fabopen main.wrap{padding-inline-end:64px}}'
+  + '@media (max-width:900px){main.wrap{padding-inline-end:58px}}'
   + '.lg-fab button.on{background:#D8A63A;color:#14112C;font-weight:700}'
   + '@media (prefers-reduced-motion:reduce){.lg-note{transition:none}}';
 
@@ -375,6 +375,22 @@
     });
     restore();
     setFabOpen(get().fab === 1);
+    /* ما نخليش سطر يتقطع نصه على حد لوحة الإعدادات: لو فيه سطر واقع على الحد، نزحزح السكرول لحد ما يبان كامل فوقها */
+    function snapLine() {
+      try {
+        var sh = parseInt(document.documentElement.style.getPropertyValue('--sheet-h'), 10) || 0;
+        if (!sh) return;
+        var lim = window.innerHeight - sh;
+        var el = document.elementFromPoint(Math.round(window.innerWidth / 2), lim - 2);
+        var w = el && el.closest ? el.closest('.w') : null;
+        if (!w) return;
+        var r = w.getBoundingClientRect();
+        if (r.bottom > lim) document.body.scrollTop += Math.ceil(r.bottom - lim + 2);
+      } catch (e) {}
+    }
+    new MutationObserver(function () {
+      if (document.body.classList.contains('sheet-open')) setTimeout(snapLine, 80);
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
