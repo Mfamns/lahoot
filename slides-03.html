@@ -200,10 +200,11 @@ AU.addEventListener('timeupdate',()=>{
   let lo=0,hi=w.length-1,idx=-1;
   while(lo<=hi){const m=(lo+hi)>>1;if(w[m].s<=t){idx=m;lo=m+1;}else hi=m-1;}
   let j=list[0];
-  for(const x of list){const w0=+(SL[x].dataset.w0||0);if(w0<=idx)j=x;}
+  const segFirstGlobal=+(SL[list[0]].dataset.w0||0);
+  for(const x of list){const w0=+(SL[x].dataset.w0||0);if((w0-segFirstGlobal)<=idx)j=x;}
   if(j!==cur)go(j);
   const sec=SL[j];
-  sec.querySelectorAll('.w').forEach(el=>{el.classList.toggle('on', (+el.dataset.w)<=idx);});
+  sec.querySelectorAll('.w').forEach(el=>{el.classList.toggle('on', ((+el.dataset.w)-segFirstGlobal)<=idx);});
 });
 </script><script>
 if('serviceWorker' in navigator){
