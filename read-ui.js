@@ -45,6 +45,9 @@
   + 'body.lg-church .hero .kick{background:#4A1424;color:#F0D79A}'
   + 'body.lg-sepia{--cream:#F4EADA;--ink:#2A2118;--muted:#6B5B45;--line:#DCCBAE;--deep:#5A3A16}'
   + 'body.lg-sepia .fatherbox{background:#FBF1DE !important}'
+  + '.lg-nav{display:flex;gap:8px;align-items:center;padding:8px 12px;background:rgba(18,14,43,.96);border-bottom:1px solid rgba(216,166,58,.28);}'
+  + '.lg-nav select{flex:1;min-width:0;background:#1B1740;color:#F0E6FF;border:1px solid rgba(216,166,58,.4);border-radius:9px;padding:8px 10px;font-family:sans-serif;font-size:12.5px;max-width:49%}'
+  + '.lg-nav .lg-lbl{font-family:sans-serif;font-size:11px;color:#B9AEDC;flex:0 0 auto}'
   + '@media (prefers-reduced-motion:reduce){.lg-note{transition:none}}';
 
   function inject() {
@@ -128,8 +131,56 @@
     if (note) { note.textContent = 'اتحدّث'; note.classList.add('on'); setTimeout(function () { note.classList.remove('on'); }, 1800); }
   }
 
+
+  /* قايمة العناوين + قايمة الأعداد */
+  function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function seekSection(idx) {
+    var segs = document.querySelectorAll('section.seg');
+    var sec = segs[idx]; if (!sec) return;
+    var t = 0;
+    try { if (typeof SEG !== 'undefined' && SEG && SEG[idx] && SEG[idx].words && SEG[idx].words.length) t = +SEG[idx].words[0].s || 0; } catch (e) {}
+    var au = document.getElementById('au');
+    if (au && t > 0) { try { au.currentTime = t + 0.05; } catch (e) {} if (au.paused) { var pb = document.getElementById('pb'); if (pb) pb.click(); } }
+    sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    var nh = document.getElementById('nh');
+    if (nh) { var h2 = sec.querySelector('h2'); if (h2) nh.textContent = h2.textContent; }
+  }
+  function goIssue(url) { if (!url) return; location.href = url; }
+  function navBar() {
+    var head = document.querySelector('header.top');
+    if (!head) return;
+    var bar = document.createElement('div');
+    bar.className = 'lg-nav';
+    bar.innerHTML = '<span class="lg-lbl">العنوان</span><select id="lgToc" aria-label="عناوين العدد"></select>'
+      + '<span class="lg-lbl">العدد</span><select id="lgIss" aria-label="تبديل العدد"></select>';
+    head.insertAdjacentElement('afterend', bar);
+    var toc = bar.querySelector('#lgToc'), iss = bar.querySelector('#lgIss');
+    var segs = document.querySelectorAll('section.seg');
+    toc.innerHTML = '<option value="">— كل العناوين —</option>' + [].map.call(segs, function (sec, i) {
+      var h = sec.querySelector('h2');
+      return '<option value="' + i + '">' + (h ? norm(h.textContent) : 'قسم ' + (i + 1)) + '</option>';
+    }).join('');
+    toc.addEventListener('change', function () { if (toc.value !== '') seekSection(+toc.value); });
+    var here = (location.pathname.split('/').pop() || '').toLowerCase();
+    fetch('issues/index.json?cb=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.issues || !j.issues.length) { iss.innerHTML = '<option value="">—</option>'; return; }
+        iss.innerHTML = j.issues.map(function (it) {
+          var n = it.issue || it.n || 0;
+          var url = it.text_url || it.read_url || '';
+          var lbl = (it.number_ar || (n ? 'العدد ' + n : '')) + (it.title ? ' — ' + it.title : '');
+          var sel = url && here && url.toLowerCase().indexOf(here) >= 0 ? ' selected' : '';
+          return '<option value="' + url + '"' + sel + '>' + lbl + '</option>';
+        }).join('');
+        iss.addEventListener('change', function () { goIssue(iss.value); });
+      })
+      .catch(function () { iss.innerHTML = '<option value="">—</option>'; });
+  }
+
   function boot() {
     inject();
+    navBar();
     apply();
     var fab = document.createElement('div');
     fab.className = 'lg-fab';
