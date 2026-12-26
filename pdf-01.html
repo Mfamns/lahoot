@@ -148,4 +148,6 @@ if('serviceWorker' in navigator){
  });
 }
 </script>
-<div class="ver" data-ver-load style="text-align:center;font-size:12px;color:#7a7590;padding:18px 12px 26px;direction:rtl"></div><script>(function(){function p(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.querySelector('.ver');if(!e)return;e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');}).catch(function(){});}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();</script></body></html>
+<div class="ver" data-ver-load style="text-align:center;font-size:12px;color:#7a7590;padding:18px 12px 26px;direction:rtl"></div><script>(function(){function p(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.querySelector('.ver');if(!e)return;e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');}).catch(function(){});}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();</script><script src="dl.js"></script>
+<script>if(window.DL){window.addEventListener('load',function(){setTimeout(function(){var n=parseInt((document.body.getAttribute('data-issue')||location.pathname.replace(/\D/g,''))||'0',10);if(!n)return;var u='assets/issues/logos-0'+n+'.pdf';DL.has(u).then(function(h){if(h)return;DL.add(u,{issue:n}).catch(function(){});});},1500);});}</script>
+</body></html>

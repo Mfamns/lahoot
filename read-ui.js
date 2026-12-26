@@ -262,6 +262,7 @@
       + '<button type="button" id="lgSpd" aria-label="سرعة الصوت" title="سرعة الصوت">١×</button>'
       + '<button type="button" id="lgFull" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>'
       + '<button type="button" id="lgDl" aria-label="تنزيل العدد" title="تنزيل PDF">⤓</button>'
+      + '<button type="button" id="lgOff" aria-label="حمّل للاستخدام من غير نت" title="حمّل للاستخدام من غير نت">⬇</button>'
       + '<button type="button" id="lgShare" aria-label="مشاركة" title="مشاركة">↗</button>'
       + '<button type="button" id="lgRef" aria-label="تحديث" title="تحديث">↻</button>'
       + '</div>'
@@ -287,6 +288,48 @@
       setFabOpen(on); saveFabOpen(on);
     });
     fab.querySelector('#lgRef').addEventListener('click', function () { refresh(fab.querySelector('#lgRef'), note); });
+    /* المحمّلة: تنزيل العدد (صوت + PDF) في كاش منفصل يفضل من غير نت */
+    (function () {
+      if (!window.DL) return;
+      var au = document.getElementById('au');
+      var issue = parseInt(document.body.getAttribute('data-issue'), 10) || 0;
+      var mp3 = au ? (au.getAttribute('src') || '').split('?')[0] : '';
+      var pdf = issue ? ('assets/issues/logos-0' + issue + '.pdf') : '';
+      var btn = fab.querySelector('#lgOff');
+      function say(t) { note.textContent = t; note.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(function () { note.classList.remove('on'); }, 2600); }
+      function mark(on) { if (btn) { btn.classList.toggle('on', on); btn.title = on ? 'محمّل — يفتح من غير نت' : 'حمّل للاستخدام من غير نت'; } }
+      async function hasAll() { var a = mp3 ? await DL.has(mp3) : true; var b = pdf ? await DL.has(pdf) : true; return a && b; }
+      async function refreshMark() { try { mark(await hasAll()); } catch (e) {} }
+      if (btn) btn.addEventListener('click', async function () {
+        btn.classList.add('busy');
+        try {
+          if (await hasAll()) { say('محمّل عندك — يفتح من غير نت. امسحه من صفحة المحمّلة.'); }
+          else {
+            say('بيتحمّل… استنى شوية');
+            if (mp3 && !(await DL.has(mp3))) await DL.add(mp3, { issue: issue });
+            if (pdf && !(await DL.has(pdf))) await DL.add(pdf, { issue: issue });
+            say('خلص — العدد بقى محمّل');
+          }
+        } catch (err) {
+          if (err && err.quota) say('المساحة على الجهاز خلصت — امسح حاجة من المحمّلة.'); else say('التحميل ماقدرش يكمل — جرّب تاني.');
+        }
+        btn.classList.remove('busy');
+        refreshMark();
+      });
+      /* تلقائي: أول ما الصوت يتشغّل */
+      if (au) {
+        var once = 0;
+        au.addEventListener('play', function () {
+          if (once) return; once = 1;
+          if (!mp3) return;
+          DL.has(mp3).then(function (h) {
+            if (h) return;
+            return DL.add(mp3, { issue: issue }).then(refreshMark).catch(function () {});
+          });
+        });
+      }
+      refreshMark();
+    })();
     /* سرعة الصوت */
     var spd = fab.querySelector('#lgSpd');
     spd.addEventListener('click', function () {

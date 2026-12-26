@@ -1,0 +1,88 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المحمّلة — لوجوس</title>
+<meta name="theme-color" content="#12102B">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--cream:#FBF7EE;--ink:#171436;--muted:#6E6890;--gold:#D8A63A;--violet:#4B3FCF;--deep:#12102B;--line:#E7E1D3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",serif;line-height:1.8}
+.top{background:var(--deep);color:#F3E7C8;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top b{font-size:18px;color:#E9C877}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top a{color:#CFC6EE;text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:9px;border:1px solid rgba(216,166,58,.35);font-family:sans-serif}
+.top a.on{background:var(--gold);color:var(--deep);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:27px;margin:6px 0 4px}
+.deck{color:var(--muted);font-size:14px;margin:0 0 16px;font-family:sans-serif}
+.sum{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sum .big{font-size:15px;font-family:sans-serif}
+.sum .big b{font-size:20px;color:var(--violet)}
+.btn{border:1px solid rgba(216,166,58,.6);background:var(--gold);color:var(--deep);font-family:sans-serif;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:11px;cursor:pointer}
+.btn.ghost{background:transparent;color:#8B2F3A;border-color:rgba(139,47,58,.45)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.item .t{font-family:sans-serif;font-size:14px}
+.item .t b{font-size:15.5px}
+.item .t span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.item .a{display:flex;gap:8px;align-items:center}
+.item a.open{font-family:sans-serif;font-size:13px;color:var(--violet);text-decoration:none;border:1px solid rgba(75,63,207,.35);padding:8px 12px;border-radius:10px}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;color:var(--muted);font-family:sans-serif;font-size:14px}
+.hint{font-family:sans-serif;font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.9}
+.ver{text-align:center;font-size:12px;color:#7a7590;padding:18px 12px 26px;font-family:sans-serif}
+</style></head><body>
+<header class="top"><b>لُوجُوس · LOGOS</b>
+<nav><a href="index.html">الرئيسية</a><a href="issues.html">الأعداد</a><a href="downloaded.html" class="on">المحمّلة</a><a href="about.html">عن لوجوس</a></nav></header>
+<main class="wrap">
+<h1>المحمّلة</h1>
+<p class="deck">كل عدد نزّلته يفضل على جهازك ويتفتح من غير نت.</p>
+<div class="sum"><div class="big">الحجم الكلي: <b id="tot">—</b> · <span id="cnt">٠</span> ملف</div>
+<button class="btn ghost" id="clearAll">امسح الكل</button></div>
+<div id="list"><div class="empty">مفيش حاجة محمّلة لسه. افتح أي عدد ودوس «حمّل للاستخدام من غير نت».</div></div>
+<p class="hint">الصوت بيتحمّل أول ما تشغّله، والـPDF أول ما تفتحه — وكمان فيه زرار تحميل في القارئ. لو المساحة على الجهاز خلصت، هنقولك ومش هنمسح حاجة من نفسنا.</p>
+<div class="ver" data-ver-load></div>
+</main>
+<script src="dl.js"></script>
+<script>
+(function(){
+  var NAMES={1:'العَدَدُ الأَوَّلُ',2:'العَدَدُ الثَّانِي',3:'العَدَدُ الثَّالِثُ'};
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});}
+  function render(){
+    DL.list().then(function(items){
+      var box=document.getElementById('list');
+      DL.total().then(function(t){document.getElementById('tot').textContent=DL.fmt(t);document.getElementById('cnt').textContent=ar(items.length);});
+      document.getElementById('clearAll').disabled=!items.length;
+      if(!items.length){box.innerHTML='<div class="empty">مفيش حاجة محمّلة لسه. افتح أي عدد ودوس «حمّل للاستخدام من غير نت».</div>';return;}
+      box.innerHTML='';
+      items.forEach(function(it){
+        var kind=it.kind==='pdf'?'PDF':'صوت';
+        var openHref=it.kind==='pdf'?('pdf-0'+it.issue+'.html'):('read-0'+it.issue+'.html');
+        var el=document.createElement('div');el.className='item';
+        el.innerHTML='<div class="t"><b>'+(NAMES[it.issue]||('العدد '+ar(it.issue)))+'</b>'+
+          '<span>'+kind+' · '+DL.fmt(it.size)+(it.at?' · '+new Date(it.at).toLocaleDateString('ar-EG'):'')+'</span></div>'+
+          '<div class="a"><a class="open" href="'+openHref+'">افتح من غير نت</a><button class="btn ghost" data-u="'+it.url+'">امسح</button></div>';
+        box.appendChild(el);
+      });
+      box.querySelectorAll('button[data-u]').forEach(function(b){
+        b.onclick=function(){
+          if(!confirm('تمسح الملف ده من المحمّلة؟')) return;
+          b.disabled=true;
+          DL.remove(b.getAttribute('data-u')).then(render).catch(function(){b.disabled=false;});
+        };
+      });
+    });
+  }
+  document.getElementById('clearAll').onclick=function(){
+    if(!confirm('تمسح كل اللي في المحمّلة؟')) return;
+    DL.clear().then(render);
+  };
+  render();
+  /* نسخة الموقع من مكان واحد */
+  function stamp(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+    var e=document.querySelector('.ver'); if(e) e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');
+  }).catch(function(){});}
+  stamp();
+})();
+</script>
+<script>if('serviceWorker' in navigator){var _rf=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(_rf)return;_rf=1;location.reload();});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){try{r.update();}catch(e){}}).catch(function(){});});}</script>
+</body></html>
