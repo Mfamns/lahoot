@@ -346,6 +346,175 @@
      "page": 12
     }
    ]
+  },
+  {
+   "issue": 3,
+   "number_ar": "العَدَدُ الثَّالِثُ",
+   "title": "مَنْ هُوَ الرُّوحُ القُدُسُ؟ وَلِمَاذَا لَا أَشْعُرُ بِهِ؟",
+   "date": "٢٦ دِيسَمْبِر ٢٠٢٦",
+   "pages": 17,
+   "page_url": "issue-03.html",
+   "text_url": "read-03.html",
+   "slides_url": "slides-03.html",
+   "pdf_url": "assets/issues/logos-03.pdf",
+   "pdf_viewer_url": "pdf-03.html",
+   "cover_url": "assets/covers/cover-03.jpg",
+   "script_url": "issues/issue-03-script.txt",
+   "sync_url": "issues/issue-03-sync.json",
+   "audio_url": "assets/issues/logos-03.mp3",
+   "video_url": "assets/issues/logos-03.mp4",
+   "audio_ready": true,
+   "video_ready": false,
+   "duration_seconds": 1526.38,
+   "segments": [
+    {
+     "heading": "مُقَدِّمَةُ العَدَدِ",
+     "start": 2.08,
+     "end": 68.1,
+     "seconds": 66.02,
+     "page": 1
+    },
+    {
+     "heading": "كَلِمَةُ العَدَدِ",
+     "start": 70.25,
+     "end": 176.03,
+     "seconds": 105.78,
+     "page": 17
+    },
+    {
+     "heading": "الرُّوحُ القُدُسُ لَيْسَ قُوَّةً",
+     "start": 179.46,
+     "end": 254.88,
+     "seconds": 75.42,
+     "page": 17
+    },
+    {
+     "heading": "لِمَاذَا نَقُولُ «أَقْنُومٌ» وَلَا «صِفَةٌ»؟",
+     "start": 259.75,
+     "end": 348.05,
+     "seconds": 88.3,
+     "page": 17
+    },
+    {
+     "heading": "أَعْمَالٌ لَا يَعْمَلُهَا إِلَّا اللهُ",
+     "start": 351.84,
+     "end": 455.58,
+     "seconds": 103.74,
+     "page": 17
+    },
+    {
+     "heading": "فِي البِدَايَةِ كَانَ الرُّوحُ",
+     "start": 458.37,
+     "end": 544.91,
+     "seconds": 86.54,
+     "page": 17
+    },
+    {
+     "heading": "مَاذَا يَفْعَلُ بِي الآنَ؟",
+     "start": 547.7,
+     "end": 630.88,
+     "seconds": 83.18,
+     "page": 17
+    },
+    {
+     "heading": "مَوَاهِبُ لِلبِنَاءِ لَا لِلبَرَهَانِ",
+     "start": 635.03,
+     "end": 702.65,
+     "seconds": 67.62,
+     "page": 17
+    },
+    {
+     "heading": "مَا هُوَ الخِطَأُ الَّذِي لَا يُغْفَرُ؟",
+     "start": 705.8,
+     "end": 778.06,
+     "seconds": 72.26,
+     "page": 17
+    },
+    {
+     "heading": "أَرْبَعَةُ أَخْطَاءٍ نَسْمَعُهَا كَثِيرًا",
+     "start": 781.89,
+     "end": 885.47,
+     "seconds": 103.58,
+     "page": 17
+    },
+    {
+     "heading": "مَاذَا يَتَغَيَّرُ فِي حَيَاتِي؟",
+     "start": 888.3,
+     "end": 919.84,
+     "seconds": 31.54,
+     "page": 17
+    },
+    {
+     "heading": "أَوَّلًا: صَلَاتِي لَيْسَتْ وَحْدَانِيَّةً",
+     "start": 923.63,
+     "end": 985.05,
+     "seconds": 61.42,
+     "page": 17
+    },
+    {
+     "heading": "ثَانِيًا: جَسَدِي هَيْكَل",
+     "start": 988.44,
+     "end": 1060.18,
+     "seconds": 71.74,
+     "page": 17
+    },
+    {
+     "heading": "ثَالِثًا: مَوْهِبَتِي مَسْؤُولِيَّةٌ",
+     "start": 1064.09,
+     "end": 1131.23,
+     "seconds": 67.14,
+     "page": 17
+    },
+    {
+     "heading": "رَابِعًا: الثَّمَرُ لَا الشُّعُورُ",
+     "start": 1134.98,
+     "end": 1201.4,
+     "seconds": 66.42,
+     "page": 17
+    },
+    {
+     "heading": "مُصْطَلَحَاتُ العَدَدِ",
+     "start": 1203.67,
+     "end": 1248.97,
+     "seconds": 45.3,
+     "page": 17
+    },
+    {
+     "heading": "سُؤَالٌ مِنَ الشَّبَابِ",
+     "start": 1251.48,
+     "end": 1361.5,
+     "seconds": 110.02,
+     "page": 17
+    },
+    {
+     "heading": "آيَةُ العَدَدِ",
+     "start": 1363.45,
+     "end": 1398.75,
+     "seconds": 35.3,
+     "page": 17
+    },
+    {
+     "heading": "قَوْلٌ مِنَ الآبَاءِ",
+     "start": 1401.42,
+     "end": 1447.4,
+     "seconds": 45.98,
+     "page": 17
+    },
+    {
+     "heading": "كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ",
+     "start": 1450.71,
+     "end": 1487.61,
+     "seconds": 36.9,
+     "page": 17
+    },
+    {
+     "heading": "خِتَامُ العَدَدِ",
+     "start": 1489.84,
+     "end": 1526.38,
+     "seconds": 36.54,
+     "page": 17
+    }
+   ]
   }
  ]
 }

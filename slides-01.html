@@ -28,6 +28,7 @@ html,body{margin:0;padding:0;background:#0D0A22;color:#FBFAF6;overflow:hidden}
 .sin{position:relative;z-index:1}
 .sin{max-width:900px;width:100%;max-height:100%;min-height:100%;display:flex;flex-direction:column;justify-content:center}
 .shd{display:block}
+.shdc h2.h2sm{font-size:clamp(14px,2.2vw,22px);opacity:.72;margin:0 0 6px}
 .sbody{max-height:100%;overflow:hidden}
 .sn{font-family:"KufiAr",sans-serif;font-size:11px;color:#D8A63A;letter-spacing:1px}
 .slide h2{font-family:"KufiAr",sans-serif;font-size:clamp(25px,3.4vw,42px);line-height:1.45;color:#D8A63A;margin:6px 0 18px}
@@ -130,6 +131,7 @@ function fitSlide(sl){
 }
 
 let SEG=[],cur=-1;
+const SEG2SL={};SL.forEach((sl,i)=>{const g=+(sl.dataset.seg||i);(SEG2SL[g]=SEG2SL[g]||[]).push(i);});
 const go=i=>{i=Math.max(0,Math.min(SL.length-1,i));SL.forEach((s,j)=>s.classList.toggle('on',j===i));cur=i;setTimeout(()=>fitSlide(SL[i]),40);
   CNT.textContent=(i+1)+' / '+SL.length;};
 const _m=(location.hash||'').match(/^#s(\d+)/);if(_m)setTimeout(()=>go(+_m[1]-1),80);
@@ -161,7 +163,7 @@ fetch('issues/issue-01-sync.json').then(r=>r.json()).then(d=>{SEG=d.segments;go(
    SEG.forEach((sg,i)=>{const o=document.createElement('option');o.value=i;
      o.textContent=(i+1)+'. '+sg.heading;hsel.appendChild(o);});
    clearInterval(fillH);},300);
- hsel.onchange=()=>{const i=+hsel.value;if(hsel.value==='')return;go(i);if(SEG[i])AU.currentTime=SEG[i].start;};
+ hsel.onchange=()=>{const i=+hsel.value;if(hsel.value==='')return;const j=(SEG2SL[i]||[i])[0];go(j);if(SEG[i])AU.currentTime=SEG[i].start;};
  fetch('issues/index.json').then(r=>r.json()).then(d=>{(d.issues||[]).forEach(it=>{
    const o=document.createElement('option');
    o.value=it.slides_url||('slides-'+String(it.issue).padStart(2,'0')+'.html');
@@ -192,12 +194,16 @@ AU.addEventListener('timeupdate',()=>{
   const t=AU.currentTime;
   let s=-1;for(let i=0;i<SEG.length;i++){if(t>=SEG[i].start&&t<SEG[i].end){s=i;break;}}
   if(s<0)return;
-  if(s!==cur)go(s);
-  const w=SEG[s].words, sec=SL[s];
+  const w=SEG[s].words;
+  const list=SEG2SL[s]||[s];
   if(!w||!w.length)return;
   let lo=0,hi=w.length-1,idx=-1;
   while(lo<=hi){const m=(lo+hi)>>1;if(w[m].s<=t){idx=m;lo=m+1;}else hi=m-1;}
-  sec.querySelectorAll('.w').forEach((el,j)=>{el.classList.toggle('on', j<=idx);});
+  let j=list[0];
+  for(const x of list){const w0=+(SL[x].dataset.w0||0);if(w0<=idx)j=x;}
+  if(j!==cur)go(j);
+  const sec=SL[j];
+  sec.querySelectorAll('.w').forEach(el=>{el.classList.toggle('on', (+el.dataset.w)<=idx);});
 });
 </script><script>
 if('serviceWorker' in navigator){
