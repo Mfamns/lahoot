@@ -303,12 +303,12 @@
           if (d) d.parentNode.removeChild(d);
           return (c.textContent || '').trim();
         }
-        var secs = document.querySelectorAll('.seg'), target = null, count = 0;
+        var secs = document.querySelectorAll('.seg'), target = null, at = -1;
         for (var i = 0; i < secs.length; i++) {
-          var t = head(secs[i]);
-          if (/مَلْحَق|ملحق/.test(t)) { count++; if (!target) target = secs[i]; }
+          if (/مَلْحَق|ملحق/.test(head(secs[i]))) { target = secs[i]; at = i; break; }
         }
         if (!target) return;
+        var count = secs.length - at;
         var hero = document.querySelector('.hero');
         if (!hero || document.querySelector('.appxlink')) return;
         var a = document.createElement('a');
