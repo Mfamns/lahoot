@@ -295,17 +295,22 @@
     /* سطر «الملحق» فوق: زرار بينقّل لأول قسم ملحق — عشان ميتوهش تحت المصادر */
     (function () {
       try {
-        var secs = document.querySelectorAll('.seg');
-        var target = null;
+        function head(sec) {
+          var h = sec.querySelector('h2');
+          if (!h) return '';
+          var c = h.cloneNode(true);
+          var d = c.querySelector('.segdl');
+          if (d) d.parentNode.removeChild(d);
+          return (c.textContent || '').trim();
+        }
+        var secs = document.querySelectorAll('.seg'), target = null, count = 0;
         for (var i = 0; i < secs.length; i++) {
-          var h = secs[i].querySelector('h2');
-          if (h && /مَلْحَق|ملحق/.test(h.textContent)) { target = secs[i]; break; }
+          var t = head(secs[i]);
+          if (/مَلْحَق|ملحق/.test(t)) { count++; if (!target) target = secs[i]; }
         }
         if (!target) return;
         var hero = document.querySelector('.hero');
         if (!hero || document.querySelector('.appxlink')) return;
-        var count = 0;
-        for (var j = 0; j < secs.length; j++) if (secs[j].querySelector('h2') && /مَلْحَق|ملحق/.test(secs[j].querySelector('h2').textContent)) count++;
         var a = document.createElement('a');
         a.className = 'appxlink';
         a.href = '#' + target.id;
@@ -318,6 +323,21 @@
         hero.parentNode.insertBefore(a, hero.nextSibling);
       } catch (e) {}
     })();
+
+    /* عدد الصفحات والمدة في سطر العدد: من issues/index.json مش مكتوبين بإيد */
+    (function () {
+      var deck = document.querySelector('.hero .deck');
+      var n = document.body.getAttribute('data-issue');
+      if (!deck || !n) return;
+      fetch('issues/index.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        var it = (d.issues || []).filter(function (x) { return String(x.issue) === String(n); })[0];
+        if (!it) return;
+        var s2 = it.duration_seconds || 0, mm = Math.floor(s2 / 60), ss = Math.round(s2 % 60);
+        var ar = function (v) { return String(v).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[c]; }); };
+        deck.textContent = (it.date || '') + ' · ' + ar(it.pages) + ' صفحة · ' + ar(mm) + ':' + (ss < 10 ? '٠' : '') + ar(ss) + ' دقيقة';
+      }).catch(function () {});
+    })();
+
     /* المحمّلة: تنزيل العدد (صوت + PDF) في كاش منفصل يفضل من غير نت */
     (function () {
       if (!window.DL) return;
