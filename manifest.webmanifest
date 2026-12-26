@@ -1,0 +1,18 @@
+{
+ "name": "لوجوس — لاهوت وعقيدة بلغة الشباب",
+ "short_name": "لوجوس",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "index.html",
+ "display": "standalone",
+ "background_color": "#FBFAF6",
+ "theme_color": "#120E2B",
+ "icons": [
+  {"src": "assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "الأعداد", "url": "issues.html"},
+  {"name": "المقالات", "url": "articles.html"}
+ ]
+}
