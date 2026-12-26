@@ -203,7 +203,9 @@ AU.addEventListener('timeupdate',()=>{
   for(const x of list){const w0=+(SL[x].dataset.w0||0);if(w0<=idx)j=x;}
   if(j!==cur)go(j);
   const sec=SL[j];
-  sec.querySelectorAll('.w').forEach(el=>{el.classList.toggle('on', (+el.dataset.w)<=idx);});
+  if(sec._minW==null){let mw=Infinity;sec.querySelectorAll('.w').forEach(el=>{const v=+el.dataset.w;if(v<mw)mw=v;});sec._minW=(mw===Infinity?0:mw);}
+  const _mw=sec._minW;
+  sec.querySelectorAll('.w').forEach(el=>{el.classList.toggle('on', ((+el.dataset.w)-_mw)<=idx);});
 });
 </script><script>
 if('serviceWorker' in navigator){
