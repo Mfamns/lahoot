@@ -95,7 +95,7 @@
   function _scrollMode(on,y){
     var b=document.body;
     if(on){b.style.position='fixed';b.style.top='0';b.style.left='0';b.style.right='0';b.style.width='100%';
-      b.style.height='calc(100vh - var(--sheet-h,0px))';b.style.overflowY='auto';b.scrollTop=y||0;}
+      b.style.height='calc(100vh - var(--sheet-h,0px))';b.style.overflowY='auto';void b.offsetHeight;b.scrollTop=y||0;if(y&&Math.abs(b.scrollTop-y)>2)setTimeout(function(){b.scrollTop=y;},0);}
     else{var top=b.scrollTop;b.style.position='';b.style.top='';b.style.left='';b.style.right='';b.style.width='';
       b.style.height='';b.style.overflowY='';window.scrollTo(0,top||y||0);}
   }
