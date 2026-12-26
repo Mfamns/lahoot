@@ -55,6 +55,11 @@
   + '.lg-find button{border:1px solid rgba(216,166,58,.45);background:transparent;color:#F0E6FF;border-radius:8px;width:32px;height:32px;font-size:15px;cursor:pointer;flex:0 0 auto}'
   + '.w.lgf{background:rgba(216,166,58,.35);border-radius:4px}'
   + '.w.lgfc{background:#D8A63A;color:#14112C;border-radius:4px}'
+  + '.lg-fab .lg-more{display:none;flex-direction:column;gap:9px}'
+  + '.lg-fab.open .lg-more{display:flex}'
+  + '.lg-fab.open #lgSet{background:#D8A63A;color:#14112B;border-color:#D8A63A}'
+  + 'html.lg-fabopen main.wrap{padding-inline-end:64px}'
+  + 'html.lg-fabopen .textwrap{padding-inline-end:6px}'
   + '.lg-fab button.on{background:#D8A63A;color:#14112C;font-weight:700}'
   + '@media (prefers-reduced-motion:reduce){.lg-note{transition:none}}';
 
@@ -255,19 +260,35 @@
     apply();
     var fab = document.createElement('div');
     fab.className = 'lg-fab';
-    fab.innerHTML = '<button type="button" id="lgFind" aria-label="دوّر في العدد" title="دوّر">🔍</button>'
+    fab.innerHTML = '<div class="lg-more" id="lgMore">'
+      + '<button type="button" id="lgFind" aria-label="دوّر في العدد" title="دوّر">🔍</button>'
       + '<button type="button" id="lgSpd" aria-label="سرعة الصوت" title="سرعة الصوت">١×</button>'
       + '<button type="button" id="lgFull" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>'
       + '<button type="button" id="lgDl" aria-label="تنزيل العدد" title="تنزيل PDF">⤓</button>'
       + '<button type="button" id="lgShare" aria-label="مشاركة" title="مشاركة">↗</button>'
-      + '<button type="button" id="lgSet" aria-label="إعدادات العرض" title="إعدادات العرض">⚙</button>'
-      + '<button type="button" id="lgRef" aria-label="تحديث" title="تحديث">↻</button>';
+      + '<button type="button" id="lgRef" aria-label="تحديث" title="تحديث">↻</button>'
+      + '</div>'
+      + '<button type="button" id="lgSet" aria-label="زرار الإعدادات — يظهر باقي الأزرار" title="الإعدادات" aria-expanded="false">⚙</button>';
     document.body.appendChild(fab);
     var note = document.createElement('div');
     note.className = 'lg-note'; note.id = 'lgNote';
     document.body.appendChild(note);
     var lgSheetEl = sheet();
-    fab.querySelector('#lgSet').addEventListener('click', function () { openSheet(lgSheetEl); });
+    var gearBtn = fab.querySelector('#lgSet');
+    function setFabOpen(on) {
+      on = !!on;
+      fab.classList.toggle('open', on);
+      document.documentElement.classList.toggle('lg-fabopen', on);
+      gearBtn.setAttribute('aria-expanded', String(on));
+    }
+    function saveFabOpen(on) {
+      var p = get(); p.fab = on ? 1 : 0;
+      try { localStorage.setItem(K, JSON.stringify(p)); } catch (e) {}
+    }
+    gearBtn.addEventListener('click', function () {
+      var on = !fab.classList.contains('open');
+      setFabOpen(on); saveFabOpen(on);
+    });
     fab.querySelector('#lgRef').addEventListener('click', function () { refresh(fab.querySelector('#lgRef'), note); });
     /* سرعة الصوت */
     var spd = fab.querySelector('#lgSpd');
@@ -356,6 +377,7 @@
       if (!findBar.hidden) setTimeout(function () { try { findBar.querySelector('#lgFindQ').focus(); } catch (e) {} }, 60);
     });
     restore();
+    setFabOpen(get().fab === 1);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
