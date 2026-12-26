@@ -196,6 +196,7 @@ AU.addEventListener('timeupdate',()=>{
   if(s<0)return;
   const w=SEG[s].words;
   const list=SEG2SL[s]||[s];
+  if(!SL[list[0]])return; /* مقطع جديد لسه ملهوش سلايدات — منكسرش المشغّل */
   if(!w||!w.length)return;
   let lo=0,hi=w.length-1,idx=-1;
   while(lo<=hi){const m=(lo+hi)>>1;if(w[m].s<=t){idx=m;lo=m+1;}else hi=m-1;}
