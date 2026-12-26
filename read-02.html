@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
-</head><body data-issue="2"><header class="top">
+<style id="sheetfix">.sheet{background:transparent!important}.sheetin{max-height:25vh!important;overflow:auto!important;padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important}.srow{padding:6px 0!important}body.sheet-open .slide{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(--sheet-h,0px))!important}body.sheet-open{padding-bottom:var(--sheet-h,0px);scroll-padding-bottom:var(--sheet-h,0px)}</style></head><body data-issue="2"><header class="top">
  <div class="bar"><img src="assets/logo-t.png" alt="لوجوس">
   <div class="nm">لُوجُوس<small>LOGOS</small></div>
   <div class="tag">لاهوت وعقيدة بلغة الشباب</div>
@@ -102,9 +102,16 @@ AU.addEventListener('timeupdate',()=>{
   FUP=document.getElementById('fup'),FDN=document.getElementById('fdn'),THM=document.getElementById('thm');
  const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
  const SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
- SB.onclick=()=>SH.classList.toggle('on');
- document.getElementById('setclose').onclick=()=>SH.classList.remove('on');
- SH.addEventListener('click',e=>{if(e.target===SH)SH.classList.remove('on');});
+ const sheetH=()=>{const b=SH.querySelector('.sheetin');return b?b.offsetHeight:0};
+ const openSheet=()=>{SH.classList.add('on');document.body.classList.add('sheet-open');
+   requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sheet-h',sheetH()+'px');
+     if(typeof fitSlide==='function'&&typeof SL!=='undefined'&&typeof cur!=='undefined'&&SL[cur])setTimeout(()=>fitSlide(SL[cur]),40);});};
+ const closeSheet=()=>{SH.classList.remove('on');document.body.classList.remove('sheet-open');
+   document.documentElement.style.setProperty('--sheet-h','0px');
+   if(typeof fitSlide==='function'&&typeof SL!=='undefined'&&typeof cur!=='undefined'&&SL[cur])setTimeout(()=>fitSlide(SL[cur]),40);};
+ SB.onclick=()=>{SH.classList.contains('on')?closeSheet():openSheet();};
+ document.getElementById('setclose').onclick=closeSheet;
+ SH.addEventListener('click',e=>{if(e.target===SH)closeSheet();});
  // قائمة الأعداد
  const is2=document.getElementById('issnav2');
  if(is2){fetch('issues/index.json').then(r=>r.json()).then(d=>{
@@ -163,4 +170,4 @@ document.addEventListener('click',e=>{
 </script><script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{
  navigator.serviceWorker.register('sw.js').catch(()=>{});});}
-</script><script src="read-ui.js?v=5" defer></script><script src="read-tools.js" defer></script></body></html>
+</script><script src="read-ui.js?v=6" defer></script><script src="read-tools.js" defer></script></body></html>

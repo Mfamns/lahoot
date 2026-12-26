@@ -12,13 +12,13 @@
   + '.lg-fab button.busy{opacity:.65;pointer-events:none}'
   + '.lg-note{position:fixed;left:12px;bottom:calc(122px + env(safe-area-inset-bottom));z-index:90;background:rgba(18,14,43,.95);color:#F3E7C8;font-family:sans-serif;font-size:12.5px;padding:8px 12px;border-radius:10px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none;max-width:70vw}'
   + '.lg-note.on{opacity:1;transform:none}'
-  + '.lg-sheet{position:fixed;inset:0;z-index:120;background:rgba(8,6,20,.55);display:flex;align-items:flex-end;justify-content:center}'
+  + '.lg-sheet{position:fixed;inset:0;z-index:120;background:transparent;display:flex;align-items:flex-end;justify-content:center}'
   + '.lg-sheet[hidden]{display:none}'
-  + '.lg-box{width:100%;max-width:520px;background:#14112B;color:#F3E7C8;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));font-family:sans-serif;max-height:86vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.4)}'
+  + '.lg-box{width:100%;max-width:520px;background:#14112B;color:#F3E7C8;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));font-family:sans-serif;max-height:25vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.4)}'
   + '.lg-box .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}'
   + '.lg-box .hd b{font-size:16px;color:#E9C877}'
   + '.lg-box .hd button{background:none;border:0;color:#F3E7C8;font-size:22px;cursor:pointer}'
-  + '.lg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08)}'
+  + '.lg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}'
   + '.lg-row span{font-size:13.5px;color:#D8D2F0}'
   + '.lg-seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}'
   + '.lg-seg button{border:1px solid rgba(216,166,58,.4);background:transparent;color:#EDE6FF;font-family:sans-serif;font-size:12.5px;padding:7px 11px;border-radius:9px;cursor:pointer}'
@@ -87,6 +87,9 @@
     }).join('') + '</div>';
   }
 
+  function openSheet(w){w.hidden=false;document.body.classList.add('sheet-open');
+    requestAnimationFrame(function(){var b=w.querySelector('.lg-box');document.documentElement.style.setProperty('--sheet-h',(b?b.offsetHeight:0)+'px');});}
+  function closeSheet(w){w.hidden=true;document.body.classList.remove('sheet-open');document.documentElement.style.setProperty('--sheet-h','0px');}
   function sheet() {
     var p = get();
     var wrap = document.createElement('div');
@@ -97,8 +100,8 @@
       + '<div class="lg-row"><span>تباعد السطور</span>' + seg('lh', LHS, p.lh || '1') + '</div>'
       + '<p class="lg-hint">الإعدادات بتتسجل على الجهاز وبتفضل زي ما هي مع كل عدد.</p></div>';
     document.body.appendChild(wrap);
-    wrap.addEventListener('click', function (e) { if (e.target === wrap) wrap.hidden = true; });
-    wrap.querySelector('#lgX').addEventListener('click', function () { wrap.hidden = true; });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) closeSheet(wrap); });
+    wrap.querySelector('#lgX').addEventListener('click', function () { closeSheet(wrap); });
     wrap.querySelectorAll('[data-k]').forEach(function (b) {
       b.addEventListener('click', function () {
         set(b.getAttribute('data-k'), b.getAttribute('data-v'));
@@ -251,7 +254,7 @@
     note.className = 'lg-note'; note.id = 'lgNote';
     document.body.appendChild(note);
     var sh = sheet();
-    fab.querySelector('#lgSet').addEventListener('click', function () { sh.hidden = false; });
+    fab.querySelector('#lgSet').addEventListener('click', function () { openSheet(sh); });
     fab.querySelector('#lgRef').addEventListener('click', function () { refresh(fab.querySelector('#lgRef'), note); });
     /* سرعة الصوت */
     var spd = fab.querySelector('#lgSpd');
