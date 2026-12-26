@@ -52,7 +52,7 @@ h1{font-size:27px;margin:6px 0 4px}
   function render(){
     DL.list().then(function(items){
       var box=document.getElementById('list');
-      DL.total().then(function(t){document.getElementById('tot').textContent=DL.fmt(t);document.getElementById('cnt').textContent=ar(items.length);});
+      DL.total().then(function(t){document.getElementById('tot').textContent=(t?DL.fmt(t):'٠ ميجا');document.getElementById('cnt').textContent=ar(items.length);});
       document.getElementById('clearAll').disabled=!items.length;
       if(!items.length){box.innerHTML='<div class="empty">مفيش حاجة محمّلة لسه. افتح أي عدد ودوس «حمّل للاستخدام من غير نت».</div>';return;}
       box.innerHTML='';
