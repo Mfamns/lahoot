@@ -1,0 +1,26 @@
+{
+  "section": {
+    "id": "logos",
+    "name": "لُوجُوس — لاهوت وعقيدة",
+    "short": "لوجوس",
+    "color": "#6C5CE7",
+    "colors": { "primary": "#6C5CE7", "accent": "#3F3D9E" },
+    "logo": "https://mfamns.github.io/lahoot/assets/logo.png"
+  },
+  "updated": "2026-12-26",
+  "issues": [
+    {
+      "id": "logos-01",
+      "n": 1,
+      "title": "العدد الأول — لماذا ضار الله إنسانًا؟",
+      "date": "2026-12-26",
+      "label": "الجمعة ٢٦ ديسمبر ٢٠٢٦",
+      "pages": 11,
+      "pdf": "https://mfamns.github.io/lahoot/assets/issues/logos-01.pdf",
+      "audio": "",
+      "video": "",
+      "sync": "",
+      "segments": []
+    }
+  ]
+}
