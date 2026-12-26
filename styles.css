@@ -86,3 +86,15 @@ figure.pull figcaption{margin-top:8px;font-family:'KufiAr',sans-serif;font-size:
 .issue .m{font-family:'KufiAr',sans-serif;font-size:11.5px;color:var(--muted);margin-top:6px}
 .issue .b{display:inline-block;margin-top:9px;font-family:'KufiAr',sans-serif;font-size:12.5px;font-weight:700;
   color:#fff;background:var(--violet);padding:6px 13px;border-radius:9px}
+.issuebig{margin:16px 0 14px;text-align:center}
+.issuebig img{width:62%;max-width:320px;margin:0 auto;border-radius:12px;box-shadow:0 14px 34px rgba(18,14,43,.22)}
+a.cta2{display:block;text-align:center;background:var(--violet);color:#fff;text-decoration:none;
+  font-family:'KufiAr',sans-serif;font-size:15px;font-weight:700;padding:13px;border-radius:12px;margin:0 0 20px}
+.tocbox{background:var(--night);color:#F3E7C8;border-radius:16px;padding:18px 18px 10px;margin:18px 0}
+.tocbox h2{font-family:'KufiAr',sans-serif;font-size:18px;color:var(--gold);margin:0 0 10px}
+.tocbox ul{list-style:none;margin:0;padding:0}
+.tocbox li{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;padding:7px 0;
+  border-bottom:1px dotted #4A4370}
+.tocbox li:last-child{border-bottom:none}
+.tocbox li b{color:var(--gold);font-family:'KufiAr',sans-serif;font-size:13px}
+.note{font-size:14px;color:var(--muted);line-height:1.8}

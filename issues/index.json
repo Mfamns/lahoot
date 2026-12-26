@@ -1,26 +1,345 @@
 {
-  "section": {
-    "id": "logos",
-    "name": "لُوجُوس — لاهوت وعقيدة",
-    "short": "لوجوس",
-    "color": "#6C5CE7",
-    "colors": { "primary": "#6C5CE7", "accent": "#3F3D9E" },
-    "logo": "https://mfamns.github.io/lahoot/assets/logo.png"
-  },
-  "updated": "2026-12-26",
-  "issues": [
+ "site": "لوجوس",
+ "updated": "٢٦ دِيسَمْبِر ٢٠٢٦",
+ "issues": [
+  {
+   "issue": 1,
+   "number_ar": "العَدَدُ الأَوَّلُ",
+   "title": "لِمَاذَا صَارَ اللهُ إِنْسَانًا؟",
+   "date": "٢٦ دِيسَمْبِر ٢٠٢٦",
+   "pages": 11,
+   "page_url": "issue-01.html",
+   "pdf_url": "assets/issues/logos-01.pdf",
+   "cover_url": "assets/covers/cover-01.jpg",
+   "script_url": "issues/issue-01-script.txt",
+   "sync_url": "issues/issue-01-sync.json",
+   "audio_url": "assets/issues/logos-01.mp3",
+   "video_url": "assets/issues/logos-01.mp4",
+   "audio_ready": true,
+   "video_ready": false,
+   "duration_seconds": 687.07,
+   "segments": [
     {
-      "id": "logos-01",
-      "n": 1,
-      "title": "العدد الأول — لماذا ضار الله إنسانًا؟",
-      "date": "2026-12-26",
-      "label": "الجمعة ٢٦ ديسمبر ٢٠٢٦",
-      "pages": 11,
-      "pdf": "https://mfamns.github.io/lahoot/assets/issues/logos-01.pdf",
-      "audio": "",
-      "video": "",
-      "sync": "",
-      "segments": []
+     "heading": "مُقَدِّمَةُ العَدَدِ",
+     "start": 0.0,
+     "end": 13.88,
+     "seconds": 13.88,
+     "page": 1
+    },
+    {
+     "heading": "كَلِمَةُ العَدَدِ",
+     "start": 14.23,
+     "end": 73.43,
+     "seconds": 59.2,
+     "page": 2
+    },
+    {
+     "heading": "لِمَاذَا صَارَ اللهُ إِنْسَانًا؟",
+     "start": 73.78,
+     "end": 101.62,
+     "seconds": 27.84,
+     "page": 3
+    },
+    {
+     "heading": "فَرْقٌ لَا يَفْهَمُهُ كَثِيرُونَ",
+     "start": 101.97,
+     "end": 150.73,
+     "seconds": 48.76,
+     "page": 3
+    },
+    {
+     "heading": "لَوْحَةٌ فَسَدَ رَسْمُهَا",
+     "start": 151.08,
+     "end": 208.76,
+     "seconds": 57.68,
+     "page": 4
+    },
+    {
+     "heading": "مَاذَا حَدَثَ فِي بَطْنِ العَذْرَاءِ؟",
+     "start": 209.11,
+     "end": 241.27,
+     "seconds": 32.16,
+     "page": 4
+    },
+    {
+     "heading": "عَقِيدَةُ كَنِيسَتِنَا فِي سُطُورٍ",
+     "start": 241.62,
+     "end": 313.62,
+     "seconds": 72.0,
+     "page": 5
+    },
+    {
+     "heading": "طَبِيعَةٌ وَاحِدَةٌ… مَاذَا نَعْنِي بِهَا؟",
+     "start": 313.97,
+     "end": 335.01,
+     "seconds": 21.04,
+     "page": 5
+    },
+    {
+     "heading": "الطَّبِيعَةُ لَا تُحْسَبُ كَمَا تُحْسَبُ الأَشْيَاءُ",
+     "start": 335.36,
+     "end": 362.92,
+     "seconds": 27.56,
+     "page": 6
+    },
+    {
+     "heading": "مَا تَرْفُضُهُ الكَنِيسَةُ",
+     "start": 363.27,
+     "end": 407.39,
+     "seconds": 44.12,
+     "page": 6
+    },
+    {
+     "heading": "وَلِمَاذَا يَهُمُّنِي هَذَا التَّعْبِيرُ؟",
+     "start": 407.74,
+     "end": 429.14,
+     "seconds": 21.4,
+     "page": 6
+    },
+    {
+     "heading": "مَا الَّذِي يَتَغَيَّرُ فِي حَيَاتِي؟",
+     "start": 429.49,
+     "end": 442.81,
+     "seconds": 13.32,
+     "page": 7
+    },
+    {
+     "heading": "أَوَّلًا: جَسَدِي لَيْسَ عَيْبًا",
+     "start": 443.16,
+     "end": 462.36,
+     "seconds": 19.2,
+     "page": 7
+    },
+    {
+     "heading": "ثَانِيًا: ضَعْفِي لَيْسَ نِهَايَةَ الحِكَايَةِ",
+     "start": 462.71,
+     "end": 479.43,
+     "seconds": 16.72,
+     "page": 7
+    },
+    {
+     "heading": "ثَالِثًا: خَلَاصِي عَطِيَّةٌ لَا أَجْرٌ",
+     "start": 479.78,
+     "end": 499.14,
+     "seconds": 19.36,
+     "page": 7
+    },
+    {
+     "heading": "رَابِعًا: لِي أَخٌ فِي السَّمَاءِ يَفْهَمُنِي",
+     "start": 499.49,
+     "end": 519.65,
+     "seconds": 20.16,
+     "page": 7
+    },
+    {
+     "heading": "مُصْطَلَحَاتُ العَدَدِ",
+     "start": 520.0,
+     "end": 558.16,
+     "seconds": 38.16,
+     "page": 8
+    },
+    {
+     "heading": "سُؤَالٌ مِنَ الشَّبَابِ",
+     "start": 558.51,
+     "end": 616.23,
+     "seconds": 57.72,
+     "page": 8
+    },
+    {
+     "heading": "آيَةُ العَدَدِ",
+     "start": 616.58,
+     "end": 629.54,
+     "seconds": 12.96,
+     "page": 9
+    },
+    {
+     "heading": "قَوْلٌ مِنَ الآبَاءِ",
+     "start": 629.89,
+     "end": 650.45,
+     "seconds": 20.56,
+     "page": 9
+    },
+    {
+     "heading": "كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ",
+     "start": 650.8,
+     "end": 678.4,
+     "seconds": 27.6,
+     "page": 9
+    },
+    {
+     "heading": "خِتَامُ العَدَدِ",
+     "start": 678.75,
+     "end": 687.07,
+     "seconds": 8.32,
+     "page": 11
     }
-  ]
+   ]
+  },
+  {
+   "issue": 2,
+   "number_ar": "العَدَدُ الثَّانِي",
+   "title": "كَيْفَ يَكُونُ اللهُ وَاحِدًا وَثَلَاثَةً؟",
+   "date": "٢٧ دِيسَمْبِر ٢٠٢٦",
+   "pages": 12,
+   "page_url": "issue-02.html",
+   "pdf_url": "assets/issues/logos-02.pdf",
+   "cover_url": "assets/covers/cover-02.jpg",
+   "script_url": "issues/issue-02-script.txt",
+   "sync_url": "issues/issue-02-sync.json",
+   "audio_url": "assets/issues/logos-02.mp3",
+   "video_url": "assets/issues/logos-02.mp4",
+   "audio_ready": false,
+   "video_ready": false,
+   "duration_seconds": 634.2,
+   "segments": [
+    {
+     "heading": "مُقَدِّمَةُ العَدَدِ",
+     "start": 0.0,
+     "end": 9.6,
+     "seconds": 9.6,
+     "page": 1
+    },
+    {
+     "heading": "كَلِمَةُ العَدَدِ",
+     "start": 9.6,
+     "end": 75.3,
+     "seconds": 65.7,
+     "page": 2
+    },
+    {
+     "heading": "كَيْفَ يَكُونُ اللهُ وَاحِدًا وَثَلَاثَةً؟",
+     "start": 75.3,
+     "end": 86.9,
+     "seconds": 11.6,
+     "page": 3
+    },
+    {
+     "heading": "اللهُ لَيْسَ رَقْمًا",
+     "start": 86.9,
+     "end": 125.8,
+     "seconds": 38.9,
+     "page": 3
+    },
+    {
+     "heading": "وَاحِدٌ فِي «مَاذَا»، ثَلَاثَةٌ فِي «مَنْ»",
+     "start": 125.8,
+     "end": 161.9,
+     "seconds": 36.1,
+     "page": 4
+    },
+    {
+     "heading": "الثَّالُوثُ ظَهَرَ قَبْلَ أَنْ يُشْرَحَ",
+     "start": 161.9,
+     "end": 195.1,
+     "seconds": 33.2,
+     "page": 4
+    },
+    {
+     "heading": "بِاسْمٍ وَاحِدٍ لَا بِأَسْمَاءٍ",
+     "start": 195.1,
+     "end": 218.7,
+     "seconds": 23.6,
+     "page": 5
+    },
+    {
+     "heading": "بَرَكَةٌ وَاحِدَةٌ مِنْ ثَلَاثَةٍ",
+     "start": 218.7,
+     "end": 260.4,
+     "seconds": 41.7,
+     "page": 5
+    },
+    {
+     "heading": "لِمَاذَا ثَلَاثَةُ أَقَانِيمَ وَلَا ثَلَاثَةُ آلِهَةٍ؟",
+     "start": 260.4,
+     "end": 309.6,
+     "seconds": 49.2,
+     "page": 6
+    },
+    {
+     "heading": "أَرْبَعَةُ أَخْطَاءٍ نَسْمَعُهَا كَثِيرًا",
+     "start": 309.6,
+     "end": 401.3,
+     "seconds": 91.7,
+     "page": 7
+    },
+    {
+     "heading": "مَاذَا يَتَغَيَّرُ فِي حَيَاتِي؟",
+     "start": 401.3,
+     "end": 402.1,
+     "seconds": 0.8,
+     "page": 2
+    },
+    {
+     "heading": "أَوَّلًا: صَلَاتِي لَهَا اتِّجَاهٌ",
+     "start": 402.1,
+     "end": 418.5,
+     "seconds": 16.4,
+     "page": 8
+    },
+    {
+     "heading": "ثَانِيًا: عِمَادِي بِاسْمِ الثَّالُوثِ",
+     "start": 418.5,
+     "end": 433.3,
+     "seconds": 14.8,
+     "page": 8
+    },
+    {
+     "heading": "ثَالِثًا: اللهُ لَيْسَ وَحْدَةً مُغْلَقَةً",
+     "start": 433.3,
+     "end": 454.1,
+     "seconds": 20.8,
+     "page": 8
+    },
+    {
+     "heading": "رَابِعًا: لَا أُحَاسَبُ عَلَى مَا لَا أَفْهَمُهُ",
+     "start": 454.1,
+     "end": 471.3,
+     "seconds": 17.2,
+     "page": 8
+    },
+    {
+     "heading": "مُصْطَلَحَاتُ العَدَدِ",
+     "start": 471.3,
+     "end": 502.1,
+     "seconds": 30.8,
+     "page": 9
+    },
+    {
+     "heading": "سُؤَالٌ مِنَ الشَّبَابِ",
+     "start": 502.1,
+     "end": 569.0,
+     "seconds": 66.9,
+     "page": 9
+    },
+    {
+     "heading": "آيَةُ العَدَدِ",
+     "start": 569.0,
+     "end": 574.7,
+     "seconds": 5.7,
+     "page": 5
+    },
+    {
+     "heading": "قَوْلٌ مِنَ الآبَاءِ",
+     "start": 574.7,
+     "end": 590.8,
+     "seconds": 16.1,
+     "page": 7
+    },
+    {
+     "heading": "كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ",
+     "start": 590.8,
+     "end": 627.7,
+     "seconds": 36.9,
+     "page": 11
+    },
+    {
+     "heading": "خِتَامُ العَدَدِ",
+     "start": 627.7,
+     "end": 634.2,
+     "seconds": 6.5,
+     "page": 12
+    }
+   ]
+  }
+ ]
 }
