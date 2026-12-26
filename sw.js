@@ -1,18 +1,28 @@
-const C='logos-v35';
+const C='logos-v36';
+/* كاش «المحمّلة» بيتعمل بعدين باسم logos-dl… — ميتلمسش هنا */
+const KEEP=/^logos-dl/;
 const A=['index.html','articles.html','issues.html','about.html','article-what-is-theology.html','styles.css','assets/logo.png','assets/logo-t.png','version.json','search.html','topics.html','issue-01.html','read-01.html','slides-01.html','pdf-01.html','assets/covers/cover-01.jpg','assets/issues/logos-01.pdf','issues/index.json','issue-02.html','read-02.html','slides-02.html','pdf-02.html','assets/covers/cover-02.jpg','assets/issues/logos-02.pdf','issue-03.html','read-03.html','slides-03.html','pdf-03.html','assets/covers/cover-03.jpg','assets/issues/logos-03.pdf'];
-/* صفحات لازم تيجي من الشبكة الأول (network-first) عشان التحديث يوصل فورًا */
-const NF=/(^|\/)(version\.json|index\.html|(slides|read|issue|pdf)-\d+\.html|issues\/[\w.\-]+\.json)$|\/$/;
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('install',e=>e.waitUntil(
+  caches.open(C).then(c=>Promise.all(A.map(u=>c.add(u).catch(()=>null)))).then(()=>self.skipWaiting())
+));
+self.addEventListener('activate',e=>e.waitUntil(
+  caches.keys()
+    .then(ks=>Promise.all(ks.filter(x=>x!==C&&!KEEP.test(x)).map(x=>caches.delete(x))))
+    .then(()=>self.clients.claim())
+));
 self.addEventListener('message',e=>{if(e.data==='skipWaiting')self.skipWaiting();});
+/* الشبكة الأول لكل طلب GET من نفس الأصل — الكاش احتياطي بس لو الشبكة فشلت */
 self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
-  var u;try{u=new URL(e.request.url);}catch(err){return;}
-  if(NF.test(u.pathname)){
-    e.respondWith(fetch(e.request).then(res=>{const cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl));return res;})
-      .catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))));
-    return;
-  }
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{
-    const cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl));return res;}).catch(()=>caches.match('index.html'))));
+  const req=e.request;
+  if(req.method!=='GET')return;
+  let u;try{u=new URL(req.url);}catch(err){return;}
+  if(u.origin!==self.location.origin)return;
+  /* الصوت والفيديو: منعديش عليهم خالص عشان الـRange والتقديم/الرجوع */
+  if(/\.(mp3|m4a|aac|wav|ogg|mp4|m4v|webm)$/i.test(u.pathname))return;
+  e.respondWith(
+    fetch(req).then(res=>{
+      if(res&&res.status===200&&res.type==='basic'){const cl=res.clone();caches.open(C).then(c=>c.put(req,cl)).catch(()=>{});}
+      return res;
+    }).catch(()=>caches.match(req,{ignoreSearch:true}).then(r=>r||caches.match('index.html')))
+  );
 });
