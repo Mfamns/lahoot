@@ -85,7 +85,7 @@ setZ(1);window.addEventListener('resize',()=>setZ(z));
 // ---- تشغيل مع الصوت + قلب الصفحات ----
 const AU=document.getElementById('au'),PB=document.getElementById('au_btn');
 let SYNC=[],lastPage=0;
-fetch('issues/issue-02-sync.json').then(r=>r.json()).then(d=>{SYNC=d.segments||[];});
+fetch('issues/issue-02-sync.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{SYNC=d.segments||[];});
 PB.onclick=()=>{AU.paused?AU.play():AU.pause();};
 AU.addEventListener('play',()=>PB.textContent='❚❚');
 AU.addEventListener('pause',()=>PB.textContent='▶');
