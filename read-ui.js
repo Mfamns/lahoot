@@ -134,11 +134,43 @@
 
   /* قايمة العناوين + قايمة الأعداد */
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  /* سينك الصفحة نفسها بيجي بمسار غلط من المولّد (issue-%02d-sync.json) — بنجيبه إحنا */
+  function loadSync() {
+    var au = document.getElementById('au');
+    var src = au ? (au.getAttribute('src') || '') : '';
+    var m = /logos-(\d+)/.exec(src);
+    if (!m) return;
+    var n = m[1]; if (n.length < 2) n = '0' + n;
+    fetch('issues/issue-' + n + '-sync.json?cb=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.segments || !d.segments.length) return;
+        try { SEG = d.segments; } catch (e) { try { window.SEG = d.segments; } catch (e2) {} }
+        var seek = document.getElementById('seek');
+        if (seek && d.duration) seek.max = d.duration;
+        document.querySelectorAll('.tocbox a').forEach(function (a) {
+          if (a.getAttribute('data-lgwired')) return;
+          a.setAttribute('data-lgwired', '1');
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var i = +(a.getAttribute('href') || '').replace(/^#s/, '');
+            seekSection(i);
+          });
+        });
+      })
+      .catch(function () {});
+  }
   function seekSection(idx) {
     var segs = document.querySelectorAll('section.seg');
     var sec = segs[idx]; if (!sec) return;
     var t = 0;
-    try { if (typeof SEG !== 'undefined' && SEG && SEG[idx] && SEG[idx].words && SEG[idx].words.length) t = +SEG[idx].words[0].s || 0; } catch (e) {}
+    try {
+      if (typeof SEG !== 'undefined' && SEG && SEG[idx]) {
+        var g = SEG[idx];
+        if (g.words && g.words.length) t = +g.words[0].s || 0;
+        else if (g.start != null) t = +g.start || 0;
+      }
+    } catch (e) {}
     var au = document.getElementById('au');
     if (au && t > 0) { try { au.currentTime = t + 0.05; } catch (e) {} if (au.paused) { var pb = document.getElementById('pb'); if (pb) pb.click(); } }
     sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -181,6 +213,7 @@
   function boot() {
     inject();
     navBar();
+    loadSync();
     apply();
     var fab = document.createElement('div');
     fab.className = 'lg-fab';
