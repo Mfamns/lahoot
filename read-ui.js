@@ -58,8 +58,7 @@
   + '.lg-fab .lg-more{display:none;flex-direction:column;gap:9px}'
   + '.lg-fab.open .lg-more{display:flex}'
   + '.lg-fab.open #lgSet{background:#D8A63A;color:#14112B;border-color:#D8A63A}'
-  + 'html.lg-fabopen main.wrap{padding-inline-end:64px}'
-  + 'html.lg-fabopen .textwrap{padding-inline-end:6px}'
+  + '@media (max-width:900px){html.lg-fabopen main.wrap{padding-inline-end:64px}}'
   + '.lg-fab button.on{background:#D8A63A;color:#14112C;font-weight:700}'
   + '@media (prefers-reduced-motion:reduce){.lg-note{transition:none}}';
 
