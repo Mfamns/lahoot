@@ -103,10 +103,23 @@ AU.addEventListener('timeupdate',()=>{
  const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
  const SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  const sheetH=()=>{const b=SH.querySelector('.sheetin');return b?b.offsetHeight:0};
- const openSheet=()=>{SH.classList.add('on');document.body.classList.add('sheet-open');
-   requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sheet-h',sheetH()+'px');
-     if(typeof fitSlide==='function'&&typeof SL!=='undefined'&&typeof cur!=='undefined'&&SL[cur])setTimeout(()=>fitSlide(SL[cur]),40);});};
- const closeSheet=()=>{SH.classList.remove('on');document.body.classList.remove('sheet-open');
+ const _bodyScrollMode=(on,y)=>{
+   const b=document.body;
+   if(on){b.style.position='fixed';b.style.top='0';b.style.left='0';b.style.right='0';b.style.width='100%';
+     b.style.height='calc(100vh - var(--sheet-h,0px))';b.style.overflowY='auto';b.scrollTop=y||0;}
+   else{const top=b.scrollTop;b.style.position='';b.style.top='';b.style.left='';b.style.right='';b.style.width='';
+     b.style.height='';b.style.overflowY='';window.scrollTo(0,top||y||0);}
+ };
+ const openSheet=()=>{
+   if(SH.parentNode!==document.documentElement)document.documentElement.appendChild(SH);
+   const y=window.scrollY||document.documentElement.scrollTop||0;
+   SH.classList.add('on');document.body.classList.add('sheet-open');
+   document.documentElement.style.setProperty('--sheet-h',sheetH()+'px');
+   _bodyScrollMode(true,y);
+   if(typeof fitSlide==='function'&&typeof SL!=='undefined'&&typeof cur!=='undefined'&&SL[cur])setTimeout(()=>fitSlide(SL[cur]),40);};
+ const closeSheet=()=>{
+   SH.classList.remove('on');document.body.classList.remove('sheet-open');
+   _bodyScrollMode(false,0);
    document.documentElement.style.setProperty('--sheet-h','0px');
    if(typeof fitSlide==='function'&&typeof SL!=='undefined'&&typeof cur!=='undefined'&&SL[cur])setTimeout(()=>fitSlide(SL[cur]),40);};
  SB.onclick=()=>{SH.classList.contains('on')?closeSheet():openSheet();};
@@ -190,4 +203,4 @@ if('serviceWorker' in navigator){
   });
  });
 }
-</script><script src="read-ui.js?v=8" defer></script><script src="read-tools.js" defer></script></body></html>
+</script><script src="read-ui.js?v=9" defer></script><script src="read-tools.js" defer></script></body></html>

@@ -1,4 +1,4 @@
-const C='logos-v16';
+const C='logos-v17';
 const A=['index.html','articles.html','issues.html','about.html','article-what-is-theology.html','styles.css','assets/logo.png','assets/logo-t.png','version.json','search.html','topics.html','issue-01.html','read-01.html','slides-01.html','pdf-01.html','assets/covers/cover-01.jpg','assets/issues/logos-01.pdf','issues/index.json','issue-02.html','read-02.html','slides-02.html','pdf-02.html','assets/covers/cover-02.jpg','assets/issues/logos-02.pdf','issue-03.html','read-03.html','slides-03.html','pdf-03.html','assets/covers/cover-03.jpg','assets/issues/logos-03.pdf'];
 /* صفحات لازم تيجي من الشبكة الأول (network-first) عشان التحديث يوصل فورًا */
 const NF=/^\/(version\.json|index\.html|(slides|read|issue|pdf)-\d+\.html|issues\/[\w.\-]+\.json)$/;
