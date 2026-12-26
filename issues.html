@@ -8,12 +8,13 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head><body><header class="top">
- <div class="bar"><img src="assets/logo.png" alt="لوجوس">
+ <div class="bar"><img src="assets/logo-t.png" alt="لوجوس">
   <div class="nm">لُوجُوس<small>LOGOS</small></div>
   <div class="tag">لاهوت وعقيدة بلغة الشباب</div>
  </div>
  <nav class="tabs"><a href="index.html" class="">الرئيسية</a><a href="articles.html" class="">المقالات</a>
-  <a href="issues.html" class="on">الأعداد</a><a class="soon">الموجز · قريبًا</a><a href="about.html" class="">عن لوجوس</a></nav>
+  <a href="issues.html" class="on">الأعداد</a><a class="soon">الموجز · قريبًا</a><a href="about.html" class="">عن لوجوس</a></nav><div class="isselwrap"><select id="issel" aria-label="تبديل العدد"><option value="read-01.html">العَدَدُ الأَوَّلُ</option><option value="read-02.html">العَدَدُ الثَّانِي</option></select>
+ <a class="sbtn" href="search.html">بحث</a></div>
 </header><main class="wrap"><div class="hero"><span class="kick">الأعداد</span>
  <h1>أَعْدَادُ لُوجُوس</h1>
  <p class="deck">كُلُّ عَدَدٍ نَشْرَةٌ كَامِلَةٌ: نَصٌّ بِالتَّشْكِيلِ الكَامِلِ، مَصَادِرُ بِرَوَابِطِهَا، وَتَصْمِيمٌ يُقْرَأُ عَلَى المَوْبَايِلِ وَيُطْبَعُ عَلَى A4.</p></div>
@@ -33,5 +34,21 @@
  لُوجُوس — نَشْرَةٌ لَاهُوتِيَّةٌ عَقَائِدِيَّةٌ لِلشَّبَابِ<br>
  محتوى قبطي أرثوذكسي، بمصادر وروابط، وتشكيل كامل.<br>
  مينا فرج · ٢٠٢٦
- <div class="ver">الإصدار <b>١.٣</b> · آخر تحديث ٢٦ ديسمبر ٢٠٢٦ · ٨:٢٧ ص</div>
-</div></footer></body></html>
+ <div class="ver">الإصدار <b>١.١١</b> · آخر تحديث ٢٦ ديسمبر ٢٠٢٦ · ٨:٣٥ ص</div>
+</div></footer><script>
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.dlbtn');
+ if(b){const m=b.nextElementSibling;const on=m.classList.contains('on');
+   document.querySelectorAll('.dlmenu.on').forEach(x=>x.classList.remove('on'));
+   if(!on)m.classList.add('on');b.setAttribute('aria-expanded',String(!on));return;}
+ if(!e.target.closest('.dlmenu'))document.querySelectorAll('.dlmenu.on').forEach(x=>x.classList.remove('on'));
+});
+</script><script>
+(function(){const s=document.getElementById('issel');if(!s)return;
+ const cur=location.pathname.split('/').pop();
+ [...s.options].forEach(o=>{if(o.value===cur)s.value=cur;});
+ s.onchange=()=>{if(s.value)location.href=s.value;};})();
+</script><script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{
+ navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+</script></body></html>

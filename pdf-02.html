@@ -35,7 +35,9 @@ body.deck::before{opacity:.08;z-index:0}
  <button id="zo" title="تكبير">+</button>
  <button id="zi" title="تصغير">−</button>
  <button id="fit" title="ملء العرض">⇔</button>
+ <button id="au_btn" title="تشغيل مع الصوت">▶</button>
 </div>
+<audio id="au" preload="metadata" src="assets/issues/logos-02.mp3"></audio>
 <div class="pvwrap" id="wrap"><div class="pvpage" id="pg1"><img loading="lazy" src="assets/pdfimg/issue-02/p-01.jpg" alt="صفحة ١"><span class="pno">١</span></div>
 <div class="pvpage" id="pg2"><img loading="lazy" src="assets/pdfimg/issue-02/p-02.jpg" alt="صفحة ٢"><span class="pno">٢</span></div>
 <div class="pvpage" id="pg3"><img loading="lazy" src="assets/pdfimg/issue-02/p-03.jpg" alt="صفحة ٣"><span class="pno">٣</span></div>
@@ -65,6 +67,23 @@ document.getElementById('zo').onclick=()=>setZ(z+0.25);
 document.getElementById('zi').onclick=()=>setZ(z-0.25);
 document.getElementById('fit').onclick=()=>{z=1;setZ(1);wrap.scrollTo({top:pgs[cur].offsetTop-58});};
 setZ(1);window.addEventListener('resize',()=>setZ(z));
+// ---- تشغيل مع الصوت + قلب الصفحات ----
+const AU=document.getElementById('au'),PB=document.getElementById('au_btn');
+let SYNC=[],lastPage=0;
+fetch('issues/issue-02-sync.json').then(r=>r.json()).then(d=>{SYNC=d.segments||[];});
+PB.onclick=()=>{AU.paused?AU.play():AU.pause();};
+AU.addEventListener('play',()=>PB.textContent='❚❚');
+AU.addEventListener('pause',()=>PB.textContent='▶');
+AU.addEventListener('timeupdate',()=>{
+ if(!SYNC.length)return;
+ const t=AU.currentTime;
+ let s=null;for(let i=0;i<SYNC.length;i++){if(t>=SYNC[i].start&&t<SYNC[i].end){s=SYNC[i];break;}}
+ if(!s||s.page===lastPage)return;
+ lastPage=s.page;
+ const el=document.getElementById('pg'+s.page);
+ if(el)wrap.scrollTo({top:el.offsetTop-58,behavior:'smooth'});
+});
+
 document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown')go(cur+1);
  if(e.key==='ArrowUp'||e.key==='PageUp')go(cur-1);});
 </script>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بحث — لوجوس</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><div class="wrap"><div class="brand"><span class="lg">لُوجُوس</span>
+<span class="sub">لاهوت وعقيدة بلغة الشباب</span></div>
+<a class="home" href="index.html">الرئيسية</a></div></header>
+<main class="wrap">
+<div class="hero"><span class="kick">بحث</span><h1>دوّر في كل الأعداد</h1></div>
+<input id="q" type="search" placeholder="اكتب كلمة أو جملة…" autocomplete="off"
+ style="width:100%;font-family:'NaskhAr',serif;font-size:18px;padding:14px;border-radius:12px;
+ border:1px solid var(--line);background:#fff;color:var(--ink);margin:6px 0 16px">
+<div id="out"></div>
+</main>
+<script>
+const AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const N=s=>s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+let IDX=[];
+fetch('search-index.json').then(r=>r.json()).then(d=>{IDX=d;render('');});
+const q=document.getElementById('q'),out=document.getElementById('out');
+q.addEventListener('input',()=>render(q.value));
+function render(term){
+ const t=N(term.trim());
+ if(!t){out.innerHTML='<p class="note">اكتب كلمة وهتلاقي كل المواضع في الأعداد.</p>';return;}
+ const hits=[];
+ IDX.forEach(r=>{
+   const hay=N(r.heading+' '+r.text);
+   const k=hay.indexOf(t);
+   if(k>=0){
+     const start=Math.max(0,k-60),end=Math.min(hay.length,k+t.length+80);
+     hits.push({r,snip:(start>0?'…':'')+N(r.heading+' '+r.text).slice(start,end)+'…'});
+   }
+ });
+ out.innerHTML=hits.length?hits.map(h=>{
+  const u=h.r.issue===1?'read-01.html#s'+h.r.seg:'read-02.html#s'+h.r.seg;
+  return '<a class="card" href="'+u+'"><div class="meta"><b>العدد '+AR(h.r.issue)+'</b></div>'+
+   '<h2>'+h.r.heading+'</h2><p>'+h.snip+'</p></a>';
+ }).join(''):'<p class="note">مفيش نتايج.</p>';
+}
+</script>
+</body></html>
