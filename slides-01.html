@@ -189,8 +189,7 @@ AU.addEventListener('timeupdate',()=>{
   const w=SEG[s].words, sec=SL[s];
   if(!w||!w.length)return;
   let lo=0,hi=w.length-1,idx=-1;
-  while(lo<=hi){const m=(lo+hi)>>1;if(t<w[m].s)hi=m-1;else if(t>=w[m].e)lo=m+1;else{idx=m;break;}}
-  if(idx<0)idx = t>=w[w.length-1].e ? w.length-1 : -1;
+  while(lo<=hi){const m=(lo+hi)>>1;if(w[m].s<=t){idx=m;lo=m+1;}else hi=m-1;}
   sec.querySelectorAll('.w').forEach((el,j)=>{el.classList.toggle('on', j<=idx);});
 });
 </script></body></html>
