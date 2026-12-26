@@ -24,6 +24,10 @@
   + '.lg-seg button{border:1px solid rgba(216,166,58,.4);background:transparent;color:#EDE6FF;font-family:sans-serif;font-size:12.5px;padding:7px 11px;border-radius:9px;cursor:pointer}'
   + '.lg-seg button.on{background:#D8A63A;color:#14112B;font-weight:700;border-color:#D8A63A}'
   + '.lg-hint{font-size:11.5px;color:#A79FC8;margin:10px 0 0;line-height:1.7}'
+  + '.appxlink{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;margin:14px auto 0;padding:11px 16px;border-radius:14px;background:rgba(75,63,207,.08);border:1px solid rgba(75,63,207,.28);color:#3B2FA8;text-decoration:none;font-family:sans-serif;font-size:14px;font-weight:700}'
+  + '.appxlink span{font-weight:400;font-size:12.5px;color:#6E6890}'
+  + 'body.lg-dark .appxlink,body.lg-church .appxlink{background:rgba(216,166,58,.10);border-color:rgba(216,166,58,.35);color:#E9C877}'
+  + 'body.lg-dark .appxlink span,body.lg-church .appxlink span{color:#C9BCFF}'
   /* حجم الخط وتباعد السطور */
   + 'body.lg-on .seg p,body.lg-on .fatherbox p,body.lg-on .verse p,body.lg-on .textwrap p{font-size:calc(19px * var(--lg-fs,1)) !important;line-height:calc(2.05 * var(--lg-lh,1)) !important}'
   + 'body.lg-on .seg h2{font-size:calc(23px * var(--lg-fs,1)) !important}'
@@ -288,6 +292,32 @@
       setFabOpen(on); saveFabOpen(on);
     });
     fab.querySelector('#lgRef').addEventListener('click', function () { refresh(fab.querySelector('#lgRef'), note); });
+    /* سطر «الملحق» فوق: زرار بينقّل لأول قسم ملحق — عشان ميتوهش تحت المصادر */
+    (function () {
+      try {
+        var secs = document.querySelectorAll('.seg');
+        var target = null;
+        for (var i = 0; i < secs.length; i++) {
+          var h = secs[i].querySelector('h2');
+          if (h && /مَلْحَق|ملحق/.test(h.textContent)) { target = secs[i]; break; }
+        }
+        if (!target) return;
+        var hero = document.querySelector('.hero');
+        if (!hero || document.querySelector('.appxlink')) return;
+        var count = 0;
+        for (var j = 0; j < secs.length; j++) if (secs[j].querySelector('h2') && /مَلْحَق|ملحق/.test(secs[j].querySelector('h2').textContent)) count++;
+        var a = document.createElement('a');
+        a.className = 'appxlink';
+        a.href = '#' + target.id;
+        a.innerHTML = 'الملحق: اللَّاهُوتُ المُقَارَن <span>· ' + count + ' أقسام ↓</span>';
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          try { history.replaceState(null, '', '#' + target.id); } catch (e) {}
+        });
+        hero.parentNode.insertBefore(a, hero.nextSibling);
+      } catch (e) {}
+    })();
     /* المحمّلة: تنزيل العدد (صوت + PDF) في كاش منفصل يفضل من غير نت */
     (function () {
       if (!window.DL) return;
