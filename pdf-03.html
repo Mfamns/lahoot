@@ -123,4 +123,4 @@ AU.addEventListener('timeupdate',()=>{
 document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown')go(cur+1);
  if(e.key==='ArrowUp'||e.key==='PageUp')go(cur-1);});
 </script>
-</body></html>
+<div class="ver" data-ver-load style="text-align:center;font-size:12px;color:#7a7590;padding:18px 12px 26px;direction:rtl"></div><script>(function(){function p(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.querySelector('.ver');if(!e)return;e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');}).catch(function(){});}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();</script></body></html>
