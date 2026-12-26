@@ -20,6 +20,8 @@ h1{font-size:27px;margin:6px 0 4px}
 .sum .big b{font-size:20px;color:var(--violet)}
 .btn{border:1px solid rgba(216,166,58,.6);background:var(--gold);color:var(--deep);font-family:sans-serif;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:11px;cursor:pointer}
 .btn.ghost{background:transparent;color:#8B2F3A;border-color:rgba(139,47,58,.45)}
+.btn.arm{background:#8B2F3A;color:#fff;border-color:#8B2F3A}
+.btn.ghost.arm{background:#8B2F3A;color:#fff}
 .btn[disabled]{opacity:.5;pointer-events:none}
 .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .item .t{font-family:sans-serif;font-size:14px}
@@ -64,17 +66,20 @@ h1{font-size:27px;margin:6px 0 4px}
         box.appendChild(el);
       });
       box.querySelectorAll('button[data-u]').forEach(function(b){
+        var armed=0, t=null;
         b.onclick=function(){
-          if(!confirm('تمسح الملف ده من المحمّلة؟')) return;
-          b.disabled=true;
+          if(!armed){ armed=1; b.textContent='أيوة امسح؟'; b.classList.add('arm'); t=setTimeout(function(){armed=0;b.textContent='امسح';b.classList.remove('arm');},3500); return; }
+          clearTimeout(t); b.disabled=true;
           DL.remove(b.getAttribute('data-u')).then(render).catch(function(){b.disabled=false;});
         };
       });
     });
   }
-  document.getElementById('clearAll').onclick=function(){
-    if(!confirm('تمسح كل اللي في المحمّلة؟')) return;
-    DL.clear().then(render);
+  var ca=document.getElementById('clearAll'), caArmed=0, caT=null;
+  ca.onclick=function(){
+    if(!caArmed){ caArmed=1; ca.textContent='أيوة، امسح الكل'; ca.classList.add('arm'); caT=setTimeout(function(){caArmed=0;ca.textContent='امسح الكل';ca.classList.remove('arm');},3500); return; }
+    clearTimeout(caT); ca.disabled=true; ca.textContent='بيتمسح…';
+    DL.clear().then(function(){ caArmed=0; ca.textContent='امسح الكل'; ca.classList.remove('arm'); render(); });
   };
   render();
   /* نسخة الموقع من مكان واحد */
