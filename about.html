@@ -34,7 +34,7 @@
  لُوجُوس — نَشْرَةٌ لَاهُوتِيَّةٌ عَقَائِدِيَّةٌ لِلشَّبَابِ<br>
  محتوى قبطي أرثوذكسي، بمصادر وروابط، وتشكيل كامل.<br>
  مينا فرج · ٢٠٢٦
- <div class="ver">الإصدار <b>١.٥٢</b> · آخر تحديث ٢٦ ديسمبر ٢٠٢٦ · ٨:٣ م</div>
+ <div class="ver" data-ver-load></div>
 </div></footer><script>
 document.addEventListener('click',e=>{
  const b=e.target.closest('.dlbtn');
@@ -71,4 +71,4 @@ if('serviceWorker' in navigator){
   });
  });
 }
-</script></body></html>
+</script><script>(function(){function p(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.querySelector('.ver');if(!e)return;e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');}).catch(function(){});}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();</script></body></html>
