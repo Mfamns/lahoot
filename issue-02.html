@@ -7,7 +7,7 @@
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
-</head><body><header class="top">
+</head><body data-issue="2"><header class="top">
  <div class="bar"><img src="assets/logo-t.png" alt="لوجوس">
   <div class="nm">لُوجُوس<small>LOGOS</small></div>
   <div class="tag">لاهوت وعقيدة بلغة الشباب</div>
@@ -19,12 +19,12 @@
 </header><main class="wrap">
  <div class="hero"><span class="kick">العَدَدُ الثَّانِي</span>
   <h1>كَيْفَ يَكُونُ اللهُ وَاحِدًا وَثَلَاثَةً؟</h1>
-  <p class="deck">٢٧ دِيسَمْبِر ٢٠٢٦ · ١٢ صفحة · PDF</p></div>
+  <p class="deck" data-issue-deck>٢٦ دِيسَمْبِر ٢٠٢٦ · ١٦ صفحة · ١٨:٢٦ دقيقة</p></div>
  <div class="issuebig"><img src="assets/covers/cover-02.jpg" alt="غلاف العَدَدُ الثَّانِي"></div>
  <a class="cta2" href="read-02.html">اقرأ العدد كامل نصًّا ←</a>
  <a class="cta2" style="background:#0E9E88" href="pdf-02.html">اقرأ العدد PDF في الموقع ←</a>
  <a class="cta2" style="background:#5B4B8A" href="assets/issues/logos-02.pdf" download>حمّل العدد PDF</a>
- <section class="tocbox"><h2>فِيهِ العَدَد</h2><ul><li><span>كَلِمَةُ العَدَدِ</span><b>ص ٢</b></li><li><span>كَيْفَ يَكُونُ اللهُ وَاحِدًا وَثَلَاثَةً؟</span><b>ص ٣</b></li><li><span>الثَّالُوثُ ظَهَرَ قَبْلَ أَنْ يُشْرَحَ</span><b>ص ٤</b></li><li><span>لِمَاذَا ثَلَاثَةُ أَقَانِيمَ وَلَا ثَلَاثَةُ آلِهَةٍ؟</span><b>ص ٦</b></li><li><span>مَاذَا يَتَغَيَّرُ فِي حَيَاتِي؟</span><b>ص ٨</b></li><li><span>مِصْطَلَحَاتُ العَدَدِ</span><b>ص ٩</b></li><li><span>سُؤَالٌ مِنَ الشَّبَابِ</span><b>ص ٩</b></li><li><span>آيَةُ العَدَدِ وَقَوْلٌ مِنَ الآبَاءِ</span><b>ص ١٠</b></li><li><span>كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ</span><b>ص ١١</b></li><li><span>المَصَادِرُ</span><b>ص ١١</b></li></ul></section>
+ <section class="tocbox"><h2>فِيهِ العَدَد</h2><ul data-toc><li><span>كَلِمَةُ العَدَدِ</span><b>ص ٢</b></li><li><span>كَيْفَ يَكُونُ اللهُ وَاحِدًا وَثَلَاثَةً؟</span><b>ص ٣</b></li><li><span>الثَّالُوثُ ظَهَرَ قَبْلَ أَنْ يُشْرَحَ</span><b>ص ٤</b></li><li><span>لِمَاذَا ثَلَاثَةُ أَقَانِيمَ وَلَا ثَلَاثَةُ آلِهَةٍ؟</span><b>ص ٦</b></li><li><span>مَاذَا يَتَغَيَّرُ فِي حَيَاتِي؟</span><b>ص ٨</b></li><li><span>مِصْطَلَحَاتُ العَدَدِ</span><b>ص ٩</b></li><li><span>سُؤَالٌ مِنَ الشَّبَابِ</span><b>ص ٩</b></li><li><span>آيَةُ العَدَدِ وَقَوْلٌ مِنَ الآبَاءِ</span><b>ص ١٠</b></li><li><span>كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ</span><b>ص ١١</b></li><li><span>المَصَادِرُ</span><b>ص ١١</b></li><li><span>المَلْحَقُ : اللَّاهُوتُ المُقَارَنُ</span><b>ص ١٣</b></li></ul></section>
  <p class="note">العدد كامل بصيغة PDF — النص كله قابل للتحديد والنسخ، والتشكيل في مكانه.</p>
  <a class="back" href="issues.html">→ كل الأعداد</a>
 </main><footer class="end"><div class="wrap">
@@ -68,4 +68,24 @@ if('serviceWorker' in navigator){
   });
  });
 }
-</script><script>(function(){function p(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.querySelector('.ver');if(!e)return;e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');}).catch(function(){});}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();</script></body></html>
+</script><script>(function(){function p(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.querySelector('.ver');if(!e)return;e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');}).catch(function(){});}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();</script><script>(function(){
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+var n=document.body.getAttribute('data-issue');
+function deck(){
+ fetch('issues/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var it=(d.issues||[]).filter(function(x){return String(x.issue)===String(n)})[0]; if(!it)return;
+  var el=document.querySelector('[data-issue-deck]'); if(!el)return;
+  var s=it.duration_seconds||0, mm=Math.floor(s/60), ss=Math.round(s%60);
+  el.textContent=(it.date||'')+' · '+ar(it.pages)+' صفحة · '+ar(mm)+':'+(ss<10?'٠':'')+ar(ss)+' دقيقة';
+ }).catch(function(){});
+}
+function toc(){
+ fetch('issues/toc.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var it=d[n]||d[String(parseInt(n,10))]; if(!it||!it.items)return;
+  var ul=document.querySelector('[data-toc]'); if(!ul)return;
+  ul.innerHTML=it.items.map(function(x){return '<li><span>'+x.title+'</span><b>ص '+ar(x.page)+'</b></li>'}).join('');
+ }).catch(function(){});
+}
+deck();toc();
+})();</script>
+</body></html>
