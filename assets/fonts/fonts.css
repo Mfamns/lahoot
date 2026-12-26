@@ -4,3 +4,7 @@
 @font-face{font-family:'SansAr';src:url(NotoSansArabic-Bold.ttf) format('truetype');font-weight:700;font-display:block}
 @font-face{font-family:'KufiAr';src:url(NotoKufiArabic-Regular.ttf) format('truetype');font-weight:400;font-display:block}
 @font-face{font-family:'KufiAr';src:url(NotoKufiArabic-Bold.ttf) format('truetype');font-weight:700;font-display:block}
+
+@font-face{font-family:'NaskhRed';src:url(NotoNaskh-RedMarks.ttf) format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'KufiBlue';src:url(NotoKufi-BlueMarks.ttf) format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:'SansRed';src:url(NotoSans-RedMarks.ttf) format('truetype');font-weight:400;font-display:block}
