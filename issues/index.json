@@ -352,7 +352,7 @@
    "number_ar": "العَدَدُ الثَّالِثُ",
    "title": "مَنْ هُوَ الرُّوحُ القُدُسُ؟ وَلِمَاذَا لَا أَشْعُرُ بِهِ؟",
    "date": "٢٦ دِيسَمْبِر ٢٠٢٦",
-   "pages": 17,
+   "pages": 18,
    "page_url": "issue-03.html",
    "text_url": "read-03.html",
    "slides_url": "slides-03.html",
@@ -365,154 +365,154 @@
    "video_url": "assets/issues/logos-03.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1526.38,
+   "duration_seconds": 1346.2,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
-     "start": 2.08,
-     "end": 68.1,
-     "seconds": 66.02,
+     "start": 0.0,
+     "end": 62.68,
+     "seconds": 62.68,
      "page": 1
     },
     {
      "heading": "كَلِمَةُ العَدَدِ",
-     "start": 70.25,
-     "end": 176.03,
-     "seconds": 105.78,
-     "page": 17
+     "start": 63.03,
+     "end": 160.55,
+     "seconds": 97.52,
+     "page": 2
     },
     {
      "heading": "الرُّوحُ القُدُسُ لَيْسَ قُوَّةً",
-     "start": 179.46,
-     "end": 254.88,
-     "seconds": 75.42,
-     "page": 17
+     "start": 160.9,
+     "end": 229.46,
+     "seconds": 68.56,
+     "page": 3
     },
     {
      "heading": "لِمَاذَا نَقُولُ «أَقْنُومٌ» وَلَا «صِفَةٌ»؟",
-     "start": 259.75,
-     "end": 348.05,
-     "seconds": 88.3,
-     "page": 17
+     "start": 229.81,
+     "end": 317.45,
+     "seconds": 87.64,
+     "page": 4
     },
     {
      "heading": "أَعْمَالٌ لَا يَعْمَلُهَا إِلَّا اللهُ",
-     "start": 351.84,
-     "end": 455.58,
-     "seconds": 103.74,
-     "page": 17
+     "start": 317.8,
+     "end": 404.08,
+     "seconds": 86.28,
+     "page": 5
     },
     {
      "heading": "فِي البِدَايَةِ كَانَ الرُّوحُ",
-     "start": 458.37,
-     "end": 544.91,
-     "seconds": 86.54,
-     "page": 17
+     "start": 404.43,
+     "end": 483.35,
+     "seconds": 78.92,
+     "page": 6
     },
     {
      "heading": "مَاذَا يَفْعَلُ بِي الآنَ؟",
-     "start": 547.7,
-     "end": 630.88,
-     "seconds": 83.18,
-     "page": 17
+     "start": 483.7,
+     "end": 567.34,
+     "seconds": 83.64,
+     "page": 7
     },
     {
      "heading": "مَوَاهِبُ لِلبِنَاءِ لَا لِلبَرَهَانِ",
-     "start": 635.03,
-     "end": 702.65,
-     "seconds": 67.62,
-     "page": 17
+     "start": 567.69,
+     "end": 629.97,
+     "seconds": 62.28,
+     "page": 7
     },
     {
      "heading": "مَا هُوَ الخِطَأُ الَّذِي لَا يُغْفَرُ؟",
-     "start": 705.8,
-     "end": 778.06,
-     "seconds": 72.26,
-     "page": 17
+     "start": 630.32,
+     "end": 690.36,
+     "seconds": 60.04,
+     "page": 8
     },
     {
      "heading": "أَرْبَعَةُ أَخْطَاءٍ نَسْمَعُهَا كَثِيرًا",
-     "start": 781.89,
-     "end": 885.47,
-     "seconds": 103.58,
-     "page": 17
+     "start": 690.71,
+     "end": 780.71,
+     "seconds": 90.0,
+     "page": 9
     },
     {
      "heading": "مَاذَا يَتَغَيَّرُ فِي حَيَاتِي؟",
-     "start": 888.3,
-     "end": 919.84,
-     "seconds": 31.54,
-     "page": 17
+     "start": 781.06,
+     "end": 810.02,
+     "seconds": 28.96,
+     "page": 10
     },
     {
      "heading": "أَوَّلًا: صَلَاتِي لَيْسَتْ وَحْدَانِيَّةً",
-     "start": 923.63,
-     "end": 985.05,
-     "seconds": 61.42,
-     "page": 17
+     "start": 810.37,
+     "end": 866.69,
+     "seconds": 56.32,
+     "page": 11
     },
     {
      "heading": "ثَانِيًا: جَسَدِي هَيْكَل",
-     "start": 988.44,
-     "end": 1060.18,
-     "seconds": 71.74,
-     "page": 17
+     "start": 867.04,
+     "end": 929.56,
+     "seconds": 62.52,
+     "page": 11
     },
     {
      "heading": "ثَالِثًا: مَوْهِبَتِي مَسْؤُولِيَّةٌ",
-     "start": 1064.09,
-     "end": 1131.23,
-     "seconds": 67.14,
-     "page": 17
+     "start": 929.91,
+     "end": 995.63,
+     "seconds": 65.72,
+     "page": 12
     },
     {
      "heading": "رَابِعًا: الثَّمَرُ لَا الشُّعُورُ",
-     "start": 1134.98,
-     "end": 1201.4,
-     "seconds": 66.42,
-     "page": 17
+     "start": 995.98,
+     "end": 1053.7,
+     "seconds": 57.72,
+     "page": 13
     },
     {
      "heading": "مُصْطَلَحَاتُ العَدَدِ",
-     "start": 1203.67,
-     "end": 1248.97,
-     "seconds": 45.3,
-     "page": 17
+     "start": 1054.05,
+     "end": 1104.69,
+     "seconds": 50.64,
+     "page": 18
     },
     {
      "heading": "سُؤَالٌ مِنَ الشَّبَابِ",
-     "start": 1251.48,
-     "end": 1361.5,
-     "seconds": 110.02,
-     "page": 17
+     "start": 1105.04,
+     "end": 1206.64,
+     "seconds": 101.6,
+     "page": 14
     },
     {
      "heading": "آيَةُ العَدَدِ",
-     "start": 1363.45,
-     "end": 1398.75,
-     "seconds": 35.3,
-     "page": 17
+     "start": 1206.99,
+     "end": 1235.83,
+     "seconds": 28.84,
+     "page": 18
     },
     {
      "heading": "قَوْلٌ مِنَ الآبَاءِ",
-     "start": 1401.42,
-     "end": 1447.4,
-     "seconds": 45.98,
-     "page": 17
+     "start": 1236.18,
+     "end": 1280.54,
+     "seconds": 44.36,
+     "page": 18
     },
     {
      "heading": "كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ",
-     "start": 1450.71,
-     "end": 1487.61,
-     "seconds": 36.9,
-     "page": 17
+     "start": 1280.89,
+     "end": 1313.97,
+     "seconds": 33.08,
+     "page": 18
     },
     {
      "heading": "خِتَامُ العَدَدِ",
-     "start": 1489.84,
-     "end": 1526.38,
-     "seconds": 36.54,
-     "page": 17
+     "start": 1314.32,
+     "end": 1346.2,
+     "seconds": 31.88,
+     "page": 18
     }
    ]
   }

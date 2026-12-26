@@ -38,7 +38,7 @@ body.deck::before{opacity:.08;z-index:0}
 .pvnav button{background:#2A2450;border:0;color:#F3E7C8;border-radius:50%;width:42px;height:42px;font-size:17px;
  display:flex;align-items:center;justify-content:center;cursor:pointer}
 .pvnav button:active{transform:scale(.93)}
-</style><style id="sheetfix">.src{font-size:.74em!important;opacity:.66;color:inherit!important}.sheet{background:transparent!important}.sheetin{box-sizing:border-box!important;max-height:25vh!important;overflow:auto!important;padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important}.srow{padding:2px 0!important}.srow button,.srow a{padding:4px 9px!important;font-size:11.5px!important;line-height:1.2!important}.sheethead{margin-bottom:4px!important}.sheethead button{width:26px!important;height:26px!important}body.sheet-open .slide{padding-bottom:calc(84px + env(safe-area-inset-bottom) + var(--sheet-h,0px))!important}body.sheet-open{padding-bottom:var(--sheet-h,0px);scroll-padding-bottom:var(--sheet-h,0px)}</style></head>
+</style></head>
 <body class="deck">
 <div class="pvbar" id="bar">
  <button id="au_btn" title="تشغيل مع الصوت">▶</button>
@@ -48,7 +48,7 @@ body.deck::before{opacity:.08;z-index:0}
 </div>
 <div class="sheet" id="setsheet"><div class="sheetin">
  <div class="sheethead"><b>الإعدادات</b><button id="setclose">×</button></div>
- <div class="srow"><span>الصفحة</span><span class="cnt" id="cnt">١ / ١٧</span></div>
+ <div class="srow"><span>الصفحة</span><span class="cnt" id="cnt">١ / ١٨</span></div>
  <div class="srow"><span>تكبير</span><button id="zi">−</button><button id="zo">+</button><button id="fit">ملء العرض</button></div>
  <div class="srow"><span>رجوع</span><a class="sbtn2" href="issue-03.html">صفحة العدد</a></div>
 </div></div>
@@ -69,7 +69,8 @@ body.deck::before{opacity:.08;z-index:0}
 <div class="pvpage" id="pg14"><img loading="lazy" src="assets/pdfimg/issue-03/p-14.jpg" alt="صفحة ١٤"><span class="pno">١٤</span></div>
 <div class="pvpage" id="pg15"><img loading="lazy" src="assets/pdfimg/issue-03/p-15.jpg" alt="صفحة ١٥"><span class="pno">١٥</span></div>
 <div class="pvpage" id="pg16"><img loading="lazy" src="assets/pdfimg/issue-03/p-16.jpg" alt="صفحة ١٦"><span class="pno">١٦</span></div>
-<div class="pvpage" id="pg17"><img loading="lazy" src="assets/pdfimg/issue-03/p-17.jpg" alt="صفحة ١٧"><span class="pno">١٧</span></div></div>
+<div class="pvpage" id="pg17"><img loading="lazy" src="assets/pdfimg/issue-03/p-17.jpg" alt="صفحة ١٧"><span class="pno">١٧</span></div>
+<div class="pvpage" id="pg18"><img loading="lazy" src="assets/pdfimg/issue-03/p-18.jpg" alt="صفحة ١٨"><span class="pno">١٨</span></div></div>
 <div class="pvnav"><button id="pv" title="السابق">›</button><button id="nx" title="التالي">‹</button></div>
 <script>
 const wrap=document.getElementById('wrap'),cnt=document.getElementById('cnt');
@@ -107,16 +108,9 @@ AU.addEventListener('timeupdate',()=>{
 // ---- شريط رفيع: صفحات/أعداد/إعدادات ----
 (function(){
  const SB=document.getElementById('setbtn'),SH=document.getElementById('setsheet');
- const sheetH=()=>{const b=SH.querySelector('.sheetin');return b?b.offsetHeight:0};
- const openSheet=()=>{SH.classList.add('on');document.body.classList.add('sheet-open');
-   requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sheet-h',sheetH()+'px');
-     if(typeof fitSlide==='function'&&typeof SL!=='undefined'&&typeof cur!=='undefined'&&SL[cur])setTimeout(()=>fitSlide(SL[cur]),40);});};
- const closeSheet=()=>{SH.classList.remove('on');document.body.classList.remove('sheet-open');
-   document.documentElement.style.setProperty('--sheet-h','0px');
-   if(typeof fitSlide==='function'&&typeof SL!=='undefined'&&typeof cur!=='undefined'&&SL[cur])setTimeout(()=>fitSlide(SL[cur]),40);};
- SB.onclick=()=>{SH.classList.contains('on')?closeSheet():openSheet();};
- document.getElementById('setclose').onclick=closeSheet;
- SH.addEventListener('click',e=>{if(e.target===SH)closeSheet();});
+ SB.onclick=()=>SH.classList.toggle('on');
+ document.getElementById('setclose').onclick=()=>SH.classList.remove('on');
+ SH.addEventListener('click',e=>{if(e.target===SH)SH.classList.remove('on');});
  const psel=document.getElementById('psel');
  pgs.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=AR(i+1);psel.appendChild(o);});
  psel.onchange=()=>{if(psel.value!=='')go(+psel.value);};
@@ -128,29 +122,5 @@ AU.addEventListener('timeupdate',()=>{
 })();
 document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown')go(cur+1);
  if(e.key==='ArrowUp'||e.key==='PageUp')go(cur-1);});
-</script>
-<script>
-if('serviceWorker' in navigator){
- window.addEventListener('load',()=>{
-  navigator.serviceWorker.register('sw.js').then(r=>{try{r.update();}catch(e){}}).catch(()=>{});
-  let rf=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rf)return;rf=true;location.reload();});
-  navigator.serviceWorker.ready.then(reg=>{
-   const banner=(w)=>{
-    if(document.getElementById('lgUpd'))return;
-    const b=document.createElement('button');b.id='lgUpd';
-    b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:99999;background:#D8A63A;color:#14112B;border:0;border-radius:12px;padding:9px 16px;font-family:sans-serif;font-size:13.5px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
-    b.textContent='فيه تحديث — اضغط للتحديث';
-    b.onclick=()=>{try{w.postMessage('skipWaiting')}catch(e){}b.textContent='بيتحدث…';setTimeout(()=>location.reload(),1200);};
-    document.body.appendChild(b);
-   };
-   if(reg.waiting&&navigator.serviceWorker.controller)banner(reg.waiting);
-   reg.addEventListener('updatefound',()=>{
-    const nw=reg.installing;if(!nw)return;
-    nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)banner(nw);});
-   });
-  });
- });
-}
 </script>
 </body></html>
