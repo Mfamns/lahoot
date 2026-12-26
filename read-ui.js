@@ -253,8 +253,8 @@
     var note = document.createElement('div');
     note.className = 'lg-note'; note.id = 'lgNote';
     document.body.appendChild(note);
-    var sh = sheet();
-    fab.querySelector('#lgSet').addEventListener('click', function () { openSheet(sh); });
+    var lgSheetEl = sheet();
+    fab.querySelector('#lgSet').addEventListener('click', function () { openSheet(lgSheetEl); });
     fab.querySelector('#lgRef').addEventListener('click', function () { refresh(fab.querySelector('#lgRef'), note); });
     /* سرعة الصوت */
     var spd = fab.querySelector('#lgSpd');
