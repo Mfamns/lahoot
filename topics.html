@@ -1,0 +1,21 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>الأقسام — لوجوس</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header class="top"><div class="wrap"><div class="brand"><span class="lg">لُوجُوس</span>
+<span class="sub">لاهوت وعقيدة بلغة الشباب</span></div><a class="home" href="index.html">الرئيسية</a></div></header>
+<main class="wrap"><div class="hero"><span class="kick">أقسام</span><h1>مواضيع الأعداد</h1>
+<p class="deck">كل موضوع في العددين مصنّف تحت قسم؛ اضغط القسم تشوف مواضيعه.</p></div>
+<div id="tags"></div></main>
+<script>
+const AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+fetch('tags.json').then(r=>r.json()).then(rows=>{
+ const groups={};
+ rows.forEach(r=>{(r.tags.length?r.tags:['مواضيع عامة']).forEach(t=>{(groups[t]=groups[t]||[]).push(r);});});
+ document.getElementById('tags').innerHTML=Object.keys(groups).map(t=>{
+   const items=groups[t].map(r=>'<li><a href="'+(r.issue===1?'read-01.html':'read-02.html')+'#s'+r.seg+'">'+
+     r.heading+'</a> <b>· العدد '+AR(r.issue)+'</b></li>').join('');
+   return '<section class="card"><div class="meta"><b>'+t+'</b><span>'+AR(groups[t].length)+' موضوع</span></div>'+
+     '<ul class="taglist">'+items+'</ul></section>';
+ }).join('');
+});
+</script></body></html>
