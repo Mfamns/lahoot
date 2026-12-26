@@ -50,6 +50,26 @@ document.addEventListener('click',e=>{
  [...s.options].forEach(o=>{if(o.value===cur)s.value=cur;});
  s.onchange=()=>{if(s.value)location.href=s.value;};})();
 </script><script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{
- navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('sw.js').then(r=>{try{r.update();}catch(e){}}).catch(()=>{});
+  let rf=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rf)return;rf=true;location.reload();});
+  navigator.serviceWorker.ready.then(reg=>{
+   const banner=(w)=>{
+    if(document.getElementById('lgUpd'))return;
+    const b=document.createElement('button');b.id='lgUpd';
+    b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));z-index:99999;background:#D8A63A;color:#14112B;border:0;border-radius:12px;padding:9px 16px;font-family:sans-serif;font-size:13.5px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer';
+    b.textContent='فيه تحديث — اضغط للتحديث';
+    b.onclick=()=>{try{w.postMessage('skipWaiting')}catch(e){}b.textContent='بيتحدث…';setTimeout(()=>location.reload(),1200);};
+    document.body.appendChild(b);
+   };
+   if(reg.waiting&&navigator.serviceWorker.controller)banner(reg.waiting);
+   reg.addEventListener('updatefound',()=>{
+    const nw=reg.installing;if(!nw)return;
+    nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)banner(nw);});
+   });
+  });
+ });
+}
 </script></body></html>
