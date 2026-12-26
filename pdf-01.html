@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>لِمَاذَا صَارَ اللهُ إِنْسَانًا؟ — PDF — لوجوس</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#EFECE4;font-family:'NaskhAr',serif;color:#120E2B}
+body.deck::before{opacity:.08;z-index:0}
+.pvbar{position:fixed;top:0;left:0;right:0;z-index:30;height:56px;display:flex;align-items:center;gap:7px;
+ padding:0 9px;background:#120E2B;color:#F3E7C8;box-shadow:0 2px 14px rgba(0,0,0,.28)}
+.pvbar .bk,.pvbar button{background:#2A2450;border:0;color:#F3E7C8;border-radius:10px;min-width:38px;height:38px;
+ font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;
+ font-family:inherit;line-height:1}
+.pvbar .ttl{font-family:'KufiAr',sans-serif;font-size:12.5px;flex:1;min-width:0;overflow:hidden;
+ text-overflow:ellipsis;white-space:nowrap}
+.pvbar .cnt{font-family:'KufiAr',sans-serif;font-size:12px;color:#D8A63A;white-space:nowrap}
+.pvwrap{position:absolute;top:56px;left:0;right:0;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;
+ padding:10px 8px 70px;direction:ltr;text-align:center}
+.pvpage{position:relative;margin:0 auto 10px;background:#fff;box-shadow:0 3px 14px rgba(18,14,43,.18);line-height:0}
+.pvpage img{display:block;width:100%;height:auto}
+.pvpage .pno{position:absolute;right:8px;bottom:6px;font-family:'KufiAr',sans-serif;font-size:11px;color:#6B6480;
+ background:rgba(255,255,255,.88);border-radius:6px;padding:1px 6px}
+.pvnav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:30;display:flex;gap:10px;
+ background:#120E2B;padding:7px 10px;border-radius:26px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.pvnav button{background:#2A2450;border:0;color:#F3E7C8;border-radius:50%;width:42px;height:42px;font-size:17px;
+ display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pvnav button:active{transform:scale(.93)}
+</style></head>
+<body class="deck">
+<div class="pvbar">
+ <a class="bk" href="issue-01.html" title="رجوع">→</a>
+ <span class="ttl">لِمَاذَا صَارَ اللهُ إِنْسَانًا؟</span>
+ <span class="cnt" id="cnt">١ / ١٢</span>
+ <button id="zo" title="تكبير">+</button>
+ <button id="zi" title="تصغير">−</button>
+ <button id="fit" title="ملء العرض">⇔</button>
+</div>
+<div class="pvwrap" id="wrap"><div class="pvpage" id="pg1"><img loading="lazy" src="assets/pdfimg/issue-01/p-01.jpg" alt="صفحة ١"><span class="pno">١</span></div>
+<div class="pvpage" id="pg2"><img loading="lazy" src="assets/pdfimg/issue-01/p-02.jpg" alt="صفحة ٢"><span class="pno">٢</span></div>
+<div class="pvpage" id="pg3"><img loading="lazy" src="assets/pdfimg/issue-01/p-03.jpg" alt="صفحة ٣"><span class="pno">٣</span></div>
+<div class="pvpage" id="pg4"><img loading="lazy" src="assets/pdfimg/issue-01/p-04.jpg" alt="صفحة ٤"><span class="pno">٤</span></div>
+<div class="pvpage" id="pg5"><img loading="lazy" src="assets/pdfimg/issue-01/p-05.jpg" alt="صفحة ٥"><span class="pno">٥</span></div>
+<div class="pvpage" id="pg6"><img loading="lazy" src="assets/pdfimg/issue-01/p-06.jpg" alt="صفحة ٦"><span class="pno">٦</span></div>
+<div class="pvpage" id="pg7"><img loading="lazy" src="assets/pdfimg/issue-01/p-07.jpg" alt="صفحة ٧"><span class="pno">٧</span></div>
+<div class="pvpage" id="pg8"><img loading="lazy" src="assets/pdfimg/issue-01/p-08.jpg" alt="صفحة ٨"><span class="pno">٨</span></div>
+<div class="pvpage" id="pg9"><img loading="lazy" src="assets/pdfimg/issue-01/p-09.jpg" alt="صفحة ٩"><span class="pno">٩</span></div>
+<div class="pvpage" id="pg10"><img loading="lazy" src="assets/pdfimg/issue-01/p-10.jpg" alt="صفحة ١٠"><span class="pno">١٠</span></div>
+<div class="pvpage" id="pg11"><img loading="lazy" src="assets/pdfimg/issue-01/p-11.jpg" alt="صفحة ١١"><span class="pno">١١</span></div>
+<div class="pvpage" id="pg12"><img loading="lazy" src="assets/pdfimg/issue-01/p-12.jpg" alt="صفحة ١٢"><span class="pno">١٢</span></div></div>
+<div class="pvnav"><button id="pv" title="السابق">›</button><button id="nx" title="التالي">‹</button></div>
+<script>
+const wrap=document.getElementById('wrap'),cnt=document.getElementById('cnt');
+const pgs=[...document.querySelectorAll('.pvpage')];let cur=0;
+const AR=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function mark(){const mid=wrap.scrollTop+wrap.clientHeight*0.3;let b=0;
+ pgs.forEach((p,i)=>{if(p.offsetTop-10<=mid)b=i;});cur=b;cnt.textContent=AR(b+1)+' / '+AR(pgs.length);}
+function go(i){i=Math.max(0,Math.min(pgs.length-1,i));wrap.scrollTo({top:pgs[i].offsetTop-58,behavior:'smooth'});}
+wrap.addEventListener('scroll',mark,{passive:true});mark();
+document.getElementById('nx').onclick=()=>go(cur+1);
+document.getElementById('pv').onclick=()=>go(cur-1);
+let z=1;const setZ=v=>{z=Math.max(.7,Math.min(2.6,v));
+ pgs.forEach(p=>{p.style.width=(wrap.clientWidth-16)*z+'px';});};
+document.getElementById('zo').onclick=()=>setZ(z+0.25);
+document.getElementById('zi').onclick=()=>setZ(z-0.25);
+document.getElementById('fit').onclick=()=>{z=1;setZ(1);wrap.scrollTo({top:pgs[cur].offsetTop-58});};
+setZ(1);window.addEventListener('resize',()=>setZ(z));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='PageDown')go(cur+1);
+ if(e.key==='ArrowUp'||e.key==='PageUp')go(cur-1);});
+</script>
+</body></html>

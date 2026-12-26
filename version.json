@@ -1,0 +1,17 @@
+{
+ "version": "1.3",
+ "build": 3,
+ "updated_at": "2026-12-26T08:27:50",
+ "updated_ar": "٢٦ ديسمبر ٢٠٢٦ · ٨:٢٧ ص",
+ "name": "لُوجُوس — LOGOS",
+ "issues": [
+  {
+   "issue": 1,
+   "pdf_viewer_url": "pdf-01.html"
+  },
+  {
+   "issue": 2,
+   "pdf_viewer_url": "pdf-02.html"
+  }
+ ]
+}

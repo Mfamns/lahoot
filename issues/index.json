@@ -7,10 +7,12 @@
    "number_ar": "العَدَدُ الأَوَّلُ",
    "title": "لِمَاذَا صَارَ اللهُ إِنْسَانًا؟",
    "date": "٢٦ دِيسَمْبِر ٢٠٢٦",
-   "pages": 11,
+   "pages": 12,
    "page_url": "issue-01.html",
    "text_url": "read-01.html",
+   "slides_url": "slides-01.html",
    "pdf_url": "assets/issues/logos-01.pdf",
+   "pdf_viewer_url": "pdf-01.html",
    "cover_url": "assets/covers/cover-01.jpg",
    "script_url": "issues/issue-01-script.txt",
    "sync_url": "issues/issue-01-sync.json",
@@ -18,161 +20,161 @@
    "video_url": "assets/issues/logos-01.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 687.07,
+   "duration_seconds": 758.47,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
      "start": 0.0,
-     "end": 13.88,
-     "seconds": 13.88,
+     "end": 19.56,
+     "seconds": 19.56,
      "page": 1
     },
     {
      "heading": "كَلِمَةُ العَدَدِ",
-     "start": 14.23,
-     "end": 73.43,
-     "seconds": 59.2,
+     "start": 19.91,
+     "end": 84.59,
+     "seconds": 64.68,
      "page": 2
     },
     {
      "heading": "لِمَاذَا صَارَ اللهُ إِنْسَانًا؟",
-     "start": 73.78,
-     "end": 101.62,
-     "seconds": 27.84,
+     "start": 84.94,
+     "end": 115.26,
+     "seconds": 30.32,
      "page": 3
     },
     {
      "heading": "فَرْقٌ لَا يَفْهَمُهُ كَثِيرُونَ",
-     "start": 101.97,
-     "end": 150.73,
-     "seconds": 48.76,
+     "start": 115.61,
+     "end": 163.73,
+     "seconds": 48.12,
      "page": 3
     },
     {
      "heading": "لَوْحَةٌ فَسَدَ رَسْمُهَا",
-     "start": 151.08,
-     "end": 208.76,
-     "seconds": 57.68,
+     "start": 164.08,
+     "end": 217.72,
+     "seconds": 53.64,
      "page": 4
     },
     {
      "heading": "مَاذَا حَدَثَ فِي بَطْنِ العَذْرَاءِ؟",
-     "start": 209.11,
-     "end": 241.27,
-     "seconds": 32.16,
-     "page": 4
+     "start": 218.07,
+     "end": 253.23,
+     "seconds": 35.16,
+     "page": 5
     },
     {
      "heading": "عَقِيدَةُ كَنِيسَتِنَا فِي سُطُورٍ",
-     "start": 241.62,
-     "end": 313.62,
-     "seconds": 72.0,
+     "start": 253.58,
+     "end": 326.62,
+     "seconds": 73.04,
      "page": 5
     },
     {
      "heading": "طَبِيعَةٌ وَاحِدَةٌ… مَاذَا نَعْنِي بِهَا؟",
-     "start": 313.97,
-     "end": 335.01,
-     "seconds": 21.04,
-     "page": 5
+     "start": 326.97,
+     "end": 351.01,
+     "seconds": 24.04,
+     "page": 6
     },
     {
      "heading": "الطَّبِيعَةُ لَا تُحْسَبُ كَمَا تُحْسَبُ الأَشْيَاءُ",
-     "start": 335.36,
-     "end": 362.92,
-     "seconds": 27.56,
+     "start": 351.36,
+     "end": 382.48,
+     "seconds": 31.12,
      "page": 6
     },
     {
      "heading": "مَا تَرْفُضُهُ الكَنِيسَةُ",
-     "start": 363.27,
-     "end": 407.39,
-     "seconds": 44.12,
+     "start": 382.83,
+     "end": 428.03,
+     "seconds": 45.2,
      "page": 6
     },
     {
      "heading": "وَلِمَاذَا يَهُمُّنِي هَذَا التَّعْبِيرُ؟",
-     "start": 407.74,
-     "end": 429.14,
-     "seconds": 21.4,
-     "page": 6
+     "start": 428.38,
+     "end": 456.54,
+     "seconds": 28.16,
+     "page": 7
     },
     {
      "heading": "مَا الَّذِي يَتَغَيَّرُ فِي حَيَاتِي؟",
-     "start": 429.49,
-     "end": 442.81,
-     "seconds": 13.32,
+     "start": 456.89,
+     "end": 473.97,
+     "seconds": 17.08,
      "page": 7
     },
     {
      "heading": "أَوَّلًا: جَسَدِي لَيْسَ عَيْبًا",
-     "start": 443.16,
-     "end": 462.36,
-     "seconds": 19.2,
+     "start": 474.32,
+     "end": 495.56,
+     "seconds": 21.24,
      "page": 7
     },
     {
      "heading": "ثَانِيًا: ضَعْفِي لَيْسَ نِهَايَةَ الحِكَايَةِ",
-     "start": 462.71,
-     "end": 479.43,
-     "seconds": 16.72,
-     "page": 7
+     "start": 495.91,
+     "end": 516.51,
+     "seconds": 20.6,
+     "page": 8
     },
     {
      "heading": "ثَالِثًا: خَلَاصِي عَطِيَّةٌ لَا أَجْرٌ",
-     "start": 479.78,
-     "end": 499.14,
-     "seconds": 19.36,
-     "page": 7
+     "start": 516.86,
+     "end": 539.54,
+     "seconds": 22.68,
+     "page": 8
     },
     {
      "heading": "رَابِعًا: لِي أَخٌ فِي السَّمَاءِ يَفْهَمُنِي",
-     "start": 499.49,
-     "end": 519.65,
-     "seconds": 20.16,
-     "page": 7
+     "start": 539.89,
+     "end": 565.73,
+     "seconds": 25.84,
+     "page": 8
     },
     {
      "heading": "مُصْطَلَحَاتُ العَدَدِ",
-     "start": 520.0,
-     "end": 558.16,
-     "seconds": 38.16,
+     "start": 566.08,
+     "end": 605.84,
+     "seconds": 39.76,
      "page": 8
     },
     {
      "heading": "سُؤَالٌ مِنَ الشَّبَابِ",
-     "start": 558.51,
-     "end": 616.23,
-     "seconds": 57.72,
-     "page": 8
+     "start": 606.19,
+     "end": 670.87,
+     "seconds": 64.68,
+     "page": 9
     },
     {
      "heading": "آيَةُ العَدَدِ",
-     "start": 616.58,
-     "end": 629.54,
-     "seconds": 12.96,
-     "page": 9
+     "start": 671.22,
+     "end": 687.5,
+     "seconds": 16.28,
+     "page": 10
     },
     {
      "heading": "قَوْلٌ مِنَ الآبَاءِ",
-     "start": 629.89,
-     "end": 650.45,
-     "seconds": 20.56,
-     "page": 9
+     "start": 687.85,
+     "end": 711.85,
+     "seconds": 24.0,
+     "page": 10
     },
     {
      "heading": "كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ",
-     "start": 650.8,
-     "end": 678.4,
-     "seconds": 27.6,
-     "page": 9
+     "start": 712.2,
+     "end": 746.52,
+     "seconds": 34.32,
+     "page": 10
     },
     {
      "heading": "خِتَامُ العَدَدِ",
-     "start": 678.75,
-     "end": 687.07,
-     "seconds": 8.32,
-     "page": 11
+     "start": 746.87,
+     "end": 758.47,
+     "seconds": 11.6,
+     "page": 12
     }
    ]
   },
@@ -184,7 +186,9 @@
    "pages": 12,
    "page_url": "issue-02.html",
    "text_url": "read-02.html",
+   "slides_url": "slides-02.html",
    "pdf_url": "assets/issues/logos-02.pdf",
+   "pdf_viewer_url": "pdf-02.html",
    "cover_url": "assets/covers/cover-02.jpg",
    "script_url": "issues/issue-02-script.txt",
    "sync_url": "issues/issue-02-sync.json",

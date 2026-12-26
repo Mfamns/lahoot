@@ -48,6 +48,8 @@ section.about ul{margin:0;padding-inline-start:18px}
 section.about li{font-size:16.5px;line-height:1.9;margin-bottom:8px}
 section.about .tk{color:#7FE3D0}
 
+.ver{margin-top:10px;font-family:'KufiAr',sans-serif;font-size:11.5px;color:#8A8398}
+.ver b{color:#5B4B8A}
 footer.end{margin:30px 0 0;padding:22px 0 34px;border-top:1px solid var(--line);color:var(--muted);
   font-family:'KufiAr',sans-serif;font-size:11.5px;text-align:center;line-height:2}
 
@@ -106,6 +108,15 @@ figure.pull figcaption{margin-top:8px;font-family:'KufiAr',sans-serif;font-size:
 .srcs .it .num{display:inline-block;background:var(--violet);color:#fff;font-size:11px;min-width:20px;
   text-align:center;border-radius:4px;margin-inline-end:6px}
 .textwrap{padding-bottom:8px}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url(assets/images/wm-big.png),url(assets/images/wm-tile.png);
+  background-repeat:no-repeat,repeat;background-position:center 64%,0 0;
+  background-size:min(54vw,360px) auto,124px auto;opacity:.18}
+.wrap,header.top,footer.end{position:relative;z-index:1}
+body.deck::before{opacity:.22;z-index:4}
+.imgfig{margin:16px 0;text-align:center}
+.imgfig img{max-height:340px;max-width:100%;width:auto;border-radius:12px;box-shadow:0 8px 22px rgba(18,14,43,.18)}
+.imgfig figcaption{font-family:'KufiAr',sans-serif;font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.7}
 .issue .b{display:inline-block;margin-top:9px;font-family:'KufiAr',sans-serif;font-size:12.5px;font-weight:700;
   color:#fff;background:var(--violet);padding:6px 13px;border-radius:9px}
 .issuebig{margin:16px 0 14px;text-align:center}
