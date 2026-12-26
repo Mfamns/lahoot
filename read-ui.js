@@ -142,35 +142,23 @@
 
   /* قايمة العناوين + قايمة الأعداد */
   function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
-  /* سينك الصفحة نفسها بيجي بمسار غلط من المولّد (issue-%02d-sync.json) — بنجيبه إحنا */
+  /* الصفحة بقت بتجيب سينك العدد بنفسها (اتصلح في المولّد) — هنا بس بنستنى لحد ما يوصل */
   function loadSync() {
-    var au = document.getElementById('au');
-    var src = au ? (au.getAttribute('src') || '') : '';
-    var m = /logos-(\d+)/.exec(src);
-    if (!m) return;
-    var n = m[1]; if (n.length < 2) n = '0' + n;
-    fetch('issues/issue-' + n + '-sync.json?cb=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !d.segments || !d.segments.length) return;
-        try { SEG = d.segments; } catch (e) { try { window.SEG = d.segments; } catch (e2) {} }
-        var seek = document.getElementById('seek');
-        if (seek && d.duration) seek.max = d.duration;
-        try {
-          var dlb = document.getElementById('lgDl');
-          if (dlb && d.issue) dlb.setAttribute('data-issue', d.issue);
-        } catch (e) {}
-        document.querySelectorAll('.tocbox a').forEach(function (a) {
-          if (a.getAttribute('data-lgwired')) return;
-          a.setAttribute('data-lgwired', '1');
-          a.addEventListener('click', function (e) {
-            e.preventDefault();
-            var i = +(a.getAttribute('href') || '').replace(/^#s/, '');
-            seekSection(i);
-          });
-        });
-      })
-      .catch(function () {});
+    var tries = 0;
+    function ready() {
+      var ok = false;
+      try { ok = (typeof SEG !== 'undefined' && SEG && SEG.length > 0); } catch (e) {}
+      var dlb = document.getElementById('lgDl');
+      if (ok) {
+        var au = document.getElementById('au');
+        var m = au ? /logos-(\d+)/.exec(String(au.getAttribute('src') || '')) : null;
+        if (dlb && m) dlb.setAttribute('data-issue', String(+m[1]));
+        return;
+      }
+      if (tries++ > 24) return;
+      setTimeout(ready, 160);
+    }
+    ready();
   }
   function seekSection(idx) {
     var segs = document.querySelectorAll('section.seg');

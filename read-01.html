@@ -61,7 +61,7 @@ const AU=document.getElementById('au'),PB=document.getElementById('pb'),SEEK=doc
  NH=document.getElementById('nh'),NT=document.getElementById('nt');
 let SEG=[],curS=-1,curW=-1;
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-fetch('issues/issue-%02d-sync.json').then(r=>r.json()).then(d=>{SEG=d.segments;
+fetch('issues/issue-01-sync.json').then(r=>r.json()).then(d=>{SEG=d.segments;
   document.getElementById('au').addEventListener('loadedmetadata',()=>{SEEK.max=AU.duration||d.duration;});
   document.querySelectorAll('.tocbox a').forEach(a=>{const i=+a.getAttribute('href').slice(2);
     a.addEventListener('click',e=>{e.preventDefault();const s=SEG[i];if(!s)return;
@@ -89,4 +89,4 @@ AU.addEventListener('timeupdate',()=>{
  لُوجُوس — نَشْرَةٌ لَاهُوتِيَّةٌ عَقَائِدِيَّةٌ لِلشَّبَابِ<br>
  محتوى قبطي أرثوذكسي، بمصادر وروابط، وتشكيل كامل.<br>
  مينا فرج · ٢٠٢٦
-</div></footer><script src="read-ui.js?v=3" defer></script></body></html>
+</div></footer><script src="read-ui.js?v=4" defer></script></body></html>
