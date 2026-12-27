@@ -7,6 +7,13 @@
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<style>
+.cats{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;font-family:'KufiAr',sans-serif;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap}
+.cat.on{background:var(--violet);color:#fff;border-color:var(--violet)}
+.catempty{font-family:'KufiAr',sans-serif;font-size:13px;color:var(--muted);text-align:center;padding:16px 0}
+</style>
 </head><body><header class="top">
  <div class="bar"><img src="assets/logo-t.png" alt="لوجوس">
   <div class="nm">لُوجُوس<small>LOGOS</small></div>
@@ -19,6 +26,8 @@
 </header><main class="wrap"><div class="hero"><span class="kick">الأعداد</span>
  <h1>أَعْدَادُ لُوجُوس</h1>
  <p class="deck">كُلُّ عَدَدٍ نَشْرَةٌ كَامِلَةٌ: نَصٌّ بِالتَّشْكِيلِ الكَامِلِ، مَصَادِرُ بِرَوَابِطِهَا، وَتَصْمِيمٌ يُقْرَأُ عَلَى المَوْبَايِلِ وَيُطْبَعُ عَلَى A4.</p></div>
+ <div class="cats" id="cats"></div>
+ <p class="catempty" id="catempty" style="display:none">مفيش أعداد في القسم ده لسه.</p>
  <a class="issue" href="issue-03.html">
   <img src="assets/covers/cover-03.jpg" alt="غلاف العَدَدُ الثَّالِثُ">
   <div><div class="t">العَدَدُ الثَّالِثُ — مَنْ هُوَ الرُّوحُ القُدُسُ؟ وَلِمَاذَا لَا أَشْعُرُ بِهِ؟</div>
@@ -78,15 +87,30 @@ if('serviceWorker' in navigator){
   });
  });
 }
-</script><script>(function(){function p(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.querySelector('.ver');if(!e)return;e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');}).catch(function(){});}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();</script><script>/* التواريخ وعدد الصفحات من issues/index.json — مصدر واحد */
+</script><script>(function(){function p(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.querySelector('.ver');if(!e)return;e.innerHTML='الإصدار <b>'+v.version+'</b> · آخر تحديث '+(v.updated_ar||'');}).catch(function(){});}p();document.addEventListener('visibilitychange',function(){if(!document.hidden)p();});})();</script><script>/* الأعداد: التاريخ/عدد الصفحات/الأقسام من issues/index.json — مصدر واحد */
 (function(){var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d];});}
+var SHOW_EMPTY=false; /* بدّل لـtrue لو عايز كل التبويبات العشرة تبان حتى لو فاضية */
+var DEF=['عقيدي','كتابي','مسياني','آبائي','طقسي','روحي','رعوي','أخلاقي','مقارن','تاريخي'];
 fetch('issues/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
  var MAP={};(d.issues||[]).forEach(function(it){MAP[it.issue]=it;});
- var cards=document.querySelectorAll('a.issue');
- for(var i=0;i<cards.length;i++){var a=cards[i];var m=(a.getAttribute('href')||'').match(/issue-0?(\d+)\.html/);if(!m)continue;
-  var it=MAP[+m[1]];if(!it)continue;var t=a.querySelector('.t'),meta=a.querySelector('.m');
+ var cards=[].slice.call(document.querySelectorAll('a.issue'));
+ cards.forEach(function(a){var m=(a.getAttribute('href')||'').match(/issue-0?(\d+)\.html/);if(!m)return;var it=MAP[+m[1]];if(!it)return;
+  var cs=(it.categories&&it.categories.length?it.categories:(it.category?[it.category]:[]));
+  a.setAttribute('data-cats',cs.join(','));
+  var t=a.querySelector('.t'),meta=a.querySelector('.m');
   if(t&&it.number_ar&&it.title)t.textContent=it.number_ar+' — '+it.title;
-  if(meta)meta.textContent=(it.date||'')+' · '+ar(it.pages)+' صفحة · PDF';}
+  if(meta)meta.textContent=(it.date||'')+' · '+ar(it.pages)+' صفحة · PDF';});
+ var box=document.getElementById('cats');if(!box)return;
+ var cats=(d.categories&&d.categories.length?d.categories:DEF);
+ function has(c){return cards.some(function(a){return (a.getAttribute('data-cats')||'').split(',').indexOf(c)>=0;});}
+ var list=['الكل'].concat(cats.filter(function(c){return SHOW_EMPTY||has(c);}));
+ function render(sel){var any=false;cards.forEach(function(a){var cs=(a.getAttribute('data-cats')||'').split(',');var show=(sel==='الكل'||cs.indexOf(sel)>=0);a.style.display=show?'':'none';if(show)any=true;});
+  var e=document.getElementById('catempty');if(e)e.style.display=any?'none':'block';}
+ box.innerHTML='';
+ list.forEach(function(name,i){var b=document.createElement('button');b.type='button';b.className='cat'+(i===0?' on':'');b.textContent=name;
+  b.onclick=function(){[].slice.call(box.children).forEach(function(x){x.className='cat';});b.className='cat on';render(name);};
+  box.appendChild(b);});
+ render('الكل');
 }).catch(function(){});})();
 </script>
 </body></html>
