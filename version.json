@@ -1,8 +1,8 @@
 {
- "version": "1.76",
- "build": 76,
- "updated_at": "2026-12-27T03:08:06",
- "updated_ar": "٢٧ ديسمبر ٢٠٢٦ · ٣:٠٨ ص",
+ "version": "1.77",
+ "build": 77,
+ "updated_at": "2026-12-27T05:20:00",
+ "updated_ar": "٢٧ ديسمبر ٢٠٢٦ · ٥:٢٠ ص",
  "name": "لُوجُوس — LOGOS",
  "issues": [
   {
@@ -16,6 +16,10 @@
   {
    "issue": 3,
    "pdf_viewer_url": "pdf-03.html"
+  },
+  {
+   "issue": 4,
+   "pdf_viewer_url": "pdf-04.html"
   }
  ]
 }
