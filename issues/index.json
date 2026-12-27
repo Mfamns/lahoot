@@ -265,7 +265,8 @@
      "section": "s26",
      "verdict": "rejected"
     }
-   ]
+   ],
+   "summary_audio_url": ""
   },
   {
    "issue": 2,
@@ -524,7 +525,8 @@
      "section": "s26",
      "verdict": "rejected"
     }
-   ]
+   ],
+   "summary_audio_url": ""
   },
   {
    "issue": 3,
@@ -797,7 +799,8 @@
      "section": "s29",
      "verdict": "rejected"
     }
-   ]
+   ],
+   "summary_audio_url": ""
   }
  ],
  "categories": [
