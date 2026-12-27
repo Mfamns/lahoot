@@ -7,6 +7,9 @@
 <link rel="apple-touch-icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<style>#updbar{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--deep,#2B1B7A);color:#fff;font-family:'KufiAr',sans-serif;font-size:13.5px;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#updbar button{font-family:'KufiAr',sans-serif;font-size:13px;background:var(--gold,#D8A63A);color:#1a1330;border:0;border-radius:9px;padding:7px 14px;cursor:pointer}
+@media print{#updbar{display:none}}</style>
 </head><body data-issue="2"><header class="top">
  <div class="bar"><img src="assets/logo-t.png" alt="لوجوس">
   <div class="nm">لُوجُوس<small>LOGOS</small></div>
@@ -88,4 +91,20 @@ function toc(){
 }
 deck();toc();
 })();</script>
+<script>/* تحديث تلقائي عند نزول نسخة جديدة — كل ٢٥ ثانية، ومش بيقاطع صوت شغّال */
+(function(){var start=null,shown=false;
+ function bar(){if(document.getElementById('updbar'))return;var b=document.createElement('div');b.id='updbar';
+  b.innerHTML='<span>فيه نسخة جديدة من الموقع</span><button type="button">تحديث</button>';
+  b.querySelector('button').onclick=function(){location.reload();};
+  document.body.appendChild(b);shown=true;return b;}
+ function audioBusy(){var a=document.querySelectorAll('audio');for(var i=0;i<a.length;i++){if(!a[i].paused&&!a[i].ended)return true;}return false;}
+ function check(){fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+   if(d&&typeof d.build==='number'){if(start===null){start=d.build;return;}
+     if(d.build!==start&&!shown){var b=bar();
+       if(!audioBusy()){setTimeout(function(){location.reload();},2000);}
+       else{var t=setInterval(function(){if(!audioBusy()){clearInterval(t);location.reload();}},3000);}
+     }}
+ }).catch(function(){});}
+ check();setInterval(check,25000);})();
+</script>
 </body></html>
