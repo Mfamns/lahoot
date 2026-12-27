@@ -251,6 +251,23 @@
    "tags": [
     "عقيدي",
     "مقارن"
+   ],
+   "appendix": [
+    {
+     "section": "s24",
+     "title": "الكاثوليكية",
+     "verdict": "rejected"
+    },
+    {
+     "section": "s25",
+     "title": "اللوثرية والأنجليكانية",
+     "verdict": "rejected"
+    },
+    {
+     "section": "s26",
+     "title": "الآشورية وشهود يهوه",
+     "verdict": "rejected"
+    }
    ]
   },
   {
@@ -492,6 +509,28 @@
    "tags": [
     "عقيدي",
     "مقارن"
+   ],
+   "appendix": [
+    {
+     "section": "s23",
+     "title": "الكاثوليكية",
+     "verdict": "rejected"
+    },
+    {
+     "section": "s24",
+     "title": "اللوثرية والأنجليكانية والإنجيليون",
+     "verdict": "rejected"
+    },
+    {
+     "section": "s25",
+     "title": "الخمسينية والأدڤنتست",
+     "verdict": "rejected"
+    },
+    {
+     "section": "s26",
+     "title": "شهود يهوه والخلاصة",
+     "verdict": "rejected"
+    }
    ]
   },
   {
@@ -735,6 +774,38 @@
     "عقيدي",
     "روحي",
     "رعوي"
+   ],
+   "appendix": [
+    {
+     "section": "s24",
+     "title": "الأرثوذكسية الشرقية",
+     "verdict": "none"
+    },
+    {
+     "section": "s25",
+     "title": "الإنجيلية",
+     "verdict": "none"
+    },
+    {
+     "section": "s26",
+     "title": "اللوثرية",
+     "verdict": "rejected"
+    },
+    {
+     "section": "s27",
+     "title": "الخمسينية",
+     "verdict": "rejected"
+    },
+    {
+     "section": "s28",
+     "title": "الأدڤنتست",
+     "verdict": "none"
+    },
+    {
+     "section": "s29",
+     "title": "شهود يهوه والخلاصة",
+     "verdict": "rejected"
+    }
    ]
   }
  ],
