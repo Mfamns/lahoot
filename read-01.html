@@ -110,12 +110,12 @@ AU.addEventListener('timeupdate',()=>{
   const t=AU.currentTime; SEEK.value=t; NT.textContent=fmt(t)+' / '+fmt(AU.duration||0);
   let s=-1; for(let i=0;i<SEG.length;i++){const g=SEG[i]; if(t>=g.start&&t<g.end){s=i;break;}}
   if(s!==curS){ if(curS>=0){const o=document.getElementById('s'+curS); if(o)o.classList.remove('on');}
-    curS=s; if(s>=0){const n=document.getElementById('s'+s); if(n){n.classList.add('on'); NH.textContent=n.querySelector('h2').textContent;} } }
+    curS=s; curW=-1; if(s>=0){const n=document.getElementById('s'+s); if(n){n.classList.add('on'); NH.textContent=n.querySelector('h2').textContent;} } }
   if(s>=0&&SEG[s].words.length){
     const ws=SEG[s].words; let lo=0,hi=ws.length-1,w=-1;
     while(lo<=hi){const m=(lo+hi)>>1; if(t<ws[m].s)hi=m-1; else if(t>=ws[m].e)lo=m+1; else {w=m;break;}}
     if(w!==curW){ const sec=document.getElementById('s'+s);
-      const old=sec&&sec.querySelector('.w.cur'); if(old)old.classList.remove('cur');
+      document.querySelectorAll('.w.cur').forEach(function(o){o.classList.remove('cur');});
       if(w>=0&&sec){const sp=sec.querySelector('.w[data-w="'+w+'"]'); if(sp)sp.classList.add('cur');}
       curW=w; }
   }
