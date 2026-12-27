@@ -255,17 +255,14 @@
    "appendix": [
     {
      "section": "s24",
-     "title": "الكاثوليكية",
-     "verdict": "rejected"
+     "verdict": "same-essence"
     },
     {
      "section": "s25",
-     "title": "اللوثرية والأنجليكانية",
-     "verdict": "rejected"
+     "verdict": "reject-clause"
     },
     {
      "section": "s26",
-     "title": "الآشورية وشهود يهوه",
      "verdict": "rejected"
     }
    ]
@@ -513,22 +510,18 @@
    "appendix": [
     {
      "section": "s23",
-     "title": "الكاثوليكية",
-     "verdict": "rejected"
+     "verdict": "same-essence"
     },
     {
      "section": "s24",
-     "title": "اللوثرية والأنجليكانية والإنجيليون",
-     "verdict": "rejected"
+     "verdict": "reject-clause"
     },
     {
      "section": "s25",
-     "title": "الخمسينية والأدڤنتست",
      "verdict": "rejected"
     },
     {
      "section": "s26",
-     "title": "شهود يهوه والخلاصة",
      "verdict": "rejected"
     }
    ]
@@ -777,33 +770,31 @@
    ],
    "appendix": [
     {
+     "section": "s23",
+     "verdict": "same-essence"
+    },
+    {
      "section": "s24",
-     "title": "الأرثوذكسية الشرقية",
-     "verdict": "none"
+     "verdict": "same-essence"
     },
     {
      "section": "s25",
-     "title": "الإنجيلية",
-     "verdict": "none"
+     "verdict": "reject-clause"
     },
     {
      "section": "s26",
-     "title": "اللوثرية",
-     "verdict": "rejected"
+     "verdict": "reject-clause"
     },
     {
      "section": "s27",
-     "title": "الخمسينية",
      "verdict": "rejected"
     },
     {
      "section": "s28",
-     "title": "الأدڤنتست",
-     "verdict": "none"
+     "verdict": "rejected"
     },
     {
      "section": "s29",
-     "title": "شهود يهوه والخلاصة",
      "verdict": "rejected"
     }
    ]
