@@ -16,17 +16,17 @@
    "cover_url": "assets/covers/cover-01.jpg",
    "script_url": "issues/issue-01-script.txt",
    "sync_url": "issues/issue-01-sync.json",
-   "audio_url": "assets/issues/logos-01.mp3",
+   "audio_url": "assets/issues/logos-01-v2.mp3",
    "video_url": "assets/issues/logos-01.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 945.93,
+   "duration_seconds": 1039.44,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
      "start": 0.0,
-     "end": 19.56,
-     "seconds": 19.56,
+     "end": 19.02,
+     "seconds": 19.02,
      "page": 1,
      "tags": [
       "عقيدي"
@@ -34,9 +34,9 @@
     },
     {
      "heading": "كَلِمَةُ العَدَدِ",
-     "start": 19.91,
-     "end": 84.59,
-     "seconds": 64.68,
+     "start": 24.78,
+     "end": 84.36,
+     "seconds": 59.58,
      "page": 2,
      "tags": [
       "عقيدي"
@@ -44,9 +44,9 @@
     },
     {
      "heading": "لِمَاذَا صَارَ اللهُ إِنْسَانًا؟",
-     "start": 84.94,
-     "end": 115.26,
-     "seconds": 30.32,
+     "start": 91.08,
+     "end": 114.25,
+     "seconds": 23.17,
      "page": 3,
      "tags": [
       "عقيدي"
@@ -54,9 +54,9 @@
     },
     {
      "heading": "فَرْقٌ لَا يَفْهَمُهُ كَثِيرُونَ",
-     "start": 115.61,
-     "end": 163.73,
-     "seconds": 48.12,
+     "start": 120.81,
+     "end": 163.44,
+     "seconds": 42.63,
      "page": 3,
      "tags": [
       "مقارن"
@@ -64,9 +64,9 @@
     },
     {
      "heading": "لَوْحَةٌ فَسَدَ رَسْمُهَا",
-     "start": 164.08,
-     "end": 217.72,
-     "seconds": 53.64,
+     "start": 168.87,
+     "end": 215.96,
+     "seconds": 47.09,
      "page": 4,
      "tags": [
       "عقيدي"
@@ -74,9 +74,9 @@
     },
     {
      "heading": "مَاذَا حَدَثَ فِي بَطْنِ العَذْرَاءِ؟",
-     "start": 218.07,
-     "end": 253.23,
-     "seconds": 35.16,
+     "start": 223.95,
+     "end": 252.96,
+     "seconds": 29.01,
      "page": 5,
      "tags": [
       "عقيدي"
@@ -84,9 +84,9 @@
     },
     {
      "heading": "عَقِيدَةُ كَنِيسَتِنَا فِي سُطُورٍ",
-     "start": 253.58,
-     "end": 326.62,
-     "seconds": 73.04,
+     "start": 259.32,
+     "end": 326.37,
+     "seconds": 67.05,
      "page": 5,
      "tags": [
       "عقيدي"
@@ -94,9 +94,9 @@
     },
     {
      "heading": "طَبِيعَةٌ وَاحِدَةٌ… مَاذَا نَعْنِي بِهَا؟",
-     "start": 326.97,
-     "end": 351.01,
-     "seconds": 24.04,
+     "start": 332.4,
+     "end": 350.18,
+     "seconds": 17.78,
      "page": 6,
      "tags": [
       "عقيدي"
@@ -104,9 +104,9 @@
     },
     {
      "heading": "الطَّبِيعَةُ لَا تُحْسَبُ كَمَا تُحْسَبُ الأَشْيَاءُ",
-     "start": 351.36,
-     "end": 382.48,
-     "seconds": 31.12,
+     "start": 357.03,
+     "end": 382.26,
+     "seconds": 25.23,
      "page": 6,
      "tags": [
       "عقيدي"
@@ -114,9 +114,9 @@
     },
     {
      "heading": "مَا تَرْفُضُهُ الكَنِيسَةُ",
-     "start": 382.83,
-     "end": 428.03,
-     "seconds": 45.2,
+     "start": 382.26,
+     "end": 427.77,
+     "seconds": 45.51,
      "page": 6,
      "tags": [
       "مقارن"
@@ -124,9 +124,9 @@
     },
     {
      "heading": "وَلِمَاذَا يَهُمُّنِي هَذَا التَّعْبِيرُ؟",
-     "start": 428.38,
-     "end": 456.54,
-     "seconds": 28.16,
+     "start": 434.55,
+     "end": 455.42,
+     "seconds": 20.87,
      "page": 7,
      "tags": [
       "عقيدي"
@@ -134,9 +134,9 @@
     },
     {
      "heading": "مَا الَّذِي يَتَغَيَّرُ فِي حَيَاتِي؟",
-     "start": 456.89,
-     "end": 473.97,
-     "seconds": 17.08,
+     "start": 462.72,
+     "end": 473.64,
+     "seconds": 10.92,
      "page": 7,
      "tags": [
       "عقيدي"
@@ -144,9 +144,9 @@
     },
     {
      "heading": "أَوَّلًا: جَسَدِي لَيْسَ عَيْبًا",
-     "start": 474.32,
-     "end": 495.56,
-     "seconds": 21.24,
+     "start": 479.34,
+     "end": 495.36,
+     "seconds": 16.02,
      "page": 7,
      "tags": [
       "عقيدي"
@@ -154,9 +154,9 @@
     },
     {
      "heading": "ثَانِيًا: ضَعْفِي لَيْسَ نِهَايَةَ الحِكَايَةِ",
-     "start": 495.91,
-     "end": 516.51,
-     "seconds": 20.6,
+     "start": 501.99,
+     "end": 516.27,
+     "seconds": 14.28,
      "page": 8,
      "tags": [
       "عقيدي"
@@ -164,9 +164,9 @@
     },
     {
      "heading": "ثَالِثًا: خَلَاصِي عَطِيَّةٌ لَا أَجْرٌ",
-     "start": 516.86,
-     "end": 539.54,
-     "seconds": 22.68,
+     "start": 523.08,
+     "end": 538.65,
+     "seconds": 15.57,
      "page": 8,
      "tags": [
       "عقيدي"
@@ -174,9 +174,9 @@
     },
     {
      "heading": "رَابِعًا: لِي أَخٌ فِي السَّمَاءِ يَشْفَقُ عَلَى ضَعْفِي",
-     "start": 539.89,
-     "end": 565.73,
-     "seconds": 25.84,
+     "start": 546.72,
+     "end": 586.4,
+     "seconds": 39.68,
      "page": 8,
      "tags": [
       "عقيدي"
@@ -184,9 +184,9 @@
     },
     {
      "heading": "مُصْطَلَحَاتُ العَدَدِ",
-     "start": 566.08,
-     "end": 605.84,
-     "seconds": 39.76,
+     "start": 593.29,
+     "end": 627.4,
+     "seconds": 34.11,
      "page": 8,
      "tags": [
       "عقيدي"
@@ -194,9 +194,9 @@
     },
     {
      "heading": "سُؤَالٌ مِنَ الشَّبَابِ",
-     "start": 606.19,
-     "end": 670.87,
-     "seconds": 64.68,
+     "start": 627.4,
+     "end": 689.98,
+     "seconds": 62.58,
      "page": 9,
      "tags": [
       "عقيدي"
@@ -204,9 +204,9 @@
     },
     {
      "heading": "آيَةُ العَدَدِ",
-     "start": 671.22,
-     "end": 687.5,
-     "seconds": 16.28,
+     "start": 697.73,
+     "end": 707.29,
+     "seconds": 9.56,
      "page": 10,
      "tags": [
       "عقيدي"
@@ -214,9 +214,9 @@
     },
     {
      "heading": "قَوْلٌ مِنَ الآبَاءِ",
-     "start": 687.85,
-     "end": 711.85,
-     "seconds": 24.0,
+     "start": 715.82,
+     "end": 732.73,
+     "seconds": 16.91,
      "page": 10,
      "tags": [
       "عقيدي"
@@ -224,9 +224,9 @@
     },
     {
      "heading": "كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ",
-     "start": 712.2,
-     "end": 746.52,
-     "seconds": 34.32,
+     "start": 738.71,
+     "end": 767.23,
+     "seconds": 28.52,
      "page": 10,
      "tags": [
       "عقيدي"
@@ -234,9 +234,9 @@
     },
     {
      "heading": "خِتَامُ العَدَدِ",
-     "start": 746.87,
-     "end": 758.47,
-     "seconds": 11.6,
+     "start": 773.42,
+     "end": 780.02,
+     "seconds": 6.6,
      "page": 12,
      "tags": [
       "عقيدي"
@@ -282,17 +282,17 @@
    "cover_url": "assets/covers/cover-02.jpg",
    "script_url": "issues/issue-02-script.txt",
    "sync_url": "issues/issue-02-sync.json",
-   "audio_url": "assets/issues/logos-02.mp3",
+   "audio_url": "assets/issues/logos-02-v2.mp3",
    "video_url": "assets/issues/logos-02.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1105.66,
+   "duration_seconds": 1226.21,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
      "start": 0.0,
-     "end": 19.84,
-     "seconds": 19.84,
+     "end": 19.35,
+     "seconds": 19.35,
      "page": 1,
      "tags": [
       "عقيدي"
@@ -300,9 +300,9 @@
     },
     {
      "heading": "كَلِمَةُ العَدَدِ",
-     "start": 20.19,
-     "end": 106.11,
-     "seconds": 85.92,
+     "start": 24.75,
+     "end": 105.69,
+     "seconds": 80.94,
      "page": 2,
      "tags": [
       "عقيدي"
@@ -310,9 +310,9 @@
     },
     {
      "heading": "كَيْفَ يَكُونُ اللهُ وَاحِدًا وَثَلَاثَةً؟",
-     "start": 106.46,
-     "end": 126.3,
-     "seconds": 19.84,
+     "start": 113.1,
+     "end": 126.09,
+     "seconds": 12.99,
      "page": 3,
      "tags": [
       "عقيدي"
@@ -320,9 +320,9 @@
     },
     {
      "heading": "اللهُ لَيْسَ رَقْمًا",
-     "start": 126.65,
-     "end": 189.89,
-     "seconds": 63.24,
+     "start": 131.97,
+     "end": 187.61,
+     "seconds": 55.64,
      "page": 3,
      "tags": [
       "عقيدي"
@@ -330,9 +330,9 @@
     },
     {
      "heading": "وَاحِدٌ فِي «مَاذَا»، ثَلَاثَةٌ فِي «مَنْ»",
-     "start": 190.24,
-     "end": 246.0,
-     "seconds": 55.76,
+     "start": 196.89,
+     "end": 245.29,
+     "seconds": 48.4,
      "page": 4,
      "tags": [
       "عقيدي"
@@ -340,9 +340,9 @@
     },
     {
      "heading": "الثَّالُوثُ ظَهَرَ قَبْلَ أَنْ يُشْرَحَ",
-     "start": 246.35,
-     "end": 295.71,
-     "seconds": 49.36,
+     "start": 249.12,
+     "end": 295.38,
+     "seconds": 46.26,
      "page": 4,
      "tags": [
       "عقيدي"
@@ -350,9 +350,9 @@
     },
     {
      "heading": "بِاسْمٍ وَاحِدٍ لَا بِأَسْمَاءٍ",
-     "start": 296.06,
-     "end": 338.7,
-     "seconds": 42.64,
+     "start": 302.7,
+     "end": 337.76,
+     "seconds": 35.06,
      "page": 5,
      "tags": [
       "عقيدي"
@@ -360,9 +360,9 @@
     },
     {
      "heading": "بَرَكَةٌ وَاحِدَةٌ مِنْ ثَلَاثَةٍ",
-     "start": 339.05,
-     "end": 407.73,
-     "seconds": 68.68,
+     "start": 343.44,
+     "end": 407.0,
+     "seconds": 63.56,
      "page": 5,
      "tags": [
       "عقيدي"
@@ -370,9 +370,9 @@
     },
     {
      "heading": "لِمَاذَا ثَلَاثَةُ أَقَانِيمَ وَلَا ثَلَاثَةُ آلِهَةٍ؟",
-     "start": 408.08,
-     "end": 477.88,
-     "seconds": 69.8,
+     "start": 414.24,
+     "end": 477.6,
+     "seconds": 63.36,
      "page": 6,
      "tags": [
       "عقيدي"
@@ -380,9 +380,9 @@
     },
     {
      "heading": "أَرْبَعَةُ أَخْطَاءٍ نَسْمَعُهَا كَثِيرًا",
-     "start": 478.23,
-     "end": 599.35,
-     "seconds": 121.12,
+     "start": 484.89,
+     "end": 599.04,
+     "seconds": 114.15,
      "page": 7,
      "tags": [
       "مقارن"
@@ -400,9 +400,9 @@
     },
     {
      "heading": "أَوَّلًا: صَلَاتِي لَهَا اتِّجَاهٌ",
-     "start": 604.93,
-     "end": 627.29,
-     "seconds": 22.36,
+     "start": 609.31,
+     "end": 627.01,
+     "seconds": 17.7,
      "page": 8,
      "tags": [
       "عقيدي"
@@ -410,9 +410,9 @@
     },
     {
      "heading": "ثَانِيًا: عِمَادِي بِاسْمِ الثَّالُوثِ",
-     "start": 627.64,
-     "end": 652.4,
-     "seconds": 24.76,
+     "start": 627.01,
+     "end": 651.72,
+     "seconds": 24.71,
      "page": 8,
      "tags": [
       "عقيدي"
@@ -420,9 +420,9 @@
     },
     {
      "heading": "ثَالِثًا: اللهُ لَيْسَ وَحْدَةً مُغْلَقَةً",
-     "start": 652.75,
-     "end": 680.19,
-     "seconds": 27.44,
+     "start": 658.3,
+     "end": 679.96,
+     "seconds": 21.66,
      "page": 8,
      "tags": [
       "عقيدي"
@@ -430,9 +430,9 @@
     },
     {
      "heading": "رَابِعًا: لَا أُحَاسَبُ عَلَى مَا لَا أَفْهَمُهُ",
-     "start": 680.54,
-     "end": 705.9,
-     "seconds": 25.36,
+     "start": 686.5,
+     "end": 705.55,
+     "seconds": 19.05,
      "page": 8,
      "tags": [
       "عقيدي"
@@ -440,9 +440,9 @@
     },
     {
      "heading": "مُصْطَلَحَاتُ العَدَدِ",
-     "start": 706.25,
-     "end": 758.93,
-     "seconds": 52.68,
+     "start": 711.79,
+     "end": 758.71,
+     "seconds": 46.92,
      "page": 9,
      "tags": [
       "عقيدي"
@@ -450,9 +450,9 @@
     },
     {
      "heading": "سُؤَالٌ مِنَ الشَّبَابِ",
-     "start": 759.28,
-     "end": 841.28,
-     "seconds": 82.0,
+     "start": 764.44,
+     "end": 840.74,
+     "seconds": 76.3,
      "page": 9,
      "tags": [
       "عقيدي"
@@ -460,9 +460,9 @@
     },
     {
      "heading": "آيَةُ العَدَدِ",
-     "start": 841.63,
-     "end": 855.63,
-     "seconds": 14.0,
+     "start": 840.74,
+     "end": 853.82,
+     "seconds": 13.08,
      "page": 10,
      "tags": [
       "عقيدي"
@@ -470,9 +470,9 @@
     },
     {
      "heading": "قَوْلٌ مِنَ الآبَاءِ",
-     "start": 855.98,
-     "end": 880.46,
-     "seconds": 24.48,
+     "start": 861.52,
+     "end": 880.18,
+     "seconds": 18.66,
      "page": 10,
      "tags": [
       "عقيدي"
@@ -480,9 +480,9 @@
     },
     {
      "heading": "كَلِمَةٌ صَغِيرَةٌ لِلْحَيَاةِ",
-     "start": 880.81,
-     "end": 928.81,
-     "seconds": 48.0,
+     "start": 885.49,
+     "end": 927.8,
+     "seconds": 42.31,
      "page": 11,
      "tags": [
       "عقيدي"
@@ -490,9 +490,9 @@
     },
     {
      "heading": "خِتَامُ العَدَدِ",
-     "start": 929.16,
-     "end": 942.32,
-     "seconds": 13.16,
+     "start": 934.69,
+     "end": 942.01,
+     "seconds": 7.32,
      "page": 12,
      "tags": [
       "عقيدي"
@@ -542,11 +542,11 @@
    "cover_url": "assets/covers/cover-03.jpg",
    "script_url": "issues/issue-03-script.txt",
    "sync_url": "issues/issue-03-sync.json",
-   "audio_url": "assets/issues/logos-03-v2.mp3",
+   "audio_url": "assets/issues/logos-03-v3.mp3",
    "video_url": "assets/issues/logos-03.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1579.99,
+   "duration_seconds": 1613.84,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
