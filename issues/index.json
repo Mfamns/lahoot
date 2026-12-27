@@ -266,7 +266,8 @@
      "verdict": "rejected"
     }
    ],
-   "summary_audio_url": ""
+   "summary_audio_url": "assets/issues/mojaz-summary-01.mp3",
+   "quick_audio_url": "assets/issues/mojaz-quick-01.mp3"
   },
   {
    "issue": 2,
@@ -526,7 +527,8 @@
      "verdict": "rejected"
     }
    ],
-   "summary_audio_url": ""
+   "summary_audio_url": "assets/issues/mojaz-summary-02.mp3",
+   "quick_audio_url": "assets/issues/mojaz-quick-02.mp3"
   },
   {
    "issue": 3,
@@ -800,7 +802,8 @@
      "verdict": "rejected"
     }
    ],
-   "summary_audio_url": ""
+   "summary_audio_url": "assets/issues/mojaz-summary-03.mp3",
+   "quick_audio_url": "assets/issues/mojaz-quick-03.mp3"
   }
  ],
  "categories": [

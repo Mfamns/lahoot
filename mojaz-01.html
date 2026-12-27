@@ -49,6 +49,7 @@
  <p class="deck">قِرَاءَةٌ سَرِيعَةٌ فِي نِصْفِ دَقِيقَة، ثُمَّ مُلَخَّصُ العَدَد.</p></div>
 <div class="audiorow">
  <button type="button" class="abtn" id="btn-summary" data-kind="summary">🔊 اسمع الملخص</button>
+ <button type="button" class="abtn alt" id="btn-quick" data-kind="quick">⚡ اسمع القراءة السريعة</button>
  <button type="button" class="abtn alt" id="btn-full" data-kind="full">🎧 اسمع العدد كامل</button>
 </div>
 <audio id="pl" controls preload="none" style="width:100%;margin:6px 0 14px"></audio>
@@ -65,9 +66,9 @@
 (function(){var n=1;var pl=document.getElementById('pl');
 fetch('issues/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
  var it=(d.issues||[]).filter(function(x){return x.issue===n;})[0]||{};
- var bs=document.getElementById('btn-summary'),bf=document.getElementById('btn-full');
+ var bs=document.getElementById('btn-summary'),bq=document.getElementById('btn-quick'),bf=document.getElementById('btn-full');
  function wire(btn,url){if(!url){btn.disabled=true;btn.title='الملف لسه مش مرفوع';return;}btn.onclick=function(){pl.src=url;pl.play();};}
- wire(bs,it.summary_audio_url);wire(bf,it.audio_url);
+ wire(bs,it.summary_audio_url);wire(bq,it.quick_audio_url);wire(bf,it.audio_url);
 }).catch(function(){});})();
 </script>
 <footer class="end"><div class="wrap">
