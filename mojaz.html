@@ -28,6 +28,9 @@
 <style>#updbar{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--deep,#2B1B7A);color:#fff;font-family:'KufiAr',sans-serif;font-size:13.5px;padding:10px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 #updbar button{font-family:'KufiAr',sans-serif;font-size:13px;background:var(--gold,#D8A63A);color:#1a1330;border:0;border-radius:9px;padding:7px 14px;cursor:pointer}
 @media print{#updbar{display:none}}</style>
+<style>.audiorow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.abtn{font-family:'KufiAr',sans-serif;font-size:13.5px;padding:9px 14px;border-radius:10px;border:1px solid var(--violet);background:var(--violet);color:#fff;cursor:pointer}
+.abtn[disabled]{opacity:.45;cursor:default}</style>
 </head><body><header class="top">
  <div class="bar"><img src="assets/logo-t.png" alt="لوجوس">
   <div class="nm">لُوجُوس<small>LOGOS</small></div>
@@ -47,6 +50,11 @@
 
 <section class="creed">
  <h2>خُلَاصَةُ الإِيمَانِ فِي دَقِيقَة</h2>
+<div class="audiorow">
+ <button type="button" class="abtn" id="btn-creed">🔊 اسمع خلاصة الإيمان</button>
+</div>
+<audio id="plc" controls preload="none" style="width:100%;margin:6px 0 14px"></audio>
+
  <p>نُؤْمِنُ بِإِلَهٍ وَاحِدٍ، آبٍ وَابْنٍ وَرُوحٍ قُدُس، ثَلَاثَةُ أَقَانِيمَ فِي طَبِيعَةٍ وَاحِدَة، بِلَا فَصْلٍ وَلَا خَلْطٍ وَلَا تَغْيِير. الآبُ لَيْسَ هُوَ الابْنَ، وَالابْنُ لَيْسَ هُوَ الرُّوحَ القُدُسَ، وَالثَّلَاثَةُ إِلَهٌ وَاحِد.</p>
  <p>نُؤْمِنُ أَنَّ الابْنَ الكَلِمَةَ صَارَ إِنْسَانًا فِي بَطْنِ السَّيِّدَةِ العَذْرَاءِ مَرْيَم، فِي اللَّحْظَةِ الأُولَى مِنَ الحَبَلِ، بِلَا امْتِزَاجٍ وَلَا اخْتِلَاطٍ وَلَا تَغْيِير، فَاتَّحَدَ اللَّاهُوتُ بِالنَّاسُوتِ فِي أُقْنُومٍ وَاحِدٍ، وَاحِدٌ بَعْدَ الاتِّحَادِ لَا اثْنَان.</p>
  <p>نُؤْمِنُ بِالرُّوحِ القُدُسِ الرَّبِّ المُحْيِي المَنْبَثِقِ مِنَ الآبِ، النَّاطِقِ فِي الأَنْبِيَاء، الَّذِي يَسْكُنُ فِينَا، يُحَرِّكُ ضَمِيرَنَا، يُعْطِينَا المَوَاهِبَ لِبِنَاءِ الكَنِيسَة، وَثَمَرُهُ مَحَبَّةٌ وَفَرَحٌ وَسَلَامٌ وَطُولُ أَنَاةٍ وَلُطْفٌ وَصَلَاحٌ وَإِيمَانٌ وَدَاعَةٌ وَتَعَفُّف.</p>
@@ -140,5 +148,12 @@ fetch('issues/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
      }}
  }).catch(function(){});}
  check();setInterval(check,25000);})();
+</script>
+<script>/* صوت خلاصة الإيمان — الرابط من issues/index.json */
+(function(){var b=document.getElementById('btn-creed'),a=document.getElementById('plc');if(!b)return;
+fetch('issues/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+ var u=(d.mojaz||{}).creed_audio_url;
+ if(!u){b.disabled=true;b.title='الملف لسه مش مرفوع';return;}
+ b.onclick=function(){a.src=u;a.play();};}).catch(function(){});})();
 </script>
 </body></html>
