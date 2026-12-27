@@ -79,7 +79,7 @@ function deck(){
   var it=(d.issues||[]).filter(function(x){return String(x.issue)===String(n)})[0]; if(!it)return;
   var el=document.querySelector('[data-issue-deck]'); if(!el)return;
   var s=it.duration_seconds||0, mm=Math.floor(s/60), ss=Math.round(s%60);
-  el.textContent=(it.date||'')+' · '+ar(it.pages)+' صفحة · '+ar(mm)+':'+(ss<10?'٠':'')+ar(ss)+' دقيقة';
+  el.textContent=(it.date||'')+' · '+it.pages+' صفحة · '+ar(mm)+':'+(ss<10?'٠':'')+ar(ss)+' دقيقة';
  }).catch(function(){});
 }
 function toc(){

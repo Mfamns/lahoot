@@ -113,7 +113,7 @@ fetch('issues/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
   a.setAttribute('data-href',a.getAttribute('href'));
   var t=a.querySelector('.t'),meta=a.querySelector('.m');
   if(t&&it.number_ar&&it.title)t.textContent=it.number_ar+' — '+it.title;
-  if(meta)meta.textContent=(it.date||'')+' · '+ar(it.pages)+' صفحة · PDF';
+  if(meta)meta.textContent=(it.date||'')+' · '+it.pages+' صفحة · PDF';
   var box=a.querySelector('.cardtags');if(!box){box=document.createElement('div');box.className='cardtags';if(meta&&meta.parentNode)meta.parentNode.insertBefore(box,meta.nextSibling);}
   box.innerHTML='';tags.forEach(function(tg){var sp=document.createElement('span');sp.className='tag';sp.textContent=lab(tg);box.appendChild(sp);});});
  var row=document.getElementById('tagrow');if(!row)return;
