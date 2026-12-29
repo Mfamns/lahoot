@@ -544,11 +544,11 @@
    "cover_url": "assets/covers/cover-03.jpg",
    "script_url": "issues/issue-03-script.txt",
    "sync_url": "issues/issue-03-sync.json",
-   "audio_url": "assets/issues/logos-03-v3.mp3",
+   "audio_url": "assets/issues/logos-03-v4.mp3",
    "video_url": "assets/issues/logos-03.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1613.84,
+   "duration_seconds": 1590.527,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
