@@ -16,11 +16,11 @@
    "cover_url": "assets/covers/cover-01.jpg",
    "script_url": "issues/issue-01-script.txt",
    "sync_url": "issues/issue-01-sync.json",
-   "audio_url": "assets/issues/logos-01-v3.mp3",
+   "audio_url": "assets/issues/logos-01-v4.mp3",
    "video_url": "assets/issues/logos-01.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 908.6,
+   "duration_seconds": 902.4,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
@@ -283,11 +283,11 @@
    "cover_url": "assets/covers/cover-02.jpg",
    "script_url": "issues/issue-02-script.txt",
    "sync_url": "issues/issue-02-sync.json",
-   "audio_url": "assets/issues/logos-02-v3.mp3",
+   "audio_url": "assets/issues/logos-02-v4.mp3",
    "video_url": "assets/issues/logos-02.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1157.6,
+   "duration_seconds": 1107.68,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
@@ -544,11 +544,11 @@
    "cover_url": "assets/covers/cover-03.jpg",
    "script_url": "issues/issue-03-script.txt",
    "sync_url": "issues/issue-03-sync.json",
-   "audio_url": "assets/issues/logos-03-v5.mp3",
+   "audio_url": "assets/issues/logos-03-v4.mp3",
    "video_url": "assets/issues/logos-03.mp4",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1585.96,
+   "duration_seconds": 1450.4,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
@@ -819,10 +819,10 @@
    "cover_url": "assets/covers/cover-04.jpg",
    "script_url": "issues/issue-04-script.txt",
    "sync_url": "issues/issue-04-sync.json",
-   "audio_url": "assets/issues/logos-04-v5.mp3",
+   "audio_url": "assets/issues/logos-04-v7.mp3",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1545.84,
+   "duration_seconds": 1354.8,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
@@ -1132,10 +1132,10 @@
    "cover_url": "assets/covers/cover-05.jpg",
    "script_url": "issues/issue-05-script.txt",
    "sync_url": "issues/issue-05-sync.json",
-   "audio_url": "assets/issues/logos-05-v7.mp3",
+   "audio_url": "assets/issues/logos-05-v9.mp3",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1944.2,
+   "duration_seconds": 1757.2,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
@@ -1539,7 +1539,7 @@
    "script_url": "issues/issue-06-script.txt",
    "audio_ready": true,
    "video_ready": false,
-   "duration_seconds": 1576.32,
+   "duration_seconds": 1478.28,
    "segments": [
     {
      "heading": "مُقَدِّمَةُ العَدَدِ",
@@ -1825,7 +1825,7 @@
     }
    ],
    "summary": "التَّقْدِيسُ وَالتَّأَلُّه: مَا مَعْنَى القَدَاسَة، وَمَنْ يَصْنَعُهَا فِينَا، وَمَا مَوْقِعُ الأَسْرَارِ وَالجِهَادِ فِيهَا، وَمَا يَعْنِيهِ الآبَاءُ بِالتَّأَلُّه وَمَا لَا يَعْنِيه.",
-   "audio_url": "assets/issues/logos-06-v5.mp3",
+   "audio_url": "assets/issues/logos-06-v7.mp3",
    "sync_url": "issues/issue-06-sync.json"
   }
  ],
