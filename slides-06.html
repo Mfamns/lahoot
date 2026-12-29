@@ -222,4 +222,17 @@ if('serviceWorker' in navigator){var _rf=0;navigator.serviceWorker.addEventListe
  }).catch(function(){});}
  check();setInterval(check,25000);})();
 </script>
+<script>/* ملاءمة النص في الشرائح المزدحمة: تصغير تدريجي لحد ما الكلام كله يبان جوه الشريحة */
+(function(){
+ function fit(){
+  var sl=document.querySelector('.slide.on'); if(!sl)return;
+  var b=sl.querySelector('.sbody'), box=sl.querySelector('.sin'); if(!b||!box)return;
+  var fs=parseFloat(getComputedStyle(b).fontSize)||19, g=0;
+  while((box.scrollHeight>box.clientHeight||b.scrollHeight>b.clientHeight)&&fs>11&&g<60){fs-=0.5;b.style.fontSize=fs+'px';g++;}
+ }
+ var obs=new MutationObserver(function(){setTimeout(fit,70);});
+ document.querySelectorAll('.slide').forEach(function(s){obs.observe(s,{attributes:true,attributeFilter:['class']});});
+ window.addEventListener('resize',function(){setTimeout(fit,150);});
+ setTimeout(fit,500);
+})();</script>
 </body></html>
