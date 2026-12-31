@@ -132,6 +132,7 @@ m = re.sub(r'<div class="t">[^<]*</div>', '<div class="t">%s — %s</div>' % (IS
 m = re.sub(r'<div class="m">[^<]*</div>', '<div class="m">%s · %s صفحة</div>' % (ISSUE['date_ar'], ar(int(PG))), m, count=1)
 m = re.sub(r'<p class="rd">.*?</p>', '<p class="rd">%s</p>' % meta.MOJAZ_QUICK, m, flags=re.S)
 m = re.sub(r'<p class="sm">.*?</p>', '<p class="sm">%s</p>' % meta.MOJAZ_SUMMARY, m, flags=re.S)
+m = re.sub(r'<div class="m">([^<]*)</div>', lambda mo: '<div class="m">' + mo.group(1) + '</div>' + thchip(8, 0, False), m, count=1)
 write('mojaz-08.html', m)
 
 # ================= pdf-08.html =================

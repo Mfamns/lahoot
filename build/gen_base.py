@@ -3,6 +3,7 @@
 import io, os, re, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import seg_a, seg_b, seg_c, seg_d, meta
+from theology import LABEL as THLABEL, CLASS as THCLASS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ISSUE = meta.ISSUE
@@ -62,11 +63,22 @@ def print_block(b):
         return '<div class="fb"><p>%s</p><div class="src">— %s</div></div>' % (b[1], b[2])
     return ''
 
+def thchip(issue, i, printmode=True):
+    tt = [x for x in THCLASS[issue][i].split(',') if x]
+    if printmode:
+        st = "display:flex;flex-wrap:wrap;gap:2mm;margin:-1mm 0 3mm;font-family:'KufiAr',sans-serif;font-size:8pt;color:#7A1F3B"
+        sp = 'border:.3mm solid #D8A63A;border-radius:6mm;padding:.6mm 2.2mm;background:#FBF4E4'
+    else:
+        st = 'display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px'
+        sp = "font-family:'KufiAr',sans-serif;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(75,63,207,.10);border:1px solid rgba(75,63,207,.30);color:#3B2FA8"
+    return '<div style="%s">%s</div>' % (st, ''.join('<span style="%s">%s</span>' % (sp, THLABEL[t]) for t in tt))
+
 def print_flow():
     out = []
     for i, s in enumerate(SEGS):
         cls = ' class="heth"' if s.get('het') else ' class=""'
         out.append('<div class="secmark" data-sec="%d"></div><h2%s>%s</h2>' % (i, cls, s['heading']))
+        out.append(thchip(8, i))
         if s.get('het'):
             out.append('<div class="rej"><span class="x">✕</span> مرفوض من العقيدة القبطية الأرثوذكسية</div>')
         out.extend(print_block(b) for b in s['blocks'])
