@@ -2,7 +2,7 @@
 """سطر تصنيف العدد اللاهوتي جنب اسم العدد + على الكروت + في index.json والموجز."""
 import io, json, os, re, sys, collections
 sys.path.insert(0, '/tmp/lahoot/build')
-from theology import CLASS, LABEL, CORE, EXTRA
+from theology import CLASS, LABEL, CORE, EXTRA, HASH
 
 ROOT = '/tmp/lahoot'
 ORDER = CORE + EXTRA
@@ -23,16 +23,22 @@ def summary(n):
             if t and t != 'تحريري':
                 c[t] += 1
     order = sorted(c, key=lambda t: (-c[t], ORDER.index(t)))
-    return [SHORT[t] for t in order], {t: c[t] for t in order}
+    return [SHORT[t] for t in order], {t: c[t] for t in order}, [HASH[t] for t in order if HASH.get(t)]
 
 SUMS = {n: summary(n) for n in CLASS}
 
 # ---------- index.json ----------
 d = json.loads(rd('issues/index.json'))
 for it in d['issues']:
-    labels, counts = SUMS[it['issue']]
+    labels, counts, hashes = SUMS[it['issue']]
     it['theology_summary'] = labels
     it['theology_summary_counts'] = counts
+    it['theology_summary_hashtags'] = hashes
+tl = d.get('tag_labels', {})
+for t in ORDER:
+    if HASH.get(t):
+        tl.setdefault(t, HASH[t])
+d['tag_labels'] = tl
 wr('issues/index.json', json.dumps(d, ensure_ascii=False, indent=1))
 
 LINE = ' · '.join
@@ -45,7 +51,7 @@ for n in CLASS:
             continue
         s = rd(p)
         s = re.sub(r'<div class="isstype">.*?</div>\s*', '', s, flags=re.S)
-        txt = LINE(SUMS[n][0])
+        txt = ' '.join(SUMS[n][2])
         k = s.find('</h1>')
         assert k > 0, p
         ins = k + len('</h1>')
@@ -64,7 +70,7 @@ def cards(p, anchors):
         j = s.find('<div class="t">', i)
         assert j > 0, (p, href)
         j2 = s.find('</div>', j) + len('</div>')
-        s = s[:j2] + '<div class="tt">%s</div>' % LINE(SUMS[n][0]) + s[j2:]
+        s = s[:j2] + '<div class="tt">%s</div>' % ' '.join(SUMS[n][2]) + s[j2:]
     wr(p, s)
 
 cards('issues.html', [('issue-%02d.html' % n, n) for n in range(1, 9)])
@@ -75,7 +81,7 @@ cards('mojaz.html', [('mojaz-01.html', 1), ('mojaz-02.html', 2), ('mojaz-03.html
 s = rd('mojaz-08.html')
 s = re.sub(r'<div class="isstype">.*?</div>\s*', '', s, flags=re.S)
 k = s.find('</h1>') + len('</h1>')
-s = s[:k] + '<div class="isstype">%s</div>' % LINE(SUMS[8][0]) + s[k:]
+s = s[:k] + '<div class="isstype">%s</div>' % ' '.join(SUMS[8][2]) + s[k:]
 wr('mojaz-08.html', s)
 
 # ---------- CSS ----------
