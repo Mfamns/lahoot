@@ -132,7 +132,14 @@ m = re.sub(r'<div class="t">[^<]*</div>', '<div class="t">%s — %s</div>' % (IS
 m = re.sub(r'<div class="m">[^<]*</div>', '<div class="m">%s · %s صفحة</div>' % (ISSUE['date_ar'], ar(int(PG))), m, count=1)
 m = re.sub(r'<p class="rd">.*?</p>', '<p class="rd">%s</p>' % meta.MOJAZ_QUICK, m, flags=re.S)
 m = re.sub(r'<p class="sm">.*?</p>', '<p class="sm">%s</p>' % meta.MOJAZ_SUMMARY, m, flags=re.S)
-m = re.sub(r'<div class="m">([^<]*)</div>', lambda mo: '<div class="m">' + mo.group(1) + '</div>' + thchip(8, 0, False), m, count=1)
+_uni = []
+for _v in THCLASS[8]:
+    for _t in _v.split(','):
+        if _t and _t != 'تحريري' and _t not in _uni:
+            _uni.append(_t)
+_mzchip = ('<div style="display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px">' + ''.join(
+    '<span style="font-family:\'KufiAr\',sans-serif;font-size:11px;padding:3px 10px;border-radius:999px;background:rgba(75,63,207,.10);border:1px solid rgba(75,63,207,.30);color:#3B2FA8">%s</span>' % THLABEL[_t] for _t in _uni) + '</div>')
+m = re.sub(r'<div class="m">([^<]*)</div>', lambda mo: '<div class="m">' + mo.group(1) + '</div>' + _mzchip, m, count=1)
 write('mojaz-08.html', m)
 
 # ================= pdf-08.html =================
