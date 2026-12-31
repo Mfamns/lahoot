@@ -7,64 +7,104 @@
    "label": "لاهوت عقيدي",
    "hashtag": "#لاهوت_عقيدي",
    "definition": "ما تُقرِّره الكنيسة وتُؤمِن به: الله، الثالوث، التجسّد، الفداء، الكنيسة، الأسرار في أصلها. هو الميزان اللي بيتوزن بيه أي كلام تاني.",
-   "source": "قانون الإيمان النيقاوي القسطنطيني",
-   "source_url": null
+   "sources": [
+    {
+     "label": "كلية اللاهوت القبطية الأرثوذكسية — عن الكلية الإكليريكية",
+     "url": "https://coptictheo.org/عن-الكلية-الاكليريكية/"
+    },
+    {
+     "label": "اللاهوت العقيدي — القمص أنطونيوس فهمي",
+     "url": "https://st-takla.org/books/fr-antonios-fahmy/servant/dogma.html"
+    }
+   ]
   },
   {
    "id": "مقارن",
    "label": "لاهوت مقارن",
    "hashtag": "#لاهوت_مقارن",
    "definition": "عرض تعليم كنيسة أو طائفة تانية، وتمييز اللي نتّفق فيه واللي نرفضه، وسبب الرفض. وبياخد معاه دايماً نوع الموضوع اللي بيتقارن فيه.",
-   "source": "الوثائق الرسمية للكنائس (قانون الإيمان الكاثوليكي · الاعتراف الأغسبورغي) المستشهد بيها في ملاحق الأعداد",
-   "source_url": "https://www.vatican.va/archive/ENG0015/__P4B.HTM"
+   "sources": [
+    {
+     "label": "قانون الإيمان الكاثوليكي — الفاتيكان",
+     "url": "https://www.vatican.va/archive/ENG0015/__P4B.HTM"
+    },
+    {
+     "label": "الاعتراف الأغسبورغي — المادة الحادية عشرة",
+     "url": "https://bookofconcord.org/augsburg-confession/confession/"
+    }
+   ]
   },
   {
    "id": "طقسي",
    "label": "لاهوت طقسي",
    "hashtag": "#لاهوت_طقسي",
    "definition": "العبادة والطقس: القداس، الأواشي، الأصوام، ترتيب الكنيسة في صلواتها.",
-   "source": "الخولاجي — القداس القبطي",
-   "source_url": null
+   "sources": [
+    {
+     "label": "ما هو علم اللاهوت الطقسي — القمص أرشيا",
+     "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/02-Coptic-Rituals-Theology__Fr-Asheia/Orthodox-Church-Rite_002-What-is-3elm-Al-Lahoot-Al-Taksy.html"
+    }
+   ]
   },
   {
    "id": "كتابي",
    "label": "لاهوت كتابي",
    "hashtag": "#لاهوت_كتابي",
    "definition": "الآية وتفسيرها: نص الكتاب المقدس، وشواهد العهدين، ومصطلحات الكتاب.",
-   "source": "الكتاب المقدس — ترجمة فان دايك",
-   "source_url": "https://st-takla.org/Bibles/"
+   "sources": [
+    {
+     "label": "الكتاب المقدس — ترجمة فان دايك",
+     "url": "https://st-takla.org/Bibles/"
+    }
+   ]
   },
   {
    "id": "آبائي",
    "label": "لاهوت آبائي",
    "hashtag": "#لاهوت_آبائي",
    "definition": "تعليم آباء الكنيسة الأوائل وشرحهم للكتاب والعقيدة.",
-   "source": "كتابات الآباء — New Advent Fathers",
-   "source_url": "https://www.newadvent.org/fathers/"
+   "sources": [
+    {
+     "label": "كتابات الآباء — New Advent Fathers",
+     "url": "https://www.newadvent.org/fathers/"
+    }
+   ]
   },
   {
    "id": "أسرار",
    "label": "لاهوت أسرار",
    "hashtag": "#لاهوت_أسرار",
    "definition": "الأسرار السبعة: المعمودية، الميرون، الإفخارستيا، التوبة والاعتراف، الكهنوت، الزيجة، مسحة المرضى.",
-   "source": "الأسرار في الكنيسة القبطية — CopticChurch.net",
-   "source_url": "https://copticchurch.net/introduction-to-the-coptic-church/sacraments/"
+   "sources": [
+    {
+     "label": "الأسرار في الكنيسة القبطية — CopticChurch.net",
+     "url": "https://copticchurch.net/introduction-to-the-coptic-church/sacraments/"
+    }
+   ]
   },
   {
    "id": "أخلاقي",
    "label": "لاهوت أخلاقي (أدبي)",
    "hashtag": "#لاهوت_أخلاقي_أدبي",
    "definition": "السلوك والحياة العملية: الوصايا، الفضائل، الرذائل، شروط التوبة، أغلاط بنعملها.",
-   "source": "من قايمة المراجع — يُدرج",
-   "source_url": null
+   "sources": [
+    {
+     "label": "اللاهوت الأدبي — موسوعة الأنبا غريغوريوس",
+     "url": "https://lib.copticlink.org/belief-doctrine-books/66-ecclesiology/1172-literary-theology.html"
+    }
+   ]
   },
   {
    "id": "أخروي",
    "label": "لاهوت أخروي",
    "hashtag": "#لاهوت_أخروي",
    "definition": "الآخرة: المجيء الثاني، القيامة، الدينونة، الملكوت، الرجاء الأخير.",
-   "source": "من قايمة المراجع — يُدرج",
-   "source_url": null
+   "sources": [
+    {
+     "label": "الأخرويات (الإسخاتولوجيا) — قاموس المصطلحات الطقسية",
+     "url": "https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Dictionary-of-Coptic-Ritual-Terms/1-Coptic-Terminology_Alef/Eschatology__Eskhatology.html"
+    }
+   ]
   }
  ],
  "extra": [
@@ -73,24 +113,36 @@
    "label": "لاهوت رعوي",
    "hashtag": "#لاهوت_رعوي",
    "definition": "الرعاية العملية: أسئلة الشباب، التعامل مع الناس، التربية، الإرشاد.",
-   "source": "من قايمة المراجع — يُدرج",
-   "source_url": null
+   "sources": [
+    {
+     "label": "علم اللاهوت الرعوي — مقدمة",
+     "url": "https://st-takla.org/Full-Free-Coptic-Books/FreeCopticBooks-014-Various-Authors/006-3elm-El-Lahoot-El-Ra3awy/Pastoral-Theology-01-Intro.html"
+    }
+   ]
   },
   {
    "id": "دفاعي",
    "label": "لاهوت دفاعي (اعتذاري)",
    "hashtag": "#لاهوت_دفاعي",
    "definition": "الدفاع عن الإيمان والرد على الاعتراضات والشبهات.",
-   "source": "من قايمة المراجع — يُدرج",
-   "source_url": null
+   "sources": [
+    {
+     "label": "الدفاعيات — القمص فيلوباتير مجدي",
+     "url": "https://st-takla.org/articles/fr-philopater-magdy/apologetics/defense-1.html"
+    }
+   ]
   },
   {
    "id": "تاريخي",
    "label": "لاهوت تاريخي",
    "hashtag": "#لاهوت_تاريخي",
    "definition": "تاريخ الكنيسة وأحداثها ومجامعها وانقساماتها.",
-   "source": "من قايمة المراجع — يُدرج",
-   "source_url": null
+   "sources": [
+    {
+     "label": "قسم تاريخ الكنيسة والآباء — كلية اللاهوت القبطية",
+     "url": "https://coptictheo.org/"
+    }
+   ]
   }
  ],
  "forbidden_until_source": [

@@ -8,29 +8,29 @@ ROOT = '/tmp/lahoot'
 FORBIDDEN = ['روحي', 'قانوني', 'مسكوني']
 DEFS = [
  ('عقيدي', 'ما تُقرِّره الكنيسة وتُؤمِن به: الله، الثالوث، التجسّد، الفداء، الكنيسة، الأسرار في أصلها. هو الميزان اللي بيتوزن بيه أي كلام تاني.',
-  'قانون الإيمان النيقاوي القسطنطيني', None),
+  [('كلية اللاهوت القبطية الأرثوذكسية — عن الكلية الإكليريكية', 'https://coptictheo.org/عن-الكلية-الاكليريكية/'),
+   ('اللاهوت العقيدي — القمص أنطونيوس فهمي', 'https://st-takla.org/books/fr-antonios-fahmy/servant/dogma.html')]),
  ('مقارن', 'عرض تعليم كنيسة أو طائفة تانية، وتمييز اللي نتّفق فيه واللي نرفضه، وسبب الرفض. وبياخد معاه دايماً نوع الموضوع اللي بيتقارن فيه.',
-  'الوثائق الرسمية للكنائس (قانون الإيمان الكاثوليكي · الاعتراف الأغسبورغي) المستشهد بيها في ملاحق الأعداد',
-  'https://www.vatican.va/archive/ENG0015/__P4B.HTM'),
+  [('قانون الإيمان الكاثوليكي — الفاتيكان', 'https://www.vatican.va/archive/ENG0015/__P4B.HTM'),
+   ('الاعتراف الأغسبورغي — المادة الحادية عشرة', 'https://bookofconcord.org/augsburg-confession/confession/')]),
  ('طقسي', 'العبادة والطقس: القداس، الأواشي، الأصوام، ترتيب الكنيسة في صلواتها.',
-  'الخولاجي — القداس القبطي', None),
+  [('ما هو علم اللاهوت الطقسي — القمص أرشيا', 'https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/02-Coptic-Rituals-Theology__Fr-Asheia/Orthodox-Church-Rite_002-What-is-3elm-Al-Lahoot-Al-Taksy.html')]),
  ('كتابي', 'الآية وتفسيرها: نص الكتاب المقدس، وشواهد العهدين، ومصطلحات الكتاب.',
-  'الكتاب المقدس — ترجمة فان دايك', 'https://st-takla.org/Bibles/'),
+  [('الكتاب المقدس — ترجمة فان دايك', 'https://st-takla.org/Bibles/')]),
  ('آبائي', 'تعليم آباء الكنيسة الأوائل وشرحهم للكتاب والعقيدة.',
-  'كتابات الآباء — New Advent Fathers', 'https://www.newadvent.org/fathers/'),
+  [('كتابات الآباء — New Advent Fathers', 'https://www.newadvent.org/fathers/')]),
  ('أسرار', 'الأسرار السبعة: المعمودية، الميرون، الإفخارستيا، التوبة والاعتراف، الكهنوت، الزيجة، مسحة المرضى.',
-  'الأسرار في الكنيسة القبطية — CopticChurch.net',
-  'https://copticchurch.net/introduction-to-the-coptic-church/sacraments/'),
+  [('الأسرار في الكنيسة القبطية — CopticChurch.net', 'https://copticchurch.net/introduction-to-the-coptic-church/sacraments/')]),
  ('أخلاقي', 'السلوك والحياة العملية: الوصايا، الفضائل، الرذائل، شروط التوبة، أغلاط بنعملها.',
-  'من قايمة المراجع — يُدرج', None),
+  [('اللاهوت الأدبي — موسوعة الأنبا غريغوريوس', 'https://lib.copticlink.org/belief-doctrine-books/66-ecclesiology/1172-literary-theology.html')]),
  ('أخروي', 'الآخرة: المجيء الثاني، القيامة، الدينونة، الملكوت، الرجاء الأخير.',
-  'من قايمة المراجع — يُدرج', None),
+  [('الأخرويات (الإسخاتولوجيا) — قاموس المصطلحات الطقسية', 'https://st-takla.org/Coptic-Faith-Creed-Dogma/Coptic-Rite-n-Ritual-Taks-Al-Kanisa/Dictionary-of-Coptic-Ritual-Terms/1-Coptic-Terminology_Alef/Eschatology__Eskhatology.html')]),
  ('رعوي', 'الرعاية العملية: أسئلة الشباب، التعامل مع الناس، التربية، الإرشاد.',
-  'من قايمة المراجع — يُدرج', None),
+  [('علم اللاهوت الرعوي — مقدمة', 'https://st-takla.org/Full-Free-Coptic-Books/FreeCopticBooks-014-Various-Authors/006-3elm-El-Lahoot-El-Ra3awy/Pastoral-Theology-01-Intro.html')]),
  ('دفاعي', 'الدفاع عن الإيمان والرد على الاعتراضات والشبهات.',
-  'من قايمة المراجع — يُدرج', None),
+  [('الدفاعيات — القمص فيلوباتير مجدي', 'https://st-takla.org/articles/fr-philopater-magdy/apologetics/defense-1.html')]),
  ('تاريخي', 'تاريخ الكنيسة وأحداثها ومجامعها وانقساماتها.',
-  'من قايمة المراجع — يُدرج', None),
+  [('قسم تاريخ الكنيسة والآباء — كلية اللاهوت القبطية', 'https://coptictheo.org/')]),
 ]
 
 def rd(p):
@@ -44,13 +44,11 @@ def wr(p, t):
 tax = {'site': 'لوجوس',
        'note': 'أنواع اللاهوت المعتمدة في السلسلة (قايمة المراجع الكنسي، ٣١ ديسمبر ٢٠٢٦)',
        'core': [{'id': t, 'label': LABEL[t], 'hashtag': HASH[t],
-                 'definition': next(d for x, d, s, u in DEFS if x == t),
-                 'source': next(s for x, d, s, u in DEFS if x == t),
-                 'source_url': next(u for x, d, s, u in DEFS if x == t)} for t in CORE],
+                 'definition': next(d for x, d, srcs in DEFS if x == t),
+                 'sources': [{'label': a, 'url': b} for a, b in next(srcs for x, d, srcs in DEFS if x == t)]} for t in CORE],
        'extra': [{'id': t, 'label': LABEL[t], 'hashtag': HASH[t],
-                  'definition': next(d for x, d, s, u in DEFS if x == t),
-                  'source': next(s for x, d, s, u in DEFS if x == t),
-                  'source_url': next(u for x, d, s, u in DEFS if x == t)} for t in EXTRA],
+                  'definition': next(d for x, d, srcs in DEFS if x == t),
+                  'sources': [{'label': a, 'url': b} for a, b in next(srcs for x, d, srcs in DEFS if x == t)]} for t in EXTRA],
        'forbidden_until_source': FORBIDDEN,
        'editorial': {'id': 'تحريري', 'label': LABEL['تحريري']}}
 wr('issues/theology-types.json', json.dumps(tax, ensure_ascii=False, indent=1))
@@ -60,7 +58,7 @@ def rows(items):
     out = []
     for t in items:
         d = next(x for x in DEFS if x[0] == t)
-        src = ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (d[3], d[2])) if d[3] else ('<span class="pend">%s</span>' % d[2])
+        src = ' · '.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (u, a) for a, u in d[2])
         out.append('<div class="ty"><div class="th"><span class="nm">%s</span><span class="hs">%s</span></div>'
                    '<p>%s</p><div class="sr">المصدر: %s</div></div>' % (LABEL[t], HASH[t], d[1], src))
     return ''.join(out)
