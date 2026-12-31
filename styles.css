@@ -207,3 +207,5 @@ a.cta2{display:block;text-align:center;background:var(--violet);color:#fff;text-
 .tocbox li:last-child{border-bottom:none}
 .tocbox li b{color:var(--gold);font-family:'KufiAr',sans-serif;font-size:13px}
 .note{font-size:14px;color:var(--muted);line-height:1.8}
+
+.thchip{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}.thchip span{font-family:'KufiAr',sans-serif;font-size:11px;line-height:1.6;padding:3px 10px;border-radius:999px;background:rgba(75,63,207,.10);border:1px solid rgba(75,63,207,.30);color:#3B2FA8;white-space:nowrap}body.lg-dark .thchip span,body.lg-church .thchip span{background:rgba(216,166,58,.12);border-color:rgba(216,166,58,.38);color:#E9C877}@media print{.thchip span{border:.3mm solid #7A1F3B;color:#7A1F3B;background:#FBF4E4}}

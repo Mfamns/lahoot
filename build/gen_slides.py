@@ -39,9 +39,14 @@ for n, (si, s, chunk) in enumerate(slides):
     if s.get('het') and not [x for x in slides[:n] if x[0] == si]:
         body.append('<div class="rej"><span class="x">✕</span> مرفوض من العقيدة القبطية الأرثوذكسية</div>')
     body.extend(blk(b) for b in chunk)
+    tt = [x for x in THCLASS[8][si].split(',') if x]
+    chip = ('<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px">' +
+            ''.join('<span style="font-family:\'KufiAr\',sans-serif;font-size:11.5px;padding:3px 10px;border-radius:999px;'
+                    'background:rgba(216,166,58,.14);border:1px solid rgba(216,166,58,.45);color:#E9C877">%s</span>' % THLABEL[t]
+                    for t in tt) + '</div>')
     out.append('<section class="%s" id="sl%d" data-i="%d" data-seg="%d"><div class="sin"><div class="shd">'
-               '<span class="sn">%s</span><h2>%s</h2></div><div class="sbody">%s</div></div></section>'
-               % (cls, n, n, si, ar(n + 1), s['heading'], ''.join(body)))
+               '<span class="sn">%s</span><h2>%s</h2></div><div class="sbody">%s%s</div></div></section>'
+               % (cls, n, n, si, ar(n + 1), s['heading'], chip, ''.join(body)))
     opts.append('<option value="%d">%s — %s</option>' % (n, ar(n + 1), s['heading']))
 
 bar = ('<div class="bar" id="bar"><button id="pv" title="السابق">‹</button><button id="nx" title="التالي">›</button>'
