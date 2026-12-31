@@ -2,12 +2,18 @@
 """مولّد صفحات العدد الثامن من لُوجُوس."""
 import io, os, re, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import seg_a, seg_b, seg_c, seg_d, meta
+import seg_a, seg_b, seg_c, seg_d, seg_e, meta
 from theology import LABEL as THLABEL, CLASS as THCLASS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ISSUE = meta.ISSUE
 SEGS = seg_a.SEGS + seg_b.SEGS + seg_c.SEGS + seg_d.SEGS
+# قسم «ماذا يتغير» + نقاطه + المصطلحات بعد آخر موضوع عادي (قبل سؤال الشباب)
+_k = [i for i, x in enumerate(SEGS) if 'سُؤَالٌ مِنَ الشَّبَاب' in x['heading']][0]
+SEGS = SEGS[:_k] + seg_e.SEGS + SEGS[_k:]
+for _s in SEGS:
+    if _s['heading'] == 'آيَةُ العَدَدِ وَقَوْلٌ مِنَ الآبَاء':
+        _s['heading'] = 'قَوْلٌ مِنَ الآبَاءِ'
 
 for i, s in enumerate(SEGS):
     s['id'] = 's%d' % i
