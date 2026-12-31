@@ -46,7 +46,7 @@ for n, (si, s, chunk) in enumerate(slides):
 
 bar = ('<div class="bar" id="bar"><button id="pv" title="السابق">‹</button><button id="nx" title="التالي">›</button>'
        '<select id="hsel" aria-label="العناوين"><option>— العناوين —</option>%s</select>'
-       '<a class="sbtn2" href="issue-08.html">صفحة العدد</a><span id="cnt" class="cnt">١ / %s</span></div>' % (''.join(opts), ar(len(slides))))
+       '<span id="cnt" class="cnt">١ / %s</span></div>' % (''.join(opts), ar(len(slides))))
 
 fit = s07[s07.rfind('<script>'):]
 
