@@ -103,7 +103,8 @@ ih = read('issues.html')
 card = ('<a class="issue" href="issue-08.html">\n'
         ' <img src="assets/covers/cover-08.jpg" alt="غلاف %s">\n'
         ' <div><div class="t">%s — %s</div>\n'
-        ' <div class="s">%s · %d صفحة · %s</div></div></a>\n' % (ISSUE['number_ar'], ISSUE['number_ar'], ISSUE['title'], ISSUE['date_ar'], PAGES, ISSUE['deck']))
+        ' <div class="s">%s · %s صفحة · %s</div></div></a>\n' % (ISSUE['number_ar'], ISSUE['number_ar'], ISSUE['title'], ISSUE['date_ar'], ar(int(PAGES)), ISSUE['deck']))
+ih = re.sub(r'<a class="issue" href="issue-08.html">.*?</a>\n?', '', ih, flags=re.S)
 marker = '<a class="issue" href="issue-07.html">'
 assert marker in ih
 ih = ih.replace(marker, card + marker, 1)
@@ -112,6 +113,7 @@ write('issues.html', ih)
 # ---------- index.html ----------
 idx = read('index.html')
 idx = idx.replace('<a class="cta" href="issue-07.html">اقرأ آخر عدد</a>', '<a class="cta" href="issue-08.html">اقرأ آخر عدد</a>')
+idx = re.sub(r'<a class="issue" href="issue-08.html">.*?</a>\n?', '', idx, flags=re.S)
 marker2 = '<a class="issue" href="issue-07.html">'
 assert marker2 in idx
 idx = idx.replace(marker2, card + marker2, 1)
@@ -120,8 +122,9 @@ write('index.html', idx)
 # ---------- mojaz.html ----------
 mz = read('mojaz.html')
 mcard = ('<a class="issue" href="mojaz-08.html"><div><div class="t">%s — %s</div>'
-         '<div class="m">%s · %d صفحة</div><div class="b">افتح الموجز ←</div></div></a>\n'
-         % (ISSUE['number_ar'], ISSUE['title'], ISSUE['date_ar'], PAGES))
+         '<div class="m">%s · %s صفحة</div><div class="b">افتح الموجز ←</div></div></a>\n'
+         % (ISSUE['number_ar'], ISSUE['title'], ISSUE['date_ar'], ar(int(PAGES))))
+mz = re.sub(r'<a class="issue" href="mojaz-08.html">.*?</a>\n?', '', mz, flags=re.S)
 m = mz.find('<a class="issue" href="mojaz-03.html">')
 assert m > 0
 mz = mz[:m] + mcard + mz[m:]

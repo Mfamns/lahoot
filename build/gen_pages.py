@@ -126,8 +126,10 @@ m = m.replace('<p class="deck">قِرَاءَةٌ سَرِيعَةٌ فِي نِ
               '<p class="deck">قِرَاءَةٌ سَرِيعَةٌ فِي نِصْفِ دَقِيقَة، ثُمَّ مُلَخَّصُ العَدَد.</p>')
 # شيل أزرار الصوت (الصوت بيتسجل برة) + مشغّل الصوت
 m = re.sub(r'<div class="audiorow">.*?</div>\s*<audio[^>]*></audio>', '', m, flags=re.S)
+m = re.sub(r'<audio[^>]*id="plc"[^>]*>\s*</audio>', '', m)
+m = re.sub(r'<button[^>]*id="btn-creed"[^>]*>.*?</button>', '', m, flags=re.S)
 m = re.sub(r'<div class="t">[^<]*</div>', '<div class="t">%s — %s</div>' % (ISSUE['number_ar'], ISSUE['title']), m, count=1)
-m = re.sub(r'<div class="m">[^<]*</div>', '<div class="m">%s · %s صفحة</div>' % (ISSUE['date_ar'], PG), m, count=1)
+m = re.sub(r'<div class="m">[^<]*</div>', '<div class="m">%s · %s صفحة</div>' % (ISSUE['date_ar'], ar(int(PG))), m, count=1)
 m = re.sub(r'<p class="rd">.*?</p>', '<p class="rd">%s</p>' % meta.MOJAZ_QUICK, m, flags=re.S)
 m = re.sub(r'<p class="sm">.*?</p>', '<p class="sm">%s</p>' % meta.MOJAZ_SUMMARY, m, flags=re.S)
 write('mojaz-08.html', m)
