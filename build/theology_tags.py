@@ -82,8 +82,11 @@ h2.sect{font-family:'KufiAr',sans-serif;font-size:18px;color:var(--deep,#2B1B7A)
 .note{font-family:'KufiAr',sans-serif;font-size:12.5px;color:#6C5B48;line-height:1.9;background:#FBF4E4;border:1px solid #D8A63A;border-radius:12px;padding:10px 14px}
 </style></head><body><header class="top"><div class="bar"><img src="assets/logo-t.png" alt="لوجوس">
 <div class="nm">لُوجُوس<small>LOGOS</small></div><div class="tag">لاهوت وعقيدة بلغة الشباب</div></div>
-<nav class="tabs"><a href="index.html">الرئيسية</a><a href="articles.html">المقالات</a><a href="issues.html">الأعداد</a>
-<a href="mojaz.html">الموجز</a><a href="about.html">عن لوجوس</a></nav></header>
+<nav class="tabs"><a href="index.html" class="">الرئيسية</a><a href="articles.html" class="">المقالات</a>
+ <a href="issues.html" class="on">الأعداد</a><a href="mojaz.html">الموجز</a><a href="downloaded.html">المحمّلة</a><a href="about.html" class="">عن لوجوس</a></nav><div class="isselwrap"><select id="issel" aria-label="تبديل العدد"><option value="read-01.html">العَدَدُ الأَوَّلُ</option><option value="read-02.html">العَدَدُ الثَّانِي</option><option value="read-03.html">العَدَدُ الثَّالِثُ</option><option value="read-04.html">العَدَدُ الرَّابِعُ</option><option value="read-05.html">العَدَدُ الخَامِسُ</option><option value="read-06.html">العَدَدُ السَّادِسُ</option><option value="read-07.html">العَدَدُ السَّابِعُ</option><option value="read-08.html">العَدَدُ الثَّامِنُ</option></select>
+ <a class="sbtn" href="search.html">بحث</a>
+ <a class="sbtn" style="background:#0E9E88" href="topics.html">أقسام</a></div>
+</header>
 <main class="wrap"><div class="hero"><span class="kick">تصنيف</span><h1>أنواع اللاهوت في لُوجُوس</h1>
 <p class="deck">كل موضوع في كل عدد بياخد نوعه: النوع الأساسي اللي بيتكلم فيه، وأكتر من نوع لو الموضوع فعلًا فيهم. والأنواع دي ثابتة على السلسلة كلها.</p></div>
 <h2 class="sect">الأنواع الأساسية (٨)</h2>__CORE__
@@ -96,9 +99,13 @@ h2.sect{font-family:'KufiAr',sans-serif;font-size:18px;color:var(--deep,#2B1B7A)
 <p class="note">الجدول الكامل لكل موضوع في الأعداد ١–٨: <a href="issues/theology-map.csv">theology-map.csv</a></p>
 <p class="back"><a href="issues.html">→ كل الأعداد</a></p></main>
 <footer class="end"><div class="wrap">لُوجُوس — نَشْرَةٌ لَاهُوتِيَّةٌ عَقَائِدِيَّةٌ لِلشَّبَابِ<br>مينا فرج · ٢٠٢٦</div></footer>
+<script>(function(){var s=document.getElementById('issel');if(!s)return;s.onchange=function(){if(s.value)location.href=s.value;};})();</script>
 </body></html>"""
 page = page.replace('__CORE__', rows(CORE)).replace('__EXTRA__', rows(EXTRA))
-wr('issues/theology-types.html', page)
+wr('theology.html', page)
+if os.path.exists(os.path.join(ROOT,'issues/theology-types.html')):
+    os.remove(os.path.join(ROOT,'issues/theology-types.html'))
+    print('removed issues/theology-types.html')
 
 # ---------- index.json + tags + search ----------
 d = json.loads(rd('issues/index.json'))
