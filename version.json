@@ -1,8 +1,8 @@
 {
- "version": "1.90",
- "build": 90,
- "updated_at": "2026-12-30T02:56:00",
- "updated_ar": "٣٠ ديسمبر ٢٠٢٦ · ٢:٥٦ ص",
+ "version": "1.91",
+ "build": 91,
+ "updated_at": "2026-12-31T15:05:00",
+ "updated_ar": "٣١ ديسمبر ٢٠٢٦ · ٣:٠٥ م",
  "name": "لُوجُوس — LOGOS",
  "issues": [
   {
@@ -32,6 +32,10 @@
   {
    "issue": 7,
    "pdf_viewer_url": "pdf-07.html"
+  },
+  {
+   "issue": 8,
+   "pdf_viewer_url": "pdf-08.html"
   }
  ]
 }
