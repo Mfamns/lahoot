@@ -334,7 +334,8 @@
         if (!it) return;
         var s2 = it.duration_seconds || 0, mm = Math.floor(s2 / 60), ss = Math.round(s2 % 60);
         var ar = function (v) { return String(v).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[c]; }); };
-        deck.textContent = (it.date || '') + ' · ' + ar(it.pages) + ' صفحة · ' + ar(mm) + ':' + (ss < 10 ? '٠' : '') + ar(ss) + ' دقيقة';
+        var dur = s2 ? (' · ' + ar(mm) + ':' + (ss < 10 ? '٠' : '') + ar(ss) + ' دقيقة') : '';
+        deck.textContent = (it.date || '') + ' · ' + ar(it.pages) + ' صفحة' + dur;
       }).catch(function () {});
     })();
 
