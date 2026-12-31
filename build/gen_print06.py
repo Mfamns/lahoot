@@ -15,8 +15,7 @@ for i,(sid,inner) in enumerate(blocks):
     flow.append('<div class="secmark" data-sec="%d"></div><h2 class="">%s</h2>%s'%(i,head,rest))
 flow=''.join(flow)
 prefix=P7[:P7.find('<div class="pg cover">')]
-if '.thchip{' not in prefix:
-    prefix=prefix.replace('</style>','.thchip{display:inline-block;font-size:8.5pt;border:1px solid #C9A227;border-radius:9pt;padding:1pt 7pt;margin:0 0 6pt 5pt;color:#7a5c00;font-weight:700}\n</style>',1)
+prefix=prefix.replace('</style>','.thchip{display:flex;flex-wrap:wrap;gap:5pt;margin:2pt 0 8pt}.thchip span{font-size:8.5pt;padding:1pt 8pt;border-radius:9pt;border:.3mm solid #7A1F3B;color:#7A1F3B;background:#FBF4E4;white-space:nowrap}\n</style>',1)
 cover=('<div class="pg cover"><div class="frame"></div><div class="mid"><img class="logo" src="assets/logo-t.png" alt="لوجوس">'
  '<div class="nm">لُوجُوس<small>LOGOS</small></div><div class="num">%s</div><h1>%s</h1><div class="deck">%s</div>'
  '<div class="rule"></div><div class="date">%s</div></div><div class="foot">نَشْرَةٌ لَاهُوتِيَّةٌ عَقَائِدِيَّةٌ لِلشَّبَابِ · مِينَا فَرَج · ٢٠٢٦</div></div>\n')%(NUM,TITLE,DECK,DATE)
