@@ -15,7 +15,7 @@ def wr(p, t): io.open(os.path.join(ROOT, p), 'w', encoding='utf-8').write(t)
 
 def player_html(n, mp3):
     tpl = rd('read-%02d.html' % TPL_ISSUE)
-    m = re.search(r'<div class="player" id="pl">.*?</div>', tpl, re.S)
+    m = re.search(r'<div class="player" id="pl">.*?<input id="seek"[^>]*></div>', tpl, re.S)
     blk = m.group(0)
     blk = re.sub(r'src="assets/issues/logos-\d\d[^"]*"', 'src="%s?v=1"' % mp3, blk)
     return blk
