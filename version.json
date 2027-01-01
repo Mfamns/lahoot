@@ -1,6 +1,6 @@
 {
- "version": "1.97",
- "build": 97,
+ "version": "1.91",
+ "build": 91,
  "updated_at": "2026-12-31T15:05:00",
  "updated_ar": "٣١ ديسمبر ٢٠٢٦ · ٣:٠٥ م",
  "name": "لُوجُوس — LOGOS",
@@ -36,6 +36,10 @@
   {
    "issue": 8,
    "pdf_viewer_url": "pdf-08.html"
+  },
+  {
+   "issue": 9,
+   "pdf_viewer_url": "pdf-09.html"
   }
  ]
 }
