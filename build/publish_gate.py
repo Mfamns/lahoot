@@ -91,6 +91,31 @@ def check_articles():
             bad.append('٥) المقال %s مش في search-index.json' % a)
     return bad
 
+
+def check_artsel():
+    bad = []
+    if not ex('articles/index.json'):
+        return ['٦) articles/index.json مش موجود']
+    if not ex('assets/artsel.js'):
+        bad.append('٦) assets/artsel.js مش موجود')
+    arts = json.loads(rd('articles/index.json')).get('articles', [])
+    pages = ['articles.html'] + [a['page'] for a in arts]
+    for p in pages:
+        if not ex(p):
+            bad.append('٦) صفحة مقال ناقصة: %s' % p); continue
+        s = rd(p)
+        m = re.search(r'<select id="artsel".*?</select>', s, re.S)
+        if not m:
+            bad.append('٦) %s مفيهوش قائمة المقالات (artsel)' % p); continue
+        vals = set(re.findall(r'<option value="([^"]+)"', m.group(0)))
+        want = set(a['page'] for a in arts)
+        miss = want - vals
+        if miss:
+            bad.append('٦) %s ناقصه مقالات في القائمة: %s' % (p, ','.join(sorted(miss))))
+        if 'assets/artsel.js' not in s:
+            bad.append('٦) %s مفيهوش سكربت artsel.js' % p)
+    return bad
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     live = '--local' not in sys.argv
@@ -104,7 +129,7 @@ def main():
         bad += check_issue(int(args[0]), live)
     else:
         print('استخدم رقم العدد أو --all'); sys.exit(2)
-    bad += check_manifest() + check_articles()
+    bad += check_manifest() + check_articles() + check_artsel()
     if bad:
         print('⛔ البوّابة رفضت النشر — %d سبب:' % len(bad))
         for b in bad: print('   -', b)
