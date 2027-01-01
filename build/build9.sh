@@ -49,4 +49,5 @@ PY
 python3 build/update_site9.py >/dev/null
 python3 build/theology_tags.py >/dev/null
 python3 build/issue_types.py >/dev/null
+python3 build/fix_issel.py
 echo BUILD9_OK
