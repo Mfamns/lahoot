@@ -188,12 +188,12 @@ figure.pull figcaption{margin-top:8px;font-family:'KufiAr',sans-serif;font-size:
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 58% 64% at 50% 50%,rgba(251,250,246,.94) 0%,rgba(251,250,246,.86) 54%,rgba(251,250,246,0) 82%)}
 body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;
-  background-image:url(assets/images/wm-seal.png?v=117);
+  background-image:url(assets/images/wm-seal.png?v=118);
   background-repeat:no-repeat;background-position:center 46%;
-  background-size:contain;opacity:.22;filter:saturate(1.5) contrast(1.08) brightness(1.02)}
+  background-size:contain;opacity:.20;mix-blend-mode:multiply;filter:saturate(1.7) contrast(1.05)}
 @media (max-width:640px){
   body::before{background:radial-gradient(ellipse 84% 60% at 50% 44%,rgba(251,250,246,.90) 0%,rgba(251,250,246,.74) 64%,rgba(251,250,246,0) 94%)}
-  body::after{background-size:contain;background-position:center 34%;opacity:.17}
+  body::after{background-size:contain;background-position:center 34%;opacity:.15}
 }
 .wrap,header.top,footer.end{position:relative;z-index:2}
 body.deck::after{opacity:.62;z-index:4}
