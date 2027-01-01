@@ -132,8 +132,8 @@ write('mojaz.html', mz)
 
 # ---------- version.json ----------
 v = json.loads(read('version.json'))
-v['version'] = '1.91'
-v['build'] = 91
+v['build'] = int(v.get('build', 0)) + 1
+v['version'] = '1.%d' % v['build']
 v['updated_at'] = '2026-12-31T15:05:00'
 v['updated_ar'] = '٣١ ديسمبر ٢٠٢٦ · ٣:٠٥ م'
 v['issues'] = [x for x in v['issues'] if x['issue'] != 9] + [{'issue': 9, 'pdf_viewer_url': 'pdf-09.html'}]
@@ -142,7 +142,8 @@ write('version.json', json.dumps(v, ensure_ascii=False, indent=1))
 
 # ---------- sw.js ----------
 sw = read('sw.js')
-sw = re.sub(r"const C='logos-v\d+';", "const C='logos-v43';", sw)
+_m = re.search(r"const C='logos-v(\d+)';", sw)
+sw = re.sub(r"const C='logos-v\d+';", "const C='logos-v%d';" % (int(_m.group(1)) + 1 if _m else 1), sw)
 add = ",'issue-09.html','read-09.html','slides-09.html','pdf-09.html','assets/covers/cover-09.jpg','assets/issues/logos-09.pdf','issues/issue-09-script.txt'"
 sw = sw.replace("'issues/issue-07-sync.json']", "'issues/issue-07-sync.json'" + add + "]")
 write('sw.js', sw)
