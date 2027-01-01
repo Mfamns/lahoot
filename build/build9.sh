@@ -50,4 +50,6 @@ python3 build/update_site9.py >/dev/null
 python3 build/theology_tags.py >/dev/null
 python3 build/issue_types.py >/dev/null
 python3 build/fix_issel.py
+# بوّابة النشر: صوت + سينك + القائمة المنسدلة + فهرس المقالات (بلا --local بعد الرفع)
+python3 build/publish_gate.py 9 --local
 echo BUILD9_OK

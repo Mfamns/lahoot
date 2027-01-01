@@ -1,0 +1,116 @@
+# -*- coding: utf-8 -*-
+"""بوّابة النشر لِلُوجُوس.
+
+قواعد البوّابة (أي واحدة تفشل = العدد ماينشرش، والسبب يطبع بالاسم):
+  ١) الصوت: issues/index.json فيه audio_url للعدد، والملف موجود محليًا، وحجمه > ٠.
+  ٢) الصوت لايف: الرابط بيرجع 200 على mfamns.github.io (بعد النشر؛ في وضع --local بينتخطّى).
+  ٣) السينك: issues/issue-XX-sync.json موجود وفيه كلمات (بيانات تزامن الكلمة/الصفحة).
+  ٤) القائمة المنسدلة: كل عدد في index.json له اختيار في issel على كل صفحة فيها id="issel"،
+     و assets/issel.js موجود (القائمة بتتبني منه).
+  ٥) فهرس المقالات: كل مقال article-*.html له كارت في articles.html ومدخل في search-index.json.
+
+الاستخدام:
+  python3 build/publish_gate.py 9            # فحص عدد واحد + الفحوص العامة
+  python3 build/publish_gate.py --all        # كل الأعداد + الفحوص العامة
+  python3 build/publish_gate.py 9 --local    # من غير فحص اللايف (قبل الرفع)
+"""
+import io, json, os, re, subprocess, sys
+
+ROOT = '/tmp/lahoot'
+LIVE = 'https://mfamns.github.io/lahoot/'
+
+def rd(p): return io.open(os.path.join(ROOT, p), encoding='utf-8').read()
+def ex(p): return os.path.exists(os.path.join(ROOT, p))
+
+def check_issue(n, live=True):
+    bad = []
+    d = json.loads(rd('issues/index.json'))
+    it = next((x for x in d['issues'] if x['issue'] == n), None)
+    if it is None:
+        return ['٤) العدد %d مش موجود في issues/index.json' % n]
+    au = it.get('audio_url') or ''
+    if not au:
+        bad.append('١) مفيش audio_url للعدد %d في issues/index.json' % n)
+    elif not ex(au):
+        bad.append('١) ملف الصوت مش موجود: %s' % au)
+    elif os.path.getsize(os.path.join(ROOT, au)) < 100000:
+        bad.append('١) ملف الصوت صغير/تالف: %s' % au)
+    if au and live:
+        code = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', LIVE + au],
+                              capture_output=True, text=True).stdout.strip()
+        if code != '200':
+            bad.append('٢) الصوت مش لايف (%s): %s' % (code, au))
+    sync = 'issues/issue-%02d-sync.json' % n
+    if not ex(sync):
+        bad.append('٣) مفيش سينك: %s' % sync)
+    else:
+        try:
+            s = json.loads(rd(sync))
+            segs = s.get('segments') if isinstance(s, dict) else s
+            nw = 0
+            if isinstance(segs, list):
+                for seg in segs:
+                    if isinstance(seg, dict):
+                        nw += len(seg.get('words') or seg.get('w') or [])
+            if not segs or nw == 0:
+                bad.append('٣) السينك فاضي (مفيش كلمات): %s' % sync)
+        except Exception as e:
+            bad.append('٣) السينك مش صالح: %s (%s)' % (sync, e))
+    return bad
+
+def check_manifest():
+    bad = []
+    d = json.loads(rd('issues/index.json'))
+    if not ex('assets/issel.js'):
+        bad.append('٤) assets/issel.js مش موجود')
+    pages = [p for p in os.listdir(ROOT) if p.endswith('.html') and 'id="issel"' in rd(p)]
+    for p in pages:
+        s = rd(p)
+        m = re.search(r'<select id="issel".*?</select>', s, re.S)
+        if not m:
+            bad.append('٤) %s فيه id="issel" بلا select' % p); continue
+        vals = set(re.findall(r'<option value="([^"]+)"', m.group(0)))
+        want = set((x.get('text_url') or 'read-%02d.html' % x['issue']) for x in d['issues'])
+        missing = want - vals
+        if missing:
+            bad.append('٤) %s ناقصه أعداد في القائمة: %s' % (p, ','.join(sorted(missing))))
+        if 'assets/issel.js' not in s:
+            bad.append('٤) %s مفيهوش سكربت issel.js' % p)
+    return bad
+
+def check_articles():
+    bad = []
+    arts = sorted(p for p in os.listdir(ROOT) if re.match(r'article-.+\.html$', p))
+    cards = rd('articles.html')
+    idx = json.loads(rd('search-index.json'))
+    pages = set(r.get('page') for r in idx if r.get('page'))
+    for a in arts:
+        if 'href="%s"' % a not in cards:
+            bad.append('٥) المقال %s مش في articles.html' % a)
+        if a not in pages:
+            bad.append('٥) المقال %s مش في search-index.json' % a)
+    return bad
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    live = '--local' not in sys.argv
+    bad = []
+    if '--all' in sys.argv:
+        d = json.loads(rd('issues/index.json'))
+        for it in d['issues']:
+            for b in check_issue(it['issue'], live):
+                bad.append(b)
+    elif args:
+        bad += check_issue(int(args[0]), live)
+    else:
+        print('استخدم رقم العدد أو --all'); sys.exit(2)
+    bad += check_manifest() + check_articles()
+    if bad:
+        print('⛔ البوّابة رفضت النشر — %d سبب:' % len(bad))
+        for b in bad: print('   -', b)
+        sys.exit(1)
+    print('✅ البوّابة عدّت: الصوت + السينك + القائمة المنسدلة + فهرس المقالات سليمين.')
+    sys.exit(0)
+
+if __name__ == '__main__':
+    main()
