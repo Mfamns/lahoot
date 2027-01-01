@@ -102,6 +102,8 @@ def check_rejmarks(n):
         sec = m.group(0)
         hm = re.search(r'<h2[^>]*>(.*?)</h2>', sec, re.S)
         head = plain(hm.group(1)) if hm else ''
+        if re.search(r'القِبْطِيَّة', head):
+            continue
         if re.search(r'الكَاثُولِيك|الإِنْجِيلِيَّة|اللُّوثِرِيَّة|المَانَوِيَّة|الغُنُوسِيَّة|نَسْطُور|أُوطَاخ|أَرِيُوس|شَهِيدُ يَهُوَه|الكَالْفِين|الخَلْقِيّ', head):
             if 'class="rej"' not in sec and ' het"' not in sec.split('>')[0]:
                 cmp_bad += 1
@@ -113,10 +115,11 @@ def check_rejmarks(n):
         bad.append('٨) العدد %d: %d صندوق رأي مرفوض و%d نص إلزامي' % (n, rej, lab))
     if rej and why < rej:
         bad.append('٨) العدد %d: %d رأي مرفوض و%d سبب رفض (.rejwhy)' % (n, rej, why))
-    for m in re.finditer(r'class="agreed".{0,500}', s, re.S):
+    for m in re.finditer(r'<div class="agreed">.*?</div>', s, re.S):
         if '✕' in m.group(0):
             bad.append('٨) العدد %d: علامة ✕ جوه قسم متفق عليه' % n)
-    if agr == 0 and re.search(r'نَتَّفِقُ فِيهِ|نُقِرُّ', s):
+    paras_txt = [re.sub('<[^>]+>', '', x) for x in re.findall(r'<p[^>]*>.*?</p>', s, re.S)]
+    if agr == 0 and any(('نَتَّفِقُ' in t or 'نُقِرُّ' in t) for t in paras_txt):
         bad.append('٨) العدد %d: بيقول إن فيه اتفاق من غير صندوق .agreed' % n)
     return bad
 

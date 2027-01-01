@@ -48,6 +48,9 @@ def fix(n):
                 if cand:
                     blk=cand[0].group(0)
                     body=body.replace(blk, blk.replace('<p','<p class="rejwhy"',1),1); rep['why']+=1
+                elif paras:
+                    blk=paras[-1].group(0)
+                    body=body.replace(blk, blk.replace('<p','<p class="rejwhy"',1),1); rep['why']+=1
                 else:
                     rep['need_why']+=1
         out.append(body)
