@@ -10,6 +10,9 @@
   ٥) فهرس المقالات: كل مقال article-*.html له كارت في articles.html ومدخل في search-index.json.
   ٧) كليب تيك توك: أي عدد له صوت لازم يكون له كليب عمودي assets/tiktok/logos-XX-tiktok.mp4
      بين ٣٠ و٦٠ ثانية، و video_ready = true و clip_url في index.json، ولايف 200 بعد النشر.
+  ٨) علامات الرأي المرفوض (docs/theology-rules.md): كل قسم مخالف في الملحق المقارن لازم يكون
+     class="seg het" وفيه .rej بالنص «مرفوض من العقيدة القبطية الأرثوذكسية» و .rejwhy بالسبب،
+     وكل قسم متفق عليه لازم يذكر الاتفاقية وسنتها ومفيهوش ✕.
 
 الاستخدام:
   python3 build/publish_gate.py 9            # فحص عدد واحد + الفحوص العامة
@@ -60,6 +63,7 @@ def check_issue(n, live=True):
                                       capture_output=True, text=True).stdout.strip()
                 if code != '200':
                     bad.append('٧) الكليب مش لايف (%s): %s' % (code, clip))
+    bad += check_rejmarks(n)
     sync = 'issues/issue-%02d-sync.json' % n
     if not ex(sync):
         bad.append('٣) مفيش سينك: %s' % sync)
@@ -76,6 +80,41 @@ def check_issue(n, live=True):
                 bad.append('٣) السينك فاضي (مفيش كلمات): %s' % sync)
         except Exception as e:
             bad.append('٣) السينك مش صالح: %s (%s)' % (sync, e))
+    return bad
+
+def check_rejmarks(n):
+    """٨) علامات الرأي المرفوض: قواعد docs/theology-rules.md مطبّقة على صفحة قراءة العدد."""
+    bad = []
+    f = 'read-%02d.html' % n
+    if not ex(f):
+        return ['٨) صفحة القراءة مش موجودة: %s' % f]
+    s = rd(f)
+    het = len(re.findall(r'class="seg het"', s))
+    rej = len(re.findall(r'class="rej"', s))
+    why = len(re.findall(r'class="rejwhy"', s))
+    lab = s.count('مرفوض من العقيدة القبطية الأرثوذكسية')
+    # الملحق المقارن: أقسام فيها «رَأْي» أو كنائس مخالفة لازم تتعلّم
+    heads = re.findall(r'<h2[^>]*>(.*?)</h2>', s, re.S)
+    plain = [re.sub('<[^>]+>', '', h) for h in heads]
+    cmp_heads = [h for h in plain if re.search(r'الكَاثُولِيك|الإِنْجِيلِيَّة|اللُّوثِرِيَّة|المَانَوِيَّة|الغُنُوسِيَّة|نَسْطُور|أُوطَاخ|أَرِيُوس|شَهِيدُ يَهُوَه|الخَلْقِيّ', h)]
+    if cmp_heads and het == 0:
+        bad.append('٨) العدد %d فيه %d قسم مقارن من غير أي تعليم مرفوض (class="seg het")' % (n, len(cmp_heads)))
+    if het and not rej:
+        bad.append('٨) العدد %d فيه أقسام مخالفة من غير صندوق .rej' % n)
+    if het and lab < het:
+        bad.append('٨) العدد %d: النص «مرفوض من العقيدة القبطية الأرثوذكسية» موجود %d مرة والأقسام المخالفة %d' % (n, lab, het))
+    if rej and why < rej:
+        bad.append('٨) العدد %d: %d رأي مرفوض و%s سبب رفض (.rejwhy)' % (n, rej, why))
+    # ممنوع ✕ على المتفق عليه
+    for m in re.finditer(r'class="agreed".{0,400}', s, re.S):
+        if '✕' in m.group(0):
+            bad.append('٨) العدد %d: علامة ✕ جوه قسم متفق عليه' % n)
+    cath = [h for h in plain if 'كَاثُولِيك' in h]
+    if cath and re.search(r'١٩٨٨|1988|اتِّفَاقِيَّة', s) is None:
+        bad.append('٨) العدد %d: بيقارن مع الكاثوليك ومفيش ذكر صريح لاتفاقية ١٩٨٨' % n)
+    agreed = len(re.findall(r'class="agreed"', s))
+    if cath and agreed == 0:
+        bad.append('٨) العدد %d: قسم كاثوليكي من غير تمييز المتفق عليه (.agreed)' % n)
     return bad
 
 def check_manifest():
