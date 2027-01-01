@@ -8,6 +8,8 @@
   ٤) القائمة المنسدلة: كل عدد في index.json له اختيار في issel على كل صفحة فيها id="issel"،
      و assets/issel.js موجود (القائمة بتتبني منه).
   ٥) فهرس المقالات: كل مقال article-*.html له كارت في articles.html ومدخل في search-index.json.
+  ٧) كليب تيك توك: أي عدد له صوت لازم يكون له كليب عمودي assets/tiktok/logos-XX-tiktok.mp4
+     بين ٣٠ و٦٠ ثانية، و video_ready = true و clip_url في index.json، ولايف 200 بعد النشر.
 
 الاستخدام:
   python3 build/publish_gate.py 9            # فحص عدد واحد + الفحوص العامة
@@ -40,6 +42,24 @@ def check_issue(n, live=True):
                               capture_output=True, text=True).stdout.strip()
         if code != '200':
             bad.append('٢) الصوت مش لايف (%s): %s' % (code, au))
+    # ٧) كليب تيك توك (٩:١٦، ٣٠–٦٠ ثانية) — شرط لأي عدد له صوت
+    if au:
+        clip = it.get('clip_url') or 'assets/tiktok/logos-%02d-tiktok.mp4' % n
+        if not ex(clip):
+            bad.append('٧) مفيش كليب تيك توك للعدد %d: %s' % (n, clip))
+        else:
+            if os.path.getsize(os.path.join(ROOT, clip)) < 200000:
+                bad.append('٧) الكليب صغير/تالف: %s' % clip)
+            secs = it.get('clip_seconds') or 0
+            if not (30 <= float(secs) <= 60):
+                bad.append('٧) مدة الكليب %s ثانية (المطلوب ٣٠–٦٠)' % secs)
+            if not it.get('video_ready'):
+                bad.append('٧) video_ready مش true للعدد %d' % n)
+            if live:
+                code = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', LIVE + clip],
+                                      capture_output=True, text=True).stdout.strip()
+                if code != '200':
+                    bad.append('٧) الكليب مش لايف (%s): %s' % (code, clip))
     sync = 'issues/issue-%02d-sync.json' % n
     if not ex(sync):
         bad.append('٣) مفيش سينك: %s' % sync)
