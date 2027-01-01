@@ -36,8 +36,9 @@ function render(term){
    }
  });
  out.innerHTML=hits.length?hits.map(h=>{
-  const u='read-'+String(h.r.issue).padStart(2,'0')+'.html#s'+h.r.seg;
-  return '<a class="card" href="'+u+'"><div class="meta"><b>العدد '+AR(h.r.issue)+'</b></div>'+
+  const u=h.r.page?h.r.page:('read-'+String(h.r.issue).padStart(2,'0')+'.html#s'+h.r.seg);
+  const lab=h.r.page?'مقال':'العدد '+AR(h.r.issue);
+  return '<a class="card" href="'+u+'"><div class="meta"><b>'+lab+'</b></div>'+
    '<h2>'+h.r.heading+'</h2><p>'+h.snip+'</p></a>';
  }).join(''):'<p class="note">مفيش نتايج.</p>';
 }
