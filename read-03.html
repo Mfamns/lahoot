@@ -115,7 +115,7 @@ AU.addEventListener('timeupdate',()=>{
     while(lo<=hi){const m=(lo+hi)>>1; if(t<ws[m].s)hi=m-1; else if(t>=ws[m].e)lo=m+1; else {w=m;break;}}
     if(w!==curW){ const sec=document.getElementById('s'+s);
       document.querySelectorAll('.w.cur').forEach(function(o){o.classList.remove('cur');});
-      if(w>=0&&sec){const sp=sec.querySelector('.w[data-w="'+w+'"]'); if(sp)sp.classList.add('cur');}
+      if(w>=0&&sec){const WW=[].filter.call(sec.querySelectorAll('.w'),function(x){return x.textContent.trim()}); const sp=WW[w]; if(sp)sp.classList.add('cur');}
       curW=w; }
   }
 });
@@ -123,6 +123,7 @@ AU.addEventListener('timeupdate',()=>{
 // ---- شريط القراءة: عناوين/سرعة/حجم/ثيم ----
 (function(){
  const SB=document.getElementById('setbtn'),SH=document.getElementById('setsheet');
+ if(!SB||!SH)return;
  const nav=document.getElementById('segnav'),SP=document.getElementById('spd'),
   FUP=document.getElementById('fup'),FDN=document.getElementById('fdn'),THM=document.getElementById('thm');
  const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
