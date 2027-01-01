@@ -1,55 +1,65 @@
 # -*- coding: utf-8 -*-
-"""يضيف علامات الرأي المرفوض (docs/theology-rules.md) على صفحات القراءة.
-مش بيكتب نص عقيدي جديد: بيحط الإطار والنص الإلزامي حوالين الكلام الموجود.
-الاستخدام: python3 build/apply_rejmarks.py 1 2 3 ...  |  --all
+"""علامات الرأي المرفوض (docs/theology-rules.md) على صفحات القراءة — نسخة ٢ (بتفهم تقسيم الكلمات في spans).
+مش بيألّف نص عقيدي: بيحط الإطار والنص الإلزامي حوالين الكلام الموجود، وأي سبب مش موجود بيتبلّغ عنه.
+الاستخدام: python3 build/apply_rejmarks.py --all
 """
 import io, os, re, sys
 ROOT='/tmp/lahoot'
 LABEL='<div class="rej"><span class="rejx">✕</span>مرفوض من العقيدة القبطية الأرثوذكسية</div>'
-AGREE='<div class="agreed"><span class="okx">✓</span>متفق عليه — الكنيسة القبطية الأرثوذكسية تقرّ بهذا التعليم نفسه</div>'
-AGREE88='<div class="agreed"><span class="okx">✓</span>متفق عليه — اتِّفَاقِيَّةُ ١٩٨٨ بَيْنَ الكَنِيسَةِ القِبْطِيَّةِ الأُرْثُوذُكْسِيَّةِ وَالكَنِيسَةِ الكَاثُولِيكِيَّة</div>'
+def AGREE(with88):
+    y=' — اتِّفَاقِيَّةُ ١٩٨٨ بَيْنَ الكَنِيسَةِ القِبْطِيَّةِ الأُرْثُوذُكْسِيَّةِ وَالكَاثُولِيكِيَّة' if with88 else ''
+    return '<div class="agreed"><span class="okx">✓</span>متفق عليه%s</div>'%y
 def rd(p): return io.open(os.path.join(ROOT,p),encoding='utf-8').read()
 def wr(p,s): io.open(os.path.join(ROOT,p),'w',encoding='utf-8').write(s)
+def plain(h): return re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',h))
 
 def fix(n):
-    f='read-%02d.html'%n; s=rd(f); before=s
-    added=0
-    # ١) أقسام het من غير صندوق .rej
-    def add_box(m):
-        nonlocal added
-        sec=m.group(0)
-        if 'class="rej"' in sec: return sec
-        hm=re.search(r'(</h2>)', sec)
-        if not hm: return sec
-        added+=1
-        return sec[:hm.end()]+LABEL+sec[hm.end():]
-    s=re.sub(r'<section class="seg het".*?</section>', add_box, s, flags=re.S)
-    # ٢) رأي مرفوض ومتفق عليه جوه نفس القسم (صيغة ٠٩)
-    def split_box(m):
-        nonlocal added
-        sec=m.group(0); out=sec
-        if 'وَمَا نَخْتَلِفُ فِيهِ' in out and 'class="rej"' not in out:
-            i=out.find('وَمَا نَخْتَلِفُ فِيهِ')
-            j=out.rfind('<p', 0, i)
-            if j>0:
-                out=out[:j]+LABEL+out[j:]
-                k=out.find('<p', out.find('وَمَا نَخْتَلِفُ فِيهِ')-400)
-                if k>0:
-                    out=out[:k]+out[k:].replace('<p','<p class="rejwhy"',1)
-                added+=1
-        if 'وَمَا نَتَّفِقُ فِيهِ' in out and 'class="agreed"' not in out:
-            i=out.find('وَمَا نَتَّفِقُ فِيهِ')
-            j=out.rfind('<p', 0, i)
-            if j>0:
-                box=AGREE88 if ('كَاثُولِيك' in out and '١٩٨٨' not in out) else AGREE
-                out=out[:j]+box+out[j:]; added+=1
-        return out
-    s=re.sub(r'<section class="seg(?: het)?".*?</section>', split_box, s, flags=re.S)
-    if s!=before: wr(f,s)
-    return added
+    f='read-%02d.html'%n; s=rd(f); rep={'rej':0,'agreed':0,'why':0,'need_why':0}
+    out=[]; pos=0
+    for m in re.finditer(r'<section class="seg( het)?"[^>]*>.*?</section>', s, re.S):
+        out.append(s[pos:m.start()]); sec=m.group(0); pos=m.end()
+        is_het=bool(m.group(1)); body=sec
+        cath = 'كَاثُولِيك' in plain(sec)
+        # نص المتفق/المختلف جوه باراجرافات
+        paras=list(re.finditer(r'<p[^>]*>.*?</p>', body, re.S))
+        def ptext(p): return plain(p.group(0))
+        agree_p=[p for p in paras if 'نَتَّفِقُ' in ptext(p)]
+        diff_p =[p for p in paras if 'نَخْتَلِفُ' in ptext(p)]
+        for p in diff_p:
+            if 'class="rej"' not in body[:p.start()]:
+                body=body[:p.start()]+LABEL+body[p.start():]; rep['rej']+=1
+            blk=p.group(0)
+            if 'rejwhy' not in blk:
+                nb=blk.replace('<p','<p class="rejwhy"',1)
+                body=body.replace(blk,nb,1); rep['why']+=1
+            break
+        for p in agree_p:
+            if 'class="agreed"' not in body[:p.start()]:
+                body=body[:p.start()]+AGREE(cath)+body[p.start():]; rep['agreed']+=1
+            break
+        if is_het:
+            if 'class="rej"' not in body:
+                hm=re.search(r'</h2>', body)
+                if hm:
+                    body=body[:hm.end()]+LABEL+body[hm.end():]; rep['rej']+=1
+            if 'rejwhy' not in body:
+                # السبب غالبًا في باراجراف فيه «نَرْفُض» أو «سَبَبُ» أو «لِمَاذَا»
+                cand=[p for p in paras if re.search(r'نَرْفُض|سَبَبُ الرَّفْض|لِمَاذَا نَرْفُض|وَنَحْنُ نَقُول', ptext(p))]
+                if cand:
+                    blk=cand[0].group(0)
+                    body=body.replace(blk, blk.replace('<p','<p class="rejwhy"',1),1); rep['why']+=1
+                else:
+                    rep['need_why']+=1
+        out.append(body)
+    out.append(s[pos:]); ns=''.join(out)
+    if ns!=s: wr(f,ns)
+    return rep
 
 if __name__=='__main__':
     args=sys.argv[1:]
     ns=list(range(1,10)) if (not args or args[0]=='--all') else [int(a) for a in args]
+    tot={'rej':0,'agreed':0,'why':0,'need_why':0}
     for n in ns:
-        print(n, 'أقسام اتظبطت:', fix(n))
+        r=fix(n); print(n, r)
+        for k in tot: tot[k]+=r[k]
+    print('TOTAL', tot)

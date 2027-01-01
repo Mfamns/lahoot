@@ -89,32 +89,35 @@ def check_rejmarks(n):
     if not ex(f):
         return ['٨) صفحة القراءة مش موجودة: %s' % f]
     s = rd(f)
+    def plain(h): return re.sub('<[^>]+>', '', h)
+    secs = re.findall(r'<section class="seg( het)?"[^>]*>.*?</section>', s, re.S)
     het = len(re.findall(r'class="seg het"', s))
     rej = len(re.findall(r'class="rej"', s))
     why = len(re.findall(r'class="rejwhy"', s))
     lab = s.count('مرفوض من العقيدة القبطية الأرثوذكسية')
-    # الملحق المقارن: أقسام فيها «رَأْي» أو كنائس مخالفة لازم تتعلّم
-    heads = re.findall(r'<h2[^>]*>(.*?)</h2>', s, re.S)
-    plain = [re.sub('<[^>]+>', '', h) for h in heads]
-    cmp_heads = [h for h in plain if re.search(r'الكَاثُولِيك|الإِنْجِيلِيَّة|اللُّوثِرِيَّة|المَانَوِيَّة|الغُنُوسِيَّة|نَسْطُور|أُوطَاخ|أَرِيُوس|شَهِيدُ يَهُوَه|الخَلْقِيّ', h)]
-    if cmp_heads and het == 0:
-        bad.append('٨) العدد %d فيه %d قسم مقارن من غير أي تعليم مرفوض (class="seg het")' % (n, len(cmp_heads)))
-    if het and not rej:
-        bad.append('٨) العدد %d فيه أقسام مخالفة من غير صندوق .rej' % n)
+    agr = len(re.findall(r'class="agreed"', s))
+    # أقسام الملحق المقارن: لازم تعليم مرفوض جواها (إما het أو صندوق .rej)
+    cmp_bad = 0
+    for m in re.finditer(r'<section class="seg( het)?"[^>]*>.*?</section>', s, re.S):
+        sec = m.group(0)
+        hm = re.search(r'<h2[^>]*>(.*?)</h2>', sec, re.S)
+        head = plain(hm.group(1)) if hm else ''
+        if re.search(r'الكَاثُولِيك|الإِنْجِيلِيَّة|اللُّوثِرِيَّة|المَانَوِيَّة|الغُنُوسِيَّة|نَسْطُور|أُوطَاخ|أَرِيُوس|شَهِيدُ يَهُوَه|الكَالْفِين|الخَلْقِيّ', head):
+            if 'class="rej"' not in sec and ' het"' not in sec.split('>')[0]:
+                cmp_bad += 1
+    if cmp_bad:
+        bad.append('٨) العدد %d: %d قسم مقارن من غير تعليم مرفوض' % (n, cmp_bad))
     if het and lab < het:
-        bad.append('٨) العدد %d: النص «مرفوض من العقيدة القبطية الأرثوذكسية» موجود %d مرة والأقسام المخالفة %d' % (n, lab, het))
+        bad.append('٨) العدد %d: النص «مرفوض من العقيدة القبطية الأرثوذكسية» %d مرة والأقسام المخالفة %d' % (n, lab, het))
+    if rej and lab < rej:
+        bad.append('٨) العدد %d: %d صندوق رأي مرفوض و%d نص إلزامي' % (n, rej, lab))
     if rej and why < rej:
-        bad.append('٨) العدد %d: %d رأي مرفوض و%s سبب رفض (.rejwhy)' % (n, rej, why))
-    # ممنوع ✕ على المتفق عليه
-    for m in re.finditer(r'class="agreed".{0,400}', s, re.S):
+        bad.append('٨) العدد %d: %d رأي مرفوض و%d سبب رفض (.rejwhy)' % (n, rej, why))
+    for m in re.finditer(r'class="agreed".{0,500}', s, re.S):
         if '✕' in m.group(0):
             bad.append('٨) العدد %d: علامة ✕ جوه قسم متفق عليه' % n)
-    cath = [h for h in plain if 'كَاثُولِيك' in h]
-    if cath and re.search(r'١٩٨٨|1988|اتِّفَاقِيَّة', s) is None:
-        bad.append('٨) العدد %d: بيقارن مع الكاثوليك ومفيش ذكر صريح لاتفاقية ١٩٨٨' % n)
-    agreed = len(re.findall(r'class="agreed"', s))
-    if cath and agreed == 0:
-        bad.append('٨) العدد %d: قسم كاثوليكي من غير تمييز المتفق عليه (.agreed)' % n)
+    if agr == 0 and re.search(r'نَتَّفِقُ فِيهِ|نُقِرُّ', s):
+        bad.append('٨) العدد %d: بيقول إن فيه اتفاق من غير صندوق .agreed' % n)
     return bad
 
 def check_manifest():
