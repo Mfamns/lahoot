@@ -188,12 +188,12 @@ figure.pull figcaption{margin-top:8px;font-family:'KufiAr',sans-serif;font-size:
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:url(assets/images/wm-seal.png);
   background-repeat:no-repeat;background-position:center 46%;
-  background-size:contain;opacity:.30}
+  background-size:contain;opacity:.46}
 /* ستارة كريمي خفيفة فوق الختم وورا النص: الختم بيبان حاد على الأطراف وبيهدى ورا الكلام */
 body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 56% 62% at 50% 50%,rgba(251,250,246,.97) 0%,rgba(251,250,246,.90) 52%,rgba(251,250,246,0) 80%)}
 @media (max-width:640px){
-  body::before{background-size:contain;background-position:center 34%;opacity:.24}
+  body::before{background-size:contain;background-position:center 34%;opacity:.40}
   body::after{background:radial-gradient(ellipse 80% 58% at 50% 44%,rgba(251,250,246,.93) 0%,rgba(251,250,246,.78) 62%,rgba(251,250,246,0) 94%)}
 }
 .wrap,header.top,footer.end{position:relative;z-index:1}
