@@ -7,10 +7,18 @@ PG = str(int(read('build/pages.json')))
 NUMS = ['الأَوَّلُ', 'الثَّانِي', 'الثَّالِثُ', 'الرَّابِعُ', 'الخَامِسُ', 'السَّادِسُ', 'السَّابِعُ', 'الثَّامِنُ', 'التَّاسِعُ']
 
 def issel(selected):
+    """القائمة المنسدلة تُبنى من issues/index.json — أي عدد جديد يظهر تلقائيًا."""
+    import json as _json
+    try:
+        d = _json.load(open('issues/index.json', encoding='utf-8'))
+        rows = sorted(d.get('issues', []), key=lambda x: x['issue'])
+    except Exception:
+        rows = []
     o = []
-    for i, nm in enumerate(NUMS, 1):
-        sel = ' selected' if i == selected else ''
-        o.append('<option value="read-%02d.html"%s>العَدَدُ %s</option>' % (i, sel, nm))
+    for it in rows:
+        v = it.get('text_url') or ('read-%02d.html' % it['issue'])
+        sel = ' selected' if v == 'read-%02d.html' % selected else ''
+        o.append('<option value="%s"%s>%s</option>' % (v, sel, it.get('number_ar') or ('العَدَدُ %d' % it['issue'])))
     return ''.join(o)
 
 # ================= read-08.html =================
@@ -46,7 +54,7 @@ body.append('  <div class="nm">لُوجُوس<small>LOGOS</small></div>')
 body.append('  <div class="tag">لاهوت وعقيدة بلغة الشباب</div>')
 body.append(' </div>')
 body.append(' <nav class="tabs"><a href="index.html" class="">الرئيسية</a><a href="articles.html" class="">المقالات</a>')
-body.append('  <a href="issues.html" class="on">الأعداد</a><a href="mojaz.html">الموجز</a><a href="downloaded.html">المحمّلة</a><a href="about.html" class="">عن لوجوس</a></nav><div class="isselwrap"><select id="issel" aria-label="تبديل العدد">%s</select>' % issel(9))
+body.append('  <a href="issues.html" class="on">الأعداد</a><a href="mojaz.html">الموجز</a><a href="downloaded.html">المحمّلة</a><a href="about.html" class="">عن لوجوس</a></nav><div class="isselwrap"><select id="issel" aria-label="تبديل العدد" data-cur="read-09.html">%s</select>' % issel(9))
 body.append(' <a class="sbtn" href="search.html">بحث</a>')
 body.append(' <a class="sbtn" style="background:#0E9E88" href="topics.html">أقسام</a></div>')
 body.append('</header><main class="wrap"><div class="hero"><span class="kick">%s</span><h1>%s</h1><p class="deck">%s · %s صفحة · قراءة كاملة</p></div>'
@@ -104,7 +112,7 @@ s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:ti
 s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="%s">' % ISSUE['deck'], s, count=1)
 s = s.replace('<body data-issue="8">', '<body data-issue="9">')
 s = re.sub(r'<select id="issel" aria-label="تبديل العدد">.*?</select>',
-            '<select id="issel" aria-label="تبديل العدد">%s</select>' % issel(9), s, count=1, flags=re.S)
+            '<select id="issel" aria-label="تبديل العدد" data-cur="read-09.html">%s</select>' % issel(9), s, count=1, flags=re.S)
 s = re.sub(r'<span class="kick">[^<]*</span>', '<span class="kick">%s</span>' % ISSUE['number_ar'], s, count=1)
 s = re.sub(r'<h1>[^<]*</h1>', '<h1>%s</h1>' % ISSUE['title'], s, count=1)
 s = re.sub(r'<p class="deck" data-issue-deck>[^<]*</p>', '<p class="deck" data-issue-deck>%s · %s صفحة</p>' % (ISSUE['date_ar'], PG), s, count=1)

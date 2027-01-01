@@ -16,7 +16,7 @@
   <div class="tag">لاهوت وعقيدة بلغة الشباب</div>
  </div>
  <nav class="tabs"><a href="index.html" class="on">الرئيسية</a><a href="articles.html" class="">المقالات</a>
-  <a href="issues.html" class="">الأعداد</a><a href="mojaz.html">الموجز</a><a href="downloaded.html">المحمّلة</a><a href="about.html" class="">عن لوجوس</a></nav><div class="isselwrap"><select id="issel" aria-label="تبديل العدد"><option value="read-01.html">العَدَدُ الأَوَّلُ</option><option value="read-02.html">العَدَدُ الثَّانِي</option><option value="read-03.html">العَدَدُ الثَّالِثُ</option><option value="read-04.html">العَدَدُ الرَّابِعُ</option><option value="read-05.html">العَدَدُ الخَامِسُ</option><option value="read-06.html">العَدَدُ السَّادِسُ</option><option value="read-07.html">العَدَدُ السَّابِعُ</option></select>
+  <a href="issues.html" class="">الأعداد</a><a href="mojaz.html">الموجز</a><a href="downloaded.html">المحمّلة</a><a href="about.html" class="">عن لوجوس</a></nav><div class="isselwrap"><select id="issel" aria-label="تبديل العدد" data-cur=""><option value="read-01.html">العَدَدُ الأَوَّلُ</option><option value="read-02.html">العَدَدُ الثَّانِي</option><option value="read-03.html">العَدَدُ الثَّالِثُ</option><option value="read-04.html">العَدَدُ الرَّابِعُ</option><option value="read-05.html">العَدَدُ الخَامِسُ</option><option value="read-06.html">العَدَدُ السَّادِسُ</option><option value="read-07.html">العَدَدُ السَّابِعُ</option><option value="read-08.html">العَدَدُ الثَّامِنُ</option><option value="read-09.html">العَدَدُ التَّاسِعُ</option></select>
  <a class="sbtn" href="search.html">بحث</a>
  <a class="sbtn" style="background:#0E9E88" href="topics.html">أقسام</a></div>
 </header>
@@ -127,4 +127,5 @@ fetch('issues/index.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
  }).catch(function(){});}
  check();setInterval(check,25000);})();
 </script>
+<script src="assets/issel.js" defer></script>
 </body></html>
