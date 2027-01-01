@@ -3,7 +3,6 @@ set -e
 cd /tmp/lahoot
 python3 build/gen_pages9.py >/dev/null
 python3 build/gen_slides9.py >/dev/null
-python3 build/inject_chips.py 9 >/dev/null
 CH="google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=20000"
 timeout 120 $CH --no-pdf-header-footer --print-to-pdf=/tmp/lahoot/assets/issues/logos-09.pdf "file:///tmp/lahoot/print-09.html" 2>/dev/null >/dev/null
 timeout 120 $CH --dump-dom "file:///tmp/lahoot/print-09.html" 2>/dev/null > /tmp/dom9.html
@@ -16,7 +15,6 @@ open('build/pages.json','w').write(str(pg))
 print('pass1 pages',pg)
 PY
 python3 build/gen_pages9.py >/dev/null
-python3 build/inject_chips.py 9 >/dev/null
 timeout 120 $CH --no-pdf-header-footer --print-to-pdf=/tmp/lahoot/assets/issues/logos-09.pdf "file:///tmp/lahoot/print-09.html" 2>/dev/null >/dev/null
 timeout 120 $CH --dump-dom "file:///tmp/lahoot/print-09.html" 2>/dev/null > /tmp/dom9.html
 python3 - <<'PY'

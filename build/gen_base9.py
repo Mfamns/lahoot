@@ -83,7 +83,7 @@ def print_flow():
     for i, s in enumerate(SEGS):
         cls = ' class="heth"' if s.get('het') else ' class=""'
         out.append('<div class="secmark" data-sec="%d"></div><h2%s>%s</h2>' % (i, cls, s['heading']))
-        out.append(thchip(8, i))
+        out.append(thchip(ISSUE['num'], i))
         if s.get('het'):
             out.append('<div class="rej"><span class="x">✕</span> مرفوض من العقيدة القبطية الأرثوذكسية</div>')
         out.extend(print_block(b) for b in s['blocks'])
