@@ -18,6 +18,8 @@
 - السينك يتولد من **الصوت النهائي بعد التركيب**، مش من نص ولا من نسخة صوت قديمة.
   / **The sync file is generated from the final assembled audio, never from text or an older audio version.**
 
+- **ملفات بناء الأصوات محفوظة في `build/voice-manifests/` — المرجع الوحيد لتقسيم المتكلمين. ممنوع تعديلها أو حذفها.**
+  / **Voice build manifests live in `build/voice-manifests/` — the single source of truth for speaker split. Never edited or deleted.**
 ## ٢. المشغّل — The player
 - شريط التقدّم مداه = **طول الملف الصوتي الحقيقي دايمًا**، مهما كان ترتيب تحميل السينك.
   / **The progress bar max always equals the real audio duration**, whatever the load order of the sync file.
