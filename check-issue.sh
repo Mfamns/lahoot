@@ -24,5 +24,9 @@ for n in 01 02 03 04 05 06 07 08 09; do
   printf "%-6s %-10s %-12s %-12s %-8s %s %s\n" "$n" "${f:-—}" "${dur}" "${sd}" "${diff}" "$verdict" "$reason"
   [ "$verdict" = "راسب" ] && fail=1
 done
+echo "— فحص نبرة المتكلمين (Pitch):"
+for n in 01 02 03 04 05 06 07 08 09; do
+  python3 tools/pitch-check.py --issue "$n" || fail=1
+done
 echo
 if [ "$fail" = "1" ]; then echo "النتيجة: في أعداد راسبة — ممنوع النشر لحد ما تتصلح."; exit 1; else echo "النتيجة: كل الأعداد عدّت."; fi

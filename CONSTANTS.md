@@ -12,6 +12,9 @@
   / **Audio is generated per speaker separately, then assembled into one track per issue.**
 - أسماء المتكلمين (مريم / الراوي) **متنطقش في الصوت خالص**.
   / **Speaker labels (Mary / Narrator) are never spoken in the audio.**
+- **صوت مريم: بنت، رقيق، عصري، عامي مصري. مش فصحى ومش صوت طفلة. يتقفل على الصوت اللي مينا يختاره، ومايتغيرش بعده.**
+  / **Mary's voice: female, soft, modern, Egyptian colloquial — not formal Arabic and not a child's voice. It is locked to the voice Mina chooses, and never changed after that.**
+  - الصوت المختار: **لم يُحدَّد بعد** (يتحدد بعد نص الليل ويتكتب هنا). / **Chosen voice: not set yet** (to be recorded here once locked).
 - السينك يتولد من **الصوت النهائي بعد التركيب**، مش من نص ولا من نسخة صوت قديمة.
   / **The sync file is generated from the final assembled audio, never from text or an older audio version.**
 
