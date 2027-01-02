@@ -315,3 +315,25 @@ h1,h2,.hero h1,.card h2,.issue .t{text-shadow:0 1px 0 rgba(255,255,255,.62),0 2p
 .wrap p,.wrap li,.deck{text-shadow:0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(18,14,43,.07)}
 /* الكروت ترتفع طبقة عن الخلفية */
 .card,.issue{box-shadow:0 14px 34px rgba(18,14,43,.14),0 2px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(216,166,58,.16)}
+
+/* ===== الإنترو + حجم اللوجو في الهيدر — ٢ يناير ٢٠٢٧ ===== */
+.bar img{height:54px;width:54px;border-radius:50%;box-shadow:0 0 0 2px rgba(216,166,58,.55),0 6px 18px rgba(0,0,0,.35)}
+@media (max-width:520px){.bar img{height:46px;width:46px}}
+#intro{position:fixed;inset:0;z-index:9998;background:#08050f;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s ease}
+#intro.out{opacity:0;pointer-events:none}
+#intro video{width:min(72vmin,520px);height:min(72vmin,520px);object-fit:cover;border-radius:26px;box-shadow:0 0 90px rgba(216,166,58,.35),0 24px 60px rgba(0,0,0,.6);animation:introspin .9s ease-out both}
+@keyframes introspin{from{transform:scale(.82) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+
+/* ===== ترتيب الطبقات: خلفية → ستارة → مكعب/ختم → نص (٢ يناير ٢٠٢٧) ===== */
+body::before{z-index:0}
+#bgfx{z-index:1}
+body::after{z-index:2;opacity:.28}
+.wrap,header.top,footer.end{position:relative;z-index:3}
+#bgfx video{opacity:.34;filter:blur(16px) saturate(1.25) contrast(1.05)}
+#bgfx .rays{opacity:.34}
+@media (max-width:640px){
+  #bgfx video{opacity:.38;filter:blur(13px) saturate(1.2) contrast(1.04)}
+  body::after{opacity:.32;background-size:118% auto;background-position:center 26%}
+  #bgfx .rays{opacity:.30}
+}
+@media (prefers-reduced-motion:reduce){#bgfx video{display:none}}
