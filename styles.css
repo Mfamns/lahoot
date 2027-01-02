@@ -378,3 +378,16 @@ body:not([data-issue]):not(.deck) #bgfx video{opacity:.34;filter:blur(6px) satur
  image-rendering:auto!important;transform:none!important;scale:none!important;display:block}
 @media (max-width:520px){.bar .hlogo,.brand .hlogo{height:52px!important;width:52px!important}}
 .bar,.brand{gap:10px}
+
+/* ===== قاعدة واحدة نهائية لخلفية المكعب + لوجو الهيدر المتحرك — ٢ يناير ٢٠٢٧ ===== */
+#bgfx{display:block!important;opacity:1!important;visibility:visible!important}
+#bgfx video{display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;
+ opacity:.42!important;filter:blur(5px) saturate(1.08)!important;transform:none!important;
+ -webkit-mask-image:radial-gradient(ellipse 90% 82% at 50% 42%,#000 48%,transparent 96%)!important;
+ mask-image:radial-gradient(ellipse 90% 82% at 50% 42%,#000 48%,transparent 96%)!important}
+@media (max-width:640px){#bgfx video{opacity:.38!important;filter:blur(5px) saturate(1.05)!important}}
+body[data-issue] #bgfx video,body.deck #bgfx video{opacity:.40!important;filter:blur(5px) saturate(1.05)!important}
+.bar video.hlogo,.brand video.hlogo{height:56px!important;width:56px!important;object-fit:contain!important;border-radius:12px!important;
+ background:none!important;padding:0!important;border:0!important;box-shadow:none!important;transform:none!important;display:block!important}
+@media (max-width:520px){.bar video.hlogo,.brand video.hlogo{height:50px!important;width:50px!important}}
