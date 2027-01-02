@@ -1,68 +1,67 @@
 # -*- coding: utf-8 -*-
-"""علامات الرأي المرفوض (docs/theology-rules.md) على صفحات القراءة — نسخة ٢ (بتفهم تقسيم الكلمات في spans).
-مش بيألّف نص عقيدي: بيحط الإطار والنص الإلزامي حوالين الكلام الموجود، وأي سبب مش موجود بيتبلّغ عنه.
-الاستخدام: python3 build/apply_rejmarks.py --all
+"""علامات الرأي في الملحق — نسخة ٣ (بعد غلط ٢ يناير: العلامة كانت بتتحقن بعد عنوان القسم).
+
+قواعد النسخة دي:
+  • مفيش أي علامة جوه قسم «مقدمة الملحق» ولا جوه قسم «رأي الكنيسة القبطية الأرثوذكسية».
+  • مفيش أي علامة ملزوقة بعد عنوان (h2) — العلامة تتحط قبل الفقرة اللي بتسمّي التعليم المرفوض نفسه.
+  • ✕ قبل الفقرة اللي فيها «نَرْفُض» أو «نَخْتَلِف» أو «لَا نُقِرّ»، و✓ قبل الفقرة اللي فيها «نَتَّفِقُ».
+  • النص العقيدي ما بيتغيّرش هنا خالص؛ لو مفيش فقرة مناسبة، مفيش علامة.
 """
 import io, os, re, sys
-ROOT='/tmp/lahoot'
-LABEL='<div class="rej"><span class="rejx">✕</span>مرفوض من العقيدة القبطية الأرثوذكسية</div>'
-def AGREE(with88):
-    y=' — اتِّفَاقِيَّةُ ١٩٨٨ بَيْنَ الكَنِيسَةِ القِبْطِيَّةِ الأُرْثُوذُكْسِيَّةِ وَالكَاثُولِيكِيَّة' if with88 else ''
-    return '<div class="agreed"><span class="okx">✓</span>متفق عليه%s</div>'%y
-def rd(p): return io.open(os.path.join(ROOT,p),encoding='utf-8').read()
-def wr(p,s): io.open(os.path.join(ROOT,p),'w',encoding='utf-8').write(s)
-def plain(h): return re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',h))
+
+ROOT = '/tmp/lahoot'
+REJ = '<div class="rej"><span class="rejx">✕</span>مرفوض من العقيدة القبطية الأرثوذكسية</div>'
+def OK(with88, with89):
+    y = ''
+    if with88: y += ' — اتِّفَاقِيَّةُ ١٩٨٨ مَعَ الكَاثُولِيك'
+    if with89: y += ' — اتِّفَاقِيَّةُ ١٩٨٩ مَعَ الأُرْثُوذُكْسِ الشَّرْقِيِّين'
+    return '<div class="agreed"><span class="okx">✓</span>متفق عليه%s</div>' % y
+
+def plain(h): return re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', h))
+
+INTRO = 'مُقَدِّمَةُ المَلْحَق'
+OURS = 'رَأْيُ الكَنِيسَةِ القِبْطِيَّةِ الأُرْثُوذُكْسِيَّة'
 
 def fix(n):
-    f='read-%02d.html'%n; s=rd(f); rep={'rej':0,'agreed':0,'why':0,'need_why':0}
-    out=[]; pos=0
-    for m in re.finditer(r'<section class="seg( het)?"[^>]*>.*?</section>', s, re.S):
-        out.append(s[pos:m.start()]); sec=m.group(0); pos=m.end()
-        is_het=bool(m.group(1)); body=sec
-        cath = 'كَاثُولِيك' in plain(sec)
-        # نص المتفق/المختلف جوه باراجرافات
-        paras=list(re.finditer(r'<p[^>]*>.*?</p>', body, re.S))
-        def ptext(p): return plain(p.group(0))
-        agree_p=[p for p in paras if 'نَتَّفِقُ' in ptext(p)]
-        diff_p =[p for p in paras if 'نَخْتَلِفُ' in ptext(p)]
-        for p in diff_p:
-            if 'class="rej"' not in body[:p.start()]:
-                body=body[:p.start()]+LABEL+body[p.start():]; rep['rej']+=1
-            blk=p.group(0)
-            if 'rejwhy' not in blk:
-                nb=blk.replace('<p','<p class="rejwhy"',1)
-                body=body.replace(blk,nb,1); rep['why']+=1
-            break
-        for p in agree_p:
-            if 'class="agreed"' not in body[:p.start()]:
-                body=body[:p.start()]+AGREE(cath)+body[p.start():]; rep['agreed']+=1
-            break
-        if is_het:
-            if 'class="rej"' not in body:
-                hm=re.search(r'</h2>', body)
-                if hm:
-                    body=body[:hm.end()]+LABEL+body[hm.end():]; rep['rej']+=1
-            if 'rejwhy' not in body:
-                # السبب غالبًا في باراجراف فيه «نَرْفُض» أو «سَبَبُ» أو «لِمَاذَا»
-                cand=[p for p in paras if re.search(r'نَرْفُض|سَبَبُ الرَّفْض|لِمَاذَا نَرْفُض|وَنَحْنُ نَقُول', ptext(p))]
-                if cand:
-                    blk=cand[0].group(0)
-                    body=body.replace(blk, blk.replace('<p','<p class="rejwhy"',1),1); rep['why']+=1
-                elif paras:
-                    blk=paras[-1].group(0)
-                    body=body.replace(blk, blk.replace('<p','<p class="rejwhy"',1),1); rep['why']+=1
-                else:
-                    rep['need_why']+=1
-        out.append(body)
-    out.append(s[pos:]); ns=''.join(out)
-    if ns!=s: wr(f,ns)
-    return rep
+    f = 'read-%02d.html' % n
+    p = os.path.join(ROOT, f)
+    if not os.path.exists(p):
+        return {}
+    s = io.open(p, encoding='utf-8').read()
+    # ١) نشيل أي علامة متكررة أو ملزوقة بعد عنوان
+    s = re.sub(r'(</h2>\s*)<div class="(rej|agreed)">.*?</div>', r'\1', s, flags=re.S)
+    s = re.sub(r'<div class="(rej|agreed)"><span class="(rejx|okx)">[^<]*</span>[^<]*</div>', '', s)
+    added = {'rej': 0, 'agreed': 0}
+    out = []
+    pos = 0
+    for m in re.finditer(r'<section class="seg[^"]*"[^>]*>.*?</section>', s, re.S):
+        out.append(s[pos:m.start()])
+        sec = m.group(0)
+        head = plain(re.search(r'<h2>(.*?)</h2>', sec, re.S).group(1)) if re.search(r'<h2>', sec) else ''
+        if INTRO in head or OURS in head:
+            out.append(sec); pos = m.end(); continue
+        paras = list(re.finditer(r'<p(?![^>]*rejwhy)[^>]*>.*?</p>', sec, re.S))
+        if not paras:
+            out.append(sec); pos = m.end(); continue
+        def txt(x): return plain(x.group(0))
+        rej_p = next((x for x in paras if re.search(r'نَرْفُض|نَخْتَلِف|لَا نُقِرّ|لَا نُقِرُّ', txt(x))), None)
+        agr_p = next((x for x in paras if 'نَتَّفِقُ' in txt(x)), None)
+        body = sec
+        # نبدأ من الآخر عشان المواضع ما تتزحلقش
+        for kind, para in sorted([('rej', rej_p), ('agreed', agr_p)], key=lambda t: -(t[1].start() if t[1] else 0)):
+            if not para:
+                continue
+            body = body[:para.start()] + (REJ if kind == 'rej' else OK('كَاثُولِيك' in plain(sec), 'أُرْثُوذُكْس' in plain(sec) and 'شَرْقِي' in plain(sec))) + body[para.start():]
+            added[kind] += 1
+        out.append(body); pos = m.end()
+    out.append(s[pos:])
+    ns = ''.join(out)
+    if ns != s:
+        io.open(p, 'w', encoding='utf-8').write(ns)
+    return added
 
-if __name__=='__main__':
-    args=sys.argv[1:]
-    ns=list(range(1,10)) if (not args or args[0]=='--all') else [int(a) for a in args]
-    tot={'rej':0,'agreed':0,'why':0,'need_why':0}
+if __name__ == '__main__':
+    args = sys.argv[1:]
+    ns = list(range(1, 10)) if (not args or args[0] == '--all') else [int(a) for a in args]
     for n in ns:
-        r=fix(n); print(n, r)
-        for k in tot: tot[k]+=r[k]
-    print('TOTAL', tot)
+        print(n, fix(n))
