@@ -387,3 +387,13 @@ body>*:not(#bgfx):not(#fgfx){position:relative;z-index:1}
   #bgfx video{display:block!important;opacity:.50!important;filter:blur(2.5px) saturate(1.05)!important;transform:none!important}
   #bgfx video{animation:none!important}
 }
+
+/* ===== لوحة قراءة شبه معتمة تحت النص — ٢ يناير ٢٠٢٧ ===== */
+body[data-issue] .textwrap,body[data-issue] .hero,body[data-issue] .tocbox{
+ background:rgba(250,247,241,.95)!important;border-radius:20px!important;
+ box-shadow:0 16px 44px rgba(16,9,44,.16),0 1px 0 rgba(255,255,255,.7) inset!important;
+ padding:22px 18px!important;margin:16px auto!important;max-width:820px}
+@media (max-width:640px){body[data-issue] .textwrap,body[data-issue] .hero,body[data-issue] .tocbox{padding:16px 14px!important;border-radius:16px!important;margin:12px auto!important}}
+body[data-issue] .textwrap p,body[data-issue] .textwrap li,body[data-issue] .textwrap td{color:#1B1436!important}
+body[data-issue] .textwrap h2,body[data-issue] .textwrap h3{color:#2B1B7A!important}
+body[data-issue] .textwrap .rejwhy{background:rgba(251,244,228,.9)!important}
