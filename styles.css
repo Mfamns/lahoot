@@ -357,3 +357,12 @@ html,body{overflow-x:hidden;max-width:100%}
  border-radius:14px;background:radial-gradient(circle at 50% 45%,#1a1030,#0b0716 78%);
  box-shadow:0 0 0 2px rgba(216,166,58,.6),0 6px 16px rgba(0,0,0,.4);padding:3px}
 @media (max-width:520px){.bar .hlogo,.brand .hlogo{height:46px;width:46px}}
+
+/* ===== طبقة خلفية واحدة بس على صفحات الأعداد (٢ يناير ٢٠٢٧) ===== */
+body[data-issue]::after,body.deck::after{display:none!important;content:none!important;background:none!important;opacity:0!important}
+body[data-issue] #bgfx .rays,body.deck #bgfx .rays{display:none!important}
+body[data-issue] #fgfx,body.deck #fgfx{display:none!important}
+body[data-issue] #bgfx video,body.deck #bgfx video{opacity:.20;filter:blur(7px) saturate(1.02);transform:none;-webkit-mask-image:radial-gradient(ellipse 92% 82% at 50% 42%,#000 40%,transparent 92%);mask-image:radial-gradient(ellipse 92% 82% at 50% 42%,#000 40%,transparent 92%)}
+body[data-issue] #bgfx,body.deck #bgfx{z-index:-1}
+/* الرئيسية تفضل مزوّقة بالكامل */
+body:not([data-issue]):not(.deck) #bgfx video{opacity:.34;filter:blur(6px) saturate(1.05)}
