@@ -8,11 +8,27 @@
  "background_color": "#FBFAF6",
  "theme_color": "#120E2B",
  "icons": [
-  {"src": "assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-  {"src": "assets/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {
+   "src": "assets/logo.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/logo.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
  ],
  "shortcuts": [
-  {"name": "الأعداد", "url": "issues.html"},
-  {"name": "المقالات", "url": "articles.html"}
+  {
+   "name": "الأعداد",
+   "url": "issues.html"
+  },
+  {
+   "name": "المقالات",
+   "url": "articles.html"
+  }
  ]
 }

@@ -366,3 +366,8 @@ body[data-issue] #bgfx video,body.deck #bgfx video{opacity:.20;filter:blur(7px) 
 body[data-issue] #bgfx,body.deck #bgfx{z-index:-1}
 /* الرئيسية تفضل مزوّقة بالكامل */
 body:not([data-issue]):not(.deck) #bgfx video{opacity:.34;filter:blur(6px) saturate(1.05)}
+
+/* ===== لوجو المكعب عالي الدقة (٢٠٤٨ أصل) — ٢ يناير ٢٠٢٧ ===== */
+.bar .hlogo,.brand .hlogo{background:none!important;box-shadow:none!important;padding:0!important;border-radius:12px!important;
+ height:52px!important;width:52px!important;object-fit:contain;image-rendering:auto;transform:none!important}
+@media (max-width:520px){.bar .hlogo,.brand .hlogo{height:46px!important;width:46px!important}}
