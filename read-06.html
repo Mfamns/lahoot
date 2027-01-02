@@ -49,7 +49,8 @@ const AU=document.getElementById('au'),PB=document.getElementById('pb'),SEEK=doc
 let SEG=[],curS=-1,curW=-1;
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 fetch('issues/issue-06-sync.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{SEG=d.segments;
-  document.getElementById('au').addEventListener('loadedmetadata',()=>{SEEK.max=AU.duration||d.duration;});
+  function setMax(){var du=AU.duration;if(du&&isFinite(du)&&du>0){SEEK.max=du;}else if(d&&d.duration){SEEK.max=d.duration;}}
+  setMax();document.getElementById('au').addEventListener('loadedmetadata',setMax);document.getElementById('au').addEventListener('durationchange',setMax);setTimeout(setMax,1200);
   document.querySelectorAll('.tocbox a').forEach(a=>{const i=+a.getAttribute('href').slice(2);
     a.addEventListener('click',e=>{e.preventDefault();const s=SEG[i];if(!s)return;
       AU.currentTime=s.start;AU.play();document.getElementById('s'+i).scrollIntoView({behavior:'smooth',block:'start'});});});
@@ -60,12 +61,13 @@ AU.addEventListener('pause',()=>PB.textContent='▶');
 SEEK.addEventListener('input',()=>{AU.currentTime=+SEEK.value;});
 AU.addEventListener('timeupdate',()=>{
   const t=AU.currentTime; SEEK.value=t; NT.textContent=fmt(t)+' / '+fmt(AU.duration||0);
-  let s=-1; for(let i=0;i<SEG.length;i++){const g=SEG[i]; if(t>=g.start&&t<g.end){s=i;break;}}
+  let s=-1; for(let i=0;i<SEG.length;i++){const g=SEG[i]; if(t>=g.start){s=i;}}
   if(s!==curS){ if(curS>=0){const o=document.getElementById('s'+curS); if(o)o.classList.remove('on');}
     curS=s; curW=-1; if(s>=0){const n=document.getElementById('s'+s); if(n){n.classList.add('on'); NH.textContent=n.querySelector('h2').textContent;} } }
   if(s>=0&&SEG[s].words.length){
     const ws=SEG[s].words; let lo=0,hi=ws.length-1,w=-1;
     while(lo<=hi){const m=(lo+hi)>>1; if(t<ws[m].s)hi=m-1; else if(t>=ws[m].e)lo=m+1; else {w=m;break;}}
+    if(w<0&&ws.length&&t>=ws[ws.length-1].e)w=ws.length-1;
     if(w!==curW){ const sec=document.getElementById('s'+s);
       document.querySelectorAll('.w.cur').forEach(function(o){o.classList.remove('cur');});
       if(w>=0&&sec){const WW=[].filter.call(sec.querySelectorAll('.w'),function(x){return x.textContent.trim()}); const sp=WW[w]; if(sp)sp.classList.add('cur');}
