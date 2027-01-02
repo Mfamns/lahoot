@@ -391,3 +391,7 @@ body[data-issue] #bgfx video,body.deck #bgfx video{opacity:.40!important;filter:
 .bar video.hlogo,.brand video.hlogo{height:56px!important;width:56px!important;object-fit:contain!important;border-radius:12px!important;
  background:none!important;padding:0!important;border:0!important;box-shadow:none!important;transform:none!important;display:block!important}
 @media (max-width:520px){.bar video.hlogo,.brand video.hlogo{height:50px!important;width:50px!important}}
+
+/* ===== إظهار خلفية المكعب فوق خلفية الصفحة وتحت المحتوى — ٢ يناير ٢٠٢٧ ===== */
+#bgfx{position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;overflow:hidden!important}
+body>*:not(#bgfx):not(#fgfx){position:relative;z-index:1}
