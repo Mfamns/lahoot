@@ -415,3 +415,14 @@ body[data-issue] main.wrap p,body[data-issue] main.wrap li,body[data-issue] main
 body[data-issue] main.wrap h2,body[data-issue] main.wrap h3{color:#241670!important;
  text-shadow:0 0 2px rgba(255,255,255,1),0 1px 0 rgba(255,255,255,.9)}
 @media (prefers-reduced-motion:reduce){body[data-issue] main.wrap{background:rgba(252,249,243,.82)!important}}
+
+/* ===== حل مينا: بلور للخلفية + شادو للنص، بلا أي لوحة — ٢ يناير ٢٠٢٧ ===== */
+body[data-issue] main.wrap{background:transparent!important;box-shadow:none!important;padding:0 6px!important}
+body[data-issue] main.wrap .textwrap,body[data-issue] main.wrap .hero,body[data-issue] main.wrap .tocbox{background:transparent!important;box-shadow:none!important}
+#bgfx video{opacity:.46!important;filter:blur(7px) saturate(1.08)!important}
+@media (max-width:640px){#bgfx video{opacity:.44!important;filter:blur(6px) saturate(1.06)!important}}
+@media (prefers-reduced-motion:reduce){#bgfx video{display:block!important;opacity:.46!important;filter:blur(7px) saturate(1.08)!important}}
+body[data-issue] main.wrap p,body[data-issue] main.wrap li,body[data-issue] main.wrap td,body[data-issue] main.wrap .say{
+ color:#150F2E!important;text-shadow:0 2px 6px rgba(250,247,241,.95),0 0 2px rgba(250,247,241,.98),0 0 10px rgba(250,247,241,.75)!important}
+body[data-issue] main.wrap h1,body[data-issue] main.wrap h2,body[data-issue] main.wrap h3{
+ color:#20125E!important;text-shadow:0 2px 8px rgba(250,247,241,1),0 0 3px rgba(250,247,241,1),0 0 14px rgba(250,247,241,.85)!important}
