@@ -351,3 +351,9 @@ body::after{z-index:2;opacity:.28}
 #bgfx .rays{inset:0;background:repeating-conic-gradient(from 0deg,rgba(216,166,58,.20) 0deg 2.4deg,rgba(216,166,58,0) 2.4deg 22deg);-webkit-mask-image:radial-gradient(circle at 50% 42%,#000 30%,transparent 78%);mask-image:radial-gradient(circle at 50% 42%,#000 30%,transparent 78%)}
 #bgfx video{transform:none;object-fit:cover;object-position:center}
 html,body{overflow-x:hidden;max-width:100%}
+
+/* ===== لوجو الهيدر صورة عالية الدقة بدل الفيديو (٢ يناير ٢٠٢٧) ===== */
+.bar .hlogo,.brand .hlogo{height:52px;width:52px;object-fit:contain;image-rendering:auto;transform:none;scale:none;
+ border-radius:14px;background:radial-gradient(circle at 50% 45%,#1a1030,#0b0716 78%);
+ box-shadow:0 0 0 2px rgba(216,166,58,.6),0 6px 16px rgba(0,0,0,.4);padding:3px}
+@media (max-width:520px){.bar .hlogo,.brand .hlogo{height:46px;width:46px}}
