@@ -406,3 +406,12 @@ body[data-issue] main.wrap .textwrap,body[data-issue] main.wrap .hero,body[data-
 body[data-issue] main.wrap .seg,body[data-issue] main.wrap section,body[data-issue] main.wrap p,
 body[data-issue] main.wrap li,body[data-issue] main.wrap td,body[data-issue] main.wrap .say,body[data-issue] main.wrap .spk{position:relative;z-index:1}
 @media (max-width:640px){body[data-issue] main.wrap{padding:12px 10px 22px!important;border-radius:16px!important;margin:10px 8px!important}}
+
+/* ===== توازن اللوحة: خفيفة والمكعب يبان من وراها — ٢ يناير ٢٠٢٧ ===== */
+body[data-issue] main.wrap{background:rgba(252,249,243,.82)!important;
+ box-shadow:0 10px 30px rgba(16,9,44,.10)!important;backdrop-filter:none!important}
+body[data-issue] main.wrap p,body[data-issue] main.wrap li,body[data-issue] main.wrap td,body[data-issue] main.wrap .say{
+ color:#1B1436!important;text-shadow:0 0 1px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.85),0 0 6px rgba(255,255,255,.55)}
+body[data-issue] main.wrap h2,body[data-issue] main.wrap h3{color:#241670!important;
+ text-shadow:0 0 2px rgba(255,255,255,1),0 1px 0 rgba(255,255,255,.9)}
+@media (prefers-reduced-motion:reduce){body[data-issue] main.wrap{background:rgba(252,249,243,.82)!important}}
