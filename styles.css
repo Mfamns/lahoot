@@ -440,3 +440,11 @@ body[data-issue] main.wrap .rbar,body[data-issue] main.wrap .rbar *,
 body[data-issue] main.wrap sup,body[data-issue] main.wrap .badge,body[data-issue] main.wrap .chip{
  text-shadow:none!important}
 body[data-issue] main.wrap td,body[data-issue] main.wrap th{color:#1B1436!important}
+
+/* ===== شادو يحيط الكلمة من كل جهة — نص المقال والعناوين بس — ٢ يناير ٢٠٢٧ ===== */
+body[data-issue] main.wrap p,body[data-issue] main.wrap li,body[data-issue] main.wrap .say{
+ text-shadow:0 1px 3px rgba(250,247,241,.95),0 -1px 3px rgba(250,247,241,.95),1px 0 3px rgba(250,247,241,.95),
+ -1px 0 3px rgba(250,247,241,.95),0 0 7px rgba(250,247,241,.92),0 0 12px rgba(250,247,241,.65)!important}
+body[data-issue] main.wrap h1,body[data-issue] main.wrap h2,body[data-issue] main.wrap h3{
+ text-shadow:0 1px 4px rgba(250,247,241,1),0 -1px 4px rgba(250,247,241,1),1px 0 4px rgba(250,247,241,1),
+ -1px 0 4px rgba(250,247,241,1),0 0 9px rgba(250,247,241,.95),0 0 16px rgba(250,247,241,.75)!important}
